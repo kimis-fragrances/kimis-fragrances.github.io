@@ -1733,3 +1733,10 @@ html[dir="ltr"] body { text-align: left; }
   .hero__scroll-hint { margin: 4px auto 12px; }
   .hero__scroll-arrow { height: 26px; }
 }
+
+/* V18 — gentle bounce restored, contained in the hint's own space */
+.hero__scroll-hint { animation: scrollFloatV2 2.6s ease-in-out infinite; }
+@keyframes scrollFloatV2 {
+  0%,100% { transform: translateY(0); opacity:.55; }
+  50%     { transform: translateY(8px); opacity:1; }
+}

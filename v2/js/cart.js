@@ -255,7 +255,12 @@
   document.addEventListener('click', function (e) {
     const t = e.target.closest('[data-add],[data-inc],[data-dec]');
     if (!t) return;
-    if (t.dataset.add) { add(t.dataset.add, true); return; }
+    if (t.dataset.add) {
+      add(t.dataset.add, true);
+      t.classList.add('btn--added');
+      setTimeout(() => t.classList.remove('btn--added'), 700);
+      return;
+    }
     const id = t.dataset.inc || t.dataset.dec;
     if (t.dataset.inc) cart[id] = (cart[id] || 0) + 1;
     else { cart[id] = (cart[id] || 0) - 1; if (cart[id] <= 0) delete cart[id]; }
@@ -278,7 +283,7 @@
     };
   }
 
-  fetch('../data/products.json?v=12')
+  fetch('../data/products.json?v=13')
     .then(r => r.json())
     .then(d => { PRODUCTS = d.products || []; bump(); })
     .catch(() => {});

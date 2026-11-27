@@ -1899,7 +1899,9 @@ body.cart-open { overflow: hidden; }
   position: fixed; inset: 0;
   background: rgba(0,0,0,0.6);
   z-index: 1200;
+  animation: overlayIn .45s ease both;
 }
+@keyframes overlayIn { from { opacity: 0; } }
 .cart-drawer {
   position: fixed;
   top: 0; bottom: 0;
@@ -1910,9 +1912,10 @@ body.cart-open { overflow: hidden; }
   z-index: 1201;
   display: flex;
   flex-direction: column;
-  animation: cartIn 0.28s ease;
+  animation: cartIn .55s cubic-bezier(.22,1,.36,1) both;
 }
-@keyframes cartIn { from { transform: translateX(40px); opacity: 0; } }
+@keyframes coIn { from { transform: translateY(20px); opacity: 0; } }
+@keyframes cartIn { from { transform: translateX(56px); opacity: 0; } }
 .cart-head {
   display: flex;
   align-items: center;
@@ -1978,8 +1981,9 @@ body.cart-open { overflow: hidden; }
   z-index: 1201;
   display: flex;
   flex-direction: column;
-  animation: cartIn 0.28s ease;
+  animation: coIn .45s cubic-bezier(.22,1,.36,1) both;
 }
+@keyframes coIn { from { transform: translateY(20px); opacity: 0; } }
 .co-scroll { overflow-y: auto; padding: 4px 18px 18px; }
 .co-summary {
   background: rgba(255,255,255,0.05);
@@ -2041,3 +2045,6 @@ body.cart-open { overflow: hidden; }
 .co-success-inner .btn--whatsapp { width: auto; padding: 12px 26px; margin-top: 12px; }
 .co-back { background: none; border: none; cursor: pointer; }
 .cart-count[hidden] { display: none; }
+
+/* gentle add-to-cart feedback */
+.btn--added { transform: scale(0.96); opacity: 0.8; transition: transform .18s ease, opacity .18s ease; }

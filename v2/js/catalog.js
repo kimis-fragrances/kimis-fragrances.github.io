@@ -76,7 +76,7 @@
 
   window.KIMIS_rerender = renderAll;
 
-  fetch('../data/products.json?v=11')
+  fetch('../data/products.json?v=12')
     .then(r => r.json())
     .then(data => { PRODUCTS = data.products; renderAll(); })
     .catch(err => { console.error('catalog load failed', err); });

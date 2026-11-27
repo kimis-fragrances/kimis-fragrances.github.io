@@ -17,7 +17,7 @@
     if (!p.kimis_sillage && !p.kimis_longevity) return '';
     const sil = en ? (SILL_EN[p.kimis_sillage] || p.kimis_sillage) : (p.kimis_sillage || '');
     let lon = p.kimis_longevity || '';
-    if (en) lon = lon.replace(/ ساعات| ساعة/g, ' hours');
+    if (en) lon = lon.replace(/\s*فأكثر/, '+').replace(/ ساعات| ساعة/g, ' hours');
     return '<p class="card__perf">' +
       '<span class="perf-label">' + esc(K.t('card.sillage')) + ':</span> <span class="perf-val">' + esc(sil) + '</span>' +
       '<span class="perf-sep"> · </span>' +

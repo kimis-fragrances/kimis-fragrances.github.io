@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KIMI'S — fragrance details." />
+  <title>KIMI'S</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Cinzel:wght@400;700;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style-v2.css?v=14" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+</head>
+<body>
+
+  <header class="navbar navbar--solid">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="KIMI'S home">
+        <img src="assets/logo.svg" alt="KIMI'S logo" class="navbar__logo-img" />
+        <span class="navbar__brand-text"><span class="navbar__brand-en">KIMI'S</span>
+        <span class="navbar__brand-ar">كيميز</span></span>
+      </a>
+      <a href="index.html" class="btn btn--gold btn--sm" data-i18n="detail.back">← All fragrances</a>
+    </div>
+  </header>
+
+  <button id="lang-toggle" class="lang-toggle" aria-label="Switch language">عربي</button>
+
+  <main class="product-detail container" id="detail-root">
+    <p class="detail-loading" data-i18n="detail.loading">Loading details…</p>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <img src="assets/logo.svg" alt="KIMI'S logo" class="navbar__logo-img" style="width:52px;height:52px;margin-bottom:10px;" />
+          <span class="footer__logo-en">KIMI'S</span>
+          <span class="footer__logo-ar">كيميز</span>
+          <p class="footer__tagline" data-i18n="footer.tagline">Fragrances inspired by the world's most famous brands</p>
+          <p class="footer__volume-note" data-i18n="footer.vol">All fragrances 50 ml</p>
+        </div>
+        <div class="footer__social">
+          <a href="https://instagram.com/kimis_fragrances" class="footer__social-link" target="_blank" rel="noopener noreferrer">@kimis_fragrances</a>
+          <a href="https://wa.me/201099552221" class="footer__social-link footer__social-link--wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

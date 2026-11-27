@@ -14,7 +14,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/style-v2.css?v=13" />
+  <link rel="stylesheet" href="css/style-v2.css?v=14" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 </head>
 <body>
@@ -34,10 +34,9 @@
       <!-- Desktop nav links -->
       <ul class="navbar__links" role="list">
         <li><a href="#hero"     class="nav-link active" data-i18n="nav.home">Home</a></li>
-        <li><a href="#men"       class="nav-link" data-i18n="nav.men">Men</a></li>
-        <li><a href="#women"    class="nav-link" data-i18n="nav.women">Women</a></li>
         <li><a href="#winter"   class="nav-link" data-i18n="nav.winter">Winter</a></li>
         <li><a href="#summer"   class="nav-link" data-i18n="nav.summer">Summer</a></li>
+        <li><a href="#women"    class="nav-link" data-i18n="nav.women">Women</a></li>
         <li><a href="#contact"  class="nav-link" data-i18n="nav.contact">Contact us</a></li>
       </ul>
 
@@ -55,10 +54,9 @@
     <div class="mobile-menu" id="mobile-menu" role="menu">
       <ul>
         <li><a href="#hero"     class="nav-link" data-i18n="nav.home">Home</a></li>
-        <li><a href="#men"       class="nav-link" data-i18n="nav.men">Men</a></li>
-        <li><a href="#women"    class="nav-link" data-i18n="nav.women">Women</a></li>
         <li><a href="#winter"   class="nav-link" data-i18n="nav.winter">Winter</a></li>
         <li><a href="#summer"   class="nav-link" data-i18n="nav.summer">Summer</a></li>
+        <li><a href="#women"    class="nav-link" data-i18n="nav.women">Women</a></li>
         <li><a href="#contact"  class="nav-link" data-i18n="nav.contact">Contact us</a></li>
       </ul>
     </div>
@@ -85,7 +83,7 @@
       <p class="hero__sub" data-i18n="hero.sub">Discover our luxury collection with exceptional quality at prices for everyone</p>
 
       <!-- CTA -->
-      <a href="#men" class="btn btn--gold hero__cta" data-i18n="hero.cta">Explore the fragrances
+      <a href="#winter" class="btn btn--gold hero__cta" data-i18n="hero.cta">Explore the fragrances
         <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M19 12H5M12 19l-7-7 7-7"/>
         </svg>
@@ -124,7 +122,7 @@
 
   <!-- CATEGORY TILES (full-bleed, Pluto-style) -->
   <section class="tile" aria-label="Men">
-    <a href="#men" class="tile__link">
+    <a href="#winter" class="tile__link">
       <div class="tile__bg" style="background-image:url('../assets/fivar.jpg')" aria-hidden="true"></div>
       <div class="tile__content">
         <h2 class="tile__title" data-i18n="nav.men">Men</h2>
@@ -154,33 +152,12 @@
     </div>
   </section>
 
-  <!-- CATALOG SECTIONS (rendered from data/products.json by js/catalog.js) -->
-  <section class="products" id="men" aria-labelledby="men-title">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-over" data-i18n="sec.men.over">THE CATALOG — 01</p>
-        <h2 class="section-heading" id="men-title" data-i18n="sec.men">Men's Perfumes</h2>
-        <p class="section-subheading" data-i18n="sec.men.sub">Men's fragrances inspired by the world's most famous brands</p>
-      </div>
-      <div class="products-grid" role="list" data-section="men"></div>
-    </div>
-  </section>
-
-  <section class="products products--women" id="women" aria-labelledby="women-title">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-over" data-i18n="sec.women.over">THE CATALOG — 02</p>
-        <h2 class="section-heading" id="women-title" data-i18n="sec.women">Women's Perfumes</h2>
-        <p class="section-subheading" data-i18n="sec.women.sub">Women's fragrances inspired by the world's most famous brands</p>
-      </div>
-      <div class="products-grid" role="list" data-section="women"></div>
-    </div>
-  </section>
-
+  <!-- CATALOG SECTIONS (rendered from data/products.json by js/catalog.js)
+       Men are split by season (Winter / Summer); Women is one section. -->
   <section class="products products--winter" id="winter" aria-labelledby="winter-title">
     <div class="container">
       <div class="section-header">
-        <p class="section-over" data-i18n="sec.winter.over">THE CATALOG — 03</p>
+        <p class="section-over" data-i18n="sec.winter.over">THE CATALOG — 01</p>
         <h2 class="section-heading" id="winter-title" data-i18n="sec.winter">Men's Winter Collection</h2>
         <p class="section-subheading" data-i18n="sec.winter.sub">Warm, deep scents made for cold weather</p>
       </div>
@@ -191,11 +168,22 @@
   <section class="products products--summer" id="summer" aria-labelledby="summer-title">
     <div class="container">
       <div class="section-header">
-        <p class="section-over" data-i18n="sec.summer.over">THE CATALOG — 04</p>
+        <p class="section-over" data-i18n="sec.summer.over">THE CATALOG — 02</p>
         <h2 class="section-heading" id="summer-title" data-i18n="sec.summer">Men's Summer Collection</h2>
         <p class="section-subheading" data-i18n="sec.summer.sub">Fresh, light scents made for the heat</p>
       </div>
       <div class="products-grid" role="list" data-section="summer"></div>
+    </div>
+  </section>
+
+  <section class="products products--women" id="women" aria-labelledby="women-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-over" data-i18n="sec.women.over">THE CATALOG — 03</p>
+        <h2 class="section-heading" id="women-title" data-i18n="sec.women">Women's Perfumes</h2>
+        <p class="section-subheading" data-i18n="sec.women.sub">Women's fragrances inspired by the world's most famous brands</p>
+      </div>
+      <div class="products-grid" role="list" data-section="women"></div>
     </div>
   </section>
 

@@ -35,12 +35,16 @@
       : esc(p.inspired_ar);
     return '' +
     '<article class="product-card" role="listitem" aria-label="' + esc(name) + '">' +
-      '<div class="card__image-wrap">' +
-        '<img src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" class="card__image" loading="lazy" width="400" height="260"/>' +
-        '<div class="card__image-overlay" aria-hidden="true"></div>' + badge +
-      '</div>' +
+      '<a class="card__link" href="product.html?id=' + esc(p.id) + '" tabindex="-1" aria-hidden="true">' +
+        '<div class="card__image-wrap">' +
+          '<img src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" class="card__image" loading="lazy" width="400" height="260"/>' +
+          '<div class="card__image-overlay" aria-hidden="true"></div>' + badge +
+        '</div>' +
+      '</a>' +
       '<div class="card__body">' +
-        '<h3 class="card__name">' + esc(name) + '</h3>' +
+        '<a class="card__link" href="product.html?id=' + esc(p.id) + '">' +
+          '<h3 class="card__name">' + esc(name) + '</h3>' +
+        '</a>' +
         '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>' +
         perfLine(p, K, en) +
         '<div class="card__price-row">' +

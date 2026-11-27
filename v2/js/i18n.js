@@ -18,10 +18,10 @@
       'hero.scroll': 'Scroll',
       'mq.1': 'LUXURY FRAGRANCES',
       'mq.2': 'INSPIRED BY ICONS',
-      'sec.men.over': 'THE CATALOG — 01',
-      'sec.women.over': 'THE CATALOG — 02',
-      'sec.winter.over': 'THE CATALOG — 03',
-      'sec.summer.over': 'THE CATALOG — 04',
+      'sec.men.over': 'THE CATALOG',
+      'sec.women.over': 'THE CATALOG — 03',
+      'sec.winter.over': 'THE CATALOG — 01',
+      'sec.summer.over': 'THE CATALOG — 02',
       'sec.men': "Men's Perfumes",
       'sec.men.sub': "Men's fragrances inspired by the world's most famous brands",
       'sec.women': "Women's Perfumes",
@@ -55,7 +55,7 @@
       'compare.longevity': 'Longevity',
       'compare.sillage': 'Sillage',
       'compare.note': "Our fragrance's performance is measured on real skin and stays very close to the original, with a slight difference.",
-      'notes.title': "The original's notes",
+      'notes.title': 'Notes',
       'notes.top': 'Top notes',
       'notes.mid': 'Heart notes',
       'notes.base': 'Base notes',
@@ -63,7 +63,7 @@
       'notes.source': 'Original data source',
       'notes.source.tail': '(user ratings & reviews)',
       'badge.temp': 'Temporary photo',
-      'doc.title.detail': 'comparison with the original'
+      'doc.title.detail': 'Product details'
     },
     ar: {
       'nav.home': 'الرئيسية', 'nav.men': 'رجالي', 'nav.women': 'حريمي',
@@ -80,10 +80,10 @@
       'hero.scroll': 'تصفح',
       'mq.1': 'عطور فاخرة',
       'mq.2': 'مستوحاة من الأيقونات',
-      'sec.men.over': 'الكتالوج — ٠١',
-      'sec.women.over': 'الكتالوج — ٠٢',
-      'sec.winter.over': 'الكتالوج — ٠٣',
-      'sec.summer.over': 'الكتالوج — ٠٤',
+      'sec.men.over': 'الكتالوج',
+      'sec.women.over': 'الكتالوج — ٠٣',
+      'sec.winter.over': 'الكتالوج — ٠١',
+      'sec.summer.over': 'الكتالوج — ٠٢',
       'sec.men': 'عطور رجالي',
       'sec.men.sub': 'عطور رجالية مستوحاة من أشهر الماركات العالمية',
       'sec.women': 'عطور حريمي',
@@ -117,7 +117,7 @@
       'compare.longevity': 'الثبات',
       'compare.sillage': 'الفوحان',
       'compare.note': 'أداء عطرنا مقاس على بشرة حقيقية وقريب جدًا من الأصلي بفرق بسيط.',
-      'notes.title': 'نوتات العطر الأصلي',
+      'notes.title': 'نوتات العطر',
       'notes.top': 'المقدمة',
       'notes.mid': 'القلب',
       'notes.base': 'القاعدة',
@@ -125,7 +125,7 @@
       'notes.source': 'مصدر بيانات الأصلي',
       'notes.source.tail': '(تقييمات ومراجعات المستخدمين)',
       'badge.temp': 'صورة مؤقتة',
-      'doc.title.detail': 'مقارنة بالأصلي'
+      'doc.title.detail': 'تفاصيل العطر'
     }
   };
 

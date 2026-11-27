@@ -2,7 +2,7 @@ backend:
   name: github
   repo: kimis-fragrances/kimis-fragrances.github.io
   branch: main
-  base_url: https://WORKER_URL_PLACEHOLDER
+  base_url: https://sveltia-cms-auth.osama-wolf-team.workers.dev
   auth_endpoint: auth
 
 site_url: https://kimis-fragrances.github.io

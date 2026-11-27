@@ -1421,10 +1421,10 @@ img { display: block; max-width: 100%; }
 /* Hero: taller, editorial */
 .hero { min-height: 100svh; }
 .hero__title-en {
-  font-size: clamp(3.2rem, 9vw, 6.5rem);
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  text-indent: 0.12em; /* optical center for tracked caps */
+  font-size: clamp(2.3rem, 6.5vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em; /* optical center for tracked caps */
 }
 .hero__pre-title { letter-spacing: 0.45em; text-transform: uppercase; font-size: 0.8rem; }
 .hero__tagline { font-family: var(--font-serif); font-size: clamp(0.85rem, 2vw, 1.1rem); letter-spacing: 0.28em; text-indent: 0.28em; text-transform: uppercase; }

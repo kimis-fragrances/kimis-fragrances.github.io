@@ -45,7 +45,7 @@
         '<a class="card__link" href="product.html?id=' + esc(p.id) + '">' +
           '<h3 class="card__name">' + esc(name) + '</h3>' +
         '</a>' +
-        '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>' +
+        (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
         perfLine(p, K, en) +
         '<div class="card__price-row">' +
           '<span class="card__price">' + esc(p.price) + '</span>' +

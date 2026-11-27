@@ -1740,3 +1740,20 @@ html[dir="ltr"] body { text-align: left; }
   0%,100% { transform: translateY(0); opacity:.55; }
   50%     { transform: translateY(8px); opacity:1; }
 }
+
+/* V19 — tiles back with masculine/feminine moods; Scroll sways side to side */
+.tile--men .tile__bg {
+  background:
+    linear-gradient(155deg, rgba(70,78,92,0.16) 0%, rgba(0,0,0,0) 45%),
+    radial-gradient(ellipse 130% 85% at 50% 0%, #1a1d24 0%, #0b0c10 55%, #050506 100%);
+}
+.tile--women .tile__bg {
+  background:
+    linear-gradient(25deg, rgba(120,60,80,0.14) 0%, rgba(0,0,0,0) 50%),
+    radial-gradient(ellipse 130% 85% at 50% 0%, #2a1e24 0%, #150e12 55%, #070506 100%);
+}
+.hero__scroll-hint { animation: scrollSway 2.4s ease-in-out infinite; }
+@keyframes scrollSway {
+  0%,100% { transform: translateX(-7px); opacity:.6; }
+  50%     { transform: translateX(7px); opacity:1; }
+}

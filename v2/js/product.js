@@ -60,7 +60,7 @@
       '</div>' +
       '<div class="detail-info">' +
         '<h1 class="detail-name">' + esc(name) + '</h1>' +
-        '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>' +
+        (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
         perfLine(p, K, en) +
         '<div class="detail-price-row">' +
           '<span class="card__price">' + esc(p.price) + '</span> ' +

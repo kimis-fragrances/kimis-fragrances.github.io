@@ -38,7 +38,7 @@
     const mine = coll(p);
     const others = ALL_PRODUCTS.filter(x => x.id !== p.id && coll(x) === mine);
     if (!others.length) return '';
-    const items = others.map(q => {
+    const items = others.slice(0, 3).map(q => {
       const nm = en ? K.nameEn(q) : q.name_ar;
       return '<a class="more-card" href="product.html?id=' + esc(q.id) + '">' +
         '<img src="../' + esc(q.image) + '" alt="' + esc(nm) + '" loading="lazy"/>' +
@@ -46,7 +46,7 @@
     }).join('');
     return '<section class="more" aria-label="More">' +
       '<h2 class="section-heading">' + esc(K.t('detail.more')) + '</h2>' +
-      '<div class="more-track" dir="ltr">' + items + '</div></section>';
+      '<div class="more-row">' + items + '</div></section>';
   }
 
   function render() {
@@ -99,23 +99,6 @@
     moreCarousel(p, K, en);
 
 
-    const mt = root.querySelector('.more-track');
-    if (mt) {
-      let timer = null, resume = null;
-      const step = () => {
-        const card = mt.querySelector('.more-card');
-        if (!card) return;
-        const w = card.offsetWidth + 10;
-        if (mt.scrollLeft + mt.clientWidth >= mt.scrollWidth - 8) mt.scrollTo({ left: 0, behavior: 'smooth' });
-        else mt.scrollBy({ left: w, behavior: 'smooth' });
-      };
-      const start = () => { stop(); timer = setInterval(step, 2600); };
-      const stop = () => { if (timer) clearInterval(timer); timer = null; };
-      mt.addEventListener('pointerdown', () => { stop(); if (resume) clearTimeout(resume); });
-      mt.addEventListener('pointerup', () => { resume = setTimeout(start, 3500); });
-      mt.addEventListener('pointercancel', () => { resume = setTimeout(start, 3500); });
-      start();
-    }
   }
 
   window.KIMIS_rerender = render;

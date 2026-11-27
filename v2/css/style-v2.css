@@ -1501,3 +1501,10 @@ img { display: block; max-width: 100%; }
 
 /* Footer wordmark */
 .footer__logo-en { font-size: 2rem; letter-spacing: 0.18em; }
+
+/* LTR mode (English default): undo RTL-first base */
+html[dir="ltr"] body { direction: ltr; }
+html[dir="ltr"] .navbar__brand { align-items: flex-start; }
+html[dir="ltr"] .card__volume { margin-right: 0; margin-left: auto; }
+html[dir="ltr"] .nav-link::after { right: auto; left: 0; }
+html[dir="ltr"] body { text-align: left; }

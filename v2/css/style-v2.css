@@ -1683,3 +1683,43 @@ html[dir="ltr"] body { text-align: left; }
 /* Clean companion only for longer reading text */
 .hero__sub, .section-subheading, .contact-card__text, .card__inspired,
 .hero__pre-title + p, .footer__brand p { font-family: 'Cairo', 'Segoe UI', sans-serif; }
+
+/* ============================================================
+   V16 — iPhone hero fit, static scroll hint, clean tile/spotlight
+   ============================================================ */
+
+/* Static scroll hint, in flow right under the 50 ml badge */
+.hero__scroll-hint {
+  position: static;
+  transform: none;
+  animation: none;
+  margin: 8px auto 30px;
+  opacity: .8;
+}
+
+/* CTA stays on one line */
+.hero__cta { white-space: nowrap; }
+
+/* Tiles + spotlight: clean dark gradients, no poster text */
+.tile__bg, .feature__bg { filter: none; background-size: auto; }
+.tile--men .tile__bg {
+  background: radial-gradient(ellipse 130% 85% at 50% 0%, #1d1d22 0%, #0c0c0e 55%, #050505 100%);
+}
+.tile--women .tile__bg {
+  background: radial-gradient(ellipse 130% 85% at 50% 0%, #241b1f 0%, #110c0e 55%, #060505 100%);
+}
+.feature__bg {
+  background: radial-gradient(ellipse 140% 95% at 50% 30%, #231e18 0%, #100d0a 55%, #060504 100%);
+}
+
+/* Short phone viewports (iPhone Safari ~664px): make the hero fit */
+@media (max-width: 600px) {
+  .hero__content { gap: 13px; padding: 76px 20px 18px; }
+  .hero__logo-wrap { width: 118px; height: 118px; margin-bottom: 6px; }
+  .hero__logo { width: 90px; height: 90px; }
+  .hero__title { margin: 0; }
+  .hero__tagline { font-size: .8rem; }
+  .hero__sub { font-size: .9rem; }
+  .hero__cta { font-size: .8rem; letter-spacing: .14em; padding: 13px 24px; }
+  .hero__scroll-hint { margin-bottom: 22px; }
+}

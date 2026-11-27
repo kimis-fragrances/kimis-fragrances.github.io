@@ -13,11 +13,12 @@
       const K = window.KIMIS;
       const paint = () => {
         const by = K ? K.t('testi.by') : "KIMI'S customer";
-        track.innerHTML = list.map(t =>
+        const card = t =>
           '<figure class="testi-card" dir="auto">' +
             '<blockquote class="testi-card__quote">' + esc(t.text) + '</blockquote>' +
             '<figcaption class="testi-card__by">— ' + esc(by) + '</figcaption>' +
-          '</figure>').join('');
+          '</figure>';
+        track.innerHTML = list.map(card).join('') + list.map(card).join('');
       };
       paint();
       sec.hidden = false;
@@ -26,21 +27,22 @@
       const prev = window.KIMIS_rerender;
       window.KIMIS_rerender = function () { if (prev) prev(); paint(); };
 
-      // auto-advance, swipeable, pause while touching
-      let timer = null, resume = null;
-      const step = () => {
-        const card = track.querySelector('.testi-card');
-        if (!card) return;
-        const w = card.offsetWidth + 14;
-        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) track.scrollTo({ left: 0, behavior: 'smooth' });
-        else track.scrollBy({ left: w, behavior: 'smooth' });
+      // continuous smooth marquee, swipeable, pauses on touch
+      let paused = false, resume = null;
+      const SPEED = 0.45; // px per frame
+      const tick = () => {
+        if (!paused) {
+          track.scrollLeft += SPEED;
+          const half = track.scrollWidth / 2;
+          if (track.scrollLeft >= half) track.scrollLeft -= half;
+        }
+        requestAnimationFrame(tick);
       };
-      const start = () => { stop(); timer = setInterval(step, 4000); };
-      const stop = () => { if (timer) clearInterval(timer); timer = null; };
-      track.addEventListener('pointerdown', () => { stop(); if (resume) clearTimeout(resume); });
-      track.addEventListener('pointerup', () => { resume = setTimeout(start, 4000); });
-      track.addEventListener('pointercancel', () => { resume = setTimeout(start, 4000); });
-      start();
+      track.addEventListener('pointerdown', () => { paused = true; if (resume) clearTimeout(resume); });
+      const release = () => { resume = setTimeout(() => { paused = false; }, 1500); };
+      track.addEventListener('pointerup', release);
+      track.addEventListener('pointercancel', release);
+      requestAnimationFrame(tick);
     })
     .catch(() => {});
 })();

@@ -143,7 +143,7 @@
       "price": 500,
       "gender": "men",
       "season": "winter",
-      "image": "assets/aura.jpg?v=2",
+      "image": "assets/aura.jpg?v=3",
       "orig_family": "أوريانتال وودي",
       "orig_year": 2023,
       "orig_longevity": "10–13 ساعة",
@@ -165,7 +165,8 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Rabanne/Invictus-Victory-Elixir-78575.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر أورا (500 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر أورا (500 جنيه - 50 مل)",
+      "wide_image": "assets/aura-wide.jpg"
     },
     {
       "id": "phantom",

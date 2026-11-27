@@ -1825,3 +1825,5 @@ html[dir="rtl"] .more-card__name{font-family:'Cairo',sans-serif;letter-spacing:0
 .testi-inner .testi-card { flex: 0 0 auto; width: min(310px, 80vw); margin-inline-end: 14px; }
 .testi-track:active .testi-inner, .testi-track:hover .testi-inner { animation-play-state: paused; }
 @keyframes testi-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.detail-image--wide{object-fit:contain;background:#060a13;}

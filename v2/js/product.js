@@ -71,7 +71,9 @@
 
     document.title = name + ' | KIMI\'S';
 
-    const slider = '<img class="detail-image" src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" />' + badge;
+    const imgCls = 'detail-image' + (p.wide_image ? ' detail-image--wide' : '');
+    const imgSrc = p.wide_image || p.image;
+    const slider = '<img class="' + imgCls + '" src="../' + esc(imgSrc) + '" alt="' + esc(name) + ' — KIMI\'S" />' + badge;
 
     root.innerHTML = '' +
     '<div class="detail-grid">' +
@@ -118,7 +120,7 @@
   window.KIMIS_rerender = render;
 
   const id = new URLSearchParams(location.search).get('id');
-  fetch('../data/products.json?v=7')
+  fetch('../data/products.json?v=8')
     .then(r => r.json())
     .then(data => {
       ALL_PRODUCTS = data.products || [];

@@ -1295,3 +1295,4 @@ img { display: block; max-width: 100%; }
   .detail-grid { grid-template-columns: 1fr; gap: 24px; }
   .detail-name { font-size: 1.9rem; }
 }
+.navbar--solid .btn--sm { flex: none; width: auto; }

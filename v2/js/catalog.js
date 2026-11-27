@@ -11,6 +11,20 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  const SILL_EN = { 'قوي': 'Strong', 'قوي جدًا': 'Very strong', 'متوسط': 'Moderate', 'هادئ': 'Soft', 'متوسط إلى قوي': 'Moderate to strong' };
+
+  function perfLine(p, K, en) {
+    if (!p.kimis_sillage && !p.kimis_longevity) return '';
+    const sil = en ? (SILL_EN[p.kimis_sillage] || p.kimis_sillage) : (p.kimis_sillage || '');
+    let lon = p.kimis_longevity || '';
+    if (en) lon = lon.replace(/ ساعات| ساعة/g, ' hours');
+    return '<p class="card__perf">' +
+      '<span class="perf-label">' + esc(K.t('card.sillage')) + ':</span> <span class="perf-val">' + esc(sil) + '</span>' +
+      '<span class="perf-sep"> · </span>' +
+      '<span class="perf-label">' + esc(K.t('card.longevity')) + ':</span> <span class="perf-val">' + esc(lon) + '</span>' +
+    '</p>';
+  }
+
   function cardHTML(p) {
     const K = window.KIMIS, en = K.lang === 'en';
     const wa = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(p.order_text);
@@ -21,13 +35,14 @@
       : esc(p.inspired_ar);
     return '' +
     '<article class="product-card" role="listitem" aria-label="' + esc(name) + '">' +
-      '<a class="card__image-wrap card__link" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+      '<div class="card__image-wrap">' +
         '<img src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" class="card__image" loading="lazy" width="400" height="260"/>' +
         '<div class="card__image-overlay" aria-hidden="true"></div>' + badge +
-      '</a>' +
+      '</div>' +
       '<div class="card__body">' +
         '<h3 class="card__name">' + esc(name) + '</h3>' +
         '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>' +
+        perfLine(p, K, en) +
         '<div class="card__price-row">' +
           '<span class="card__price">' + esc(p.price) + '</span>' +
           '<span class="card__currency">' + esc(K.t('card.currency')) + '</span>' +
@@ -35,7 +50,6 @@
         '</div>' +
         '<div class="card__actions">' +
           '<a href="' + wa + '" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">' + WA_ICON + esc(K.t('card.order')) + '</a>' +
-          '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="btn btn--details btn--sm">' + esc(K.t('card.compare')) + '</a>' +
         '</div>' +
       '</div>' +
     '</article>';

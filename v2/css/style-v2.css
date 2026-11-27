@@ -1646,3 +1646,25 @@ html[dir="ltr"] body { text-align: left; }
   .tile__link { min-height: 54vh; }
   .feature__content { padding: 90px 20px; }
 }
+
+/* ============================================================
+   CALM HERO + SILLAGE/LONGEVITY CARDS (v11)
+   ============================================================ */
+
+/* Calm plain-dark hero; the poster backdrop is gone */
+.hero::before { display: none; }
+.hero { background: radial-gradient(ellipse 95% 62% at 50% 40%, #161616 0%, #050505 70%); }
+
+/* Rings removed entirely - only the logo moves */
+.hero__logo-wrap::before, .hero__logo-wrap::after { display: none; }
+.hero__logo-wrap { width: 168px; height: 168px; }
+
+/* Sillage + longevity line on every card */
+.card__perf { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+.card__perf .perf-val { color: rgba(255,255,255,0.88); font-weight: 600; }
+
+@media (max-width: 600px) {
+  .card__perf { font-size: 0.68rem; line-height: 1.75; }
+  .hero__logo-wrap { width: 132px; height: 132px; }
+  .hero__logo { width: 118px; height: 118px; }
+}

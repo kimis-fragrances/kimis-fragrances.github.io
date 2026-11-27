@@ -2094,3 +2094,35 @@ body.cart-open { overflow: hidden; }
 
 /* gentle add-to-cart feedback */
 .btn--added { transform: scale(0.96); opacity: 0.8; transition: transform .18s ease, opacity .18s ease; }
+
+/* ── Add-to-cart toast ── */
+.cart-toast {
+  position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 12px);
+  z-index: 1200; pointer-events: none;
+  background: rgba(10,10,10,.92); color: #fff;
+  border: 1px solid rgba(255,255,255,.22);
+  font-family: Cinzel, serif; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  padding: 11px 22px; border-radius: 999px;
+  opacity: 0; transition: opacity .35s ease, transform .35s ease;
+  white-space: nowrap;
+}
+[dir="rtl"] .cart-toast { font-family: 'Noto Kufi Arabic', sans-serif; letter-spacing: 0; font-size: 13px; }
+.cart-toast--show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── Back to top ── */
+.to-top {
+  position: fixed; bottom: 24px; inset-inline-end: 22px; z-index: 900;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(10,10,10,.7); color: #cfcfcf;
+  border: 1px solid rgba(255,255,255,.28);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; pointer-events: none;
+  transition: opacity .4s ease, transform .4s ease, color .3s, border-color .3s;
+  transform: translateY(8px);
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top--show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.to-top:hover { color: #fff; border-color: rgba(255,255,255,.6); }
+
+/* ── Card image zoom on touch ── */
+.product-card:active .card__image { transform: scale(1.05); }

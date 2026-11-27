@@ -128,10 +128,27 @@
     c.classList.add('cart-count--pop');
   }
 
+  let toastTimer = null;
+  function toast(msg) {
+    let el = document.getElementById('cart-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'cart-toast';
+      el.className = 'cart-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('cart-toast--show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('cart-toast--show'), 2000);
+  }
+
   function add(id, openAfter) {
     cart[id] = (cart[id] || 0) + 1;
     save(); bump();
     if (openAfter) openCart();
+    else toast(K().t('toast.added'));
   }
 
   /* ── Checkout ── */

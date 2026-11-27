@@ -47,7 +47,8 @@
       btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l1.2 13H4.8L6 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>' +
         '<span class="cart-count" id="cart-count" hidden>0</span>';
       const lang = document.getElementById('lang-toggle');
-      nav.insertBefore(btn, lang || null);
+      if (lang && lang.parentNode === nav) nav.insertBefore(btn, lang);
+      else (nav.querySelector('.navbar__inner') || nav).appendChild(btn);
       btn.addEventListener('click', openCart);
     }
     if (!document.getElementById('cart-root')) {
@@ -101,7 +102,8 @@
   }
 
   function openCart() {
-    const root = document.getElementById('cart-root');
+    let root = document.getElementById('cart-root');
+    if (!root) { root = document.createElement('div'); root.id = 'cart-root'; document.body.appendChild(root); }
     root.innerHTML = drawerHTML();
     document.body.classList.add('cart-open');
     document.getElementById('cart-overlay').addEventListener('click', closeAll);

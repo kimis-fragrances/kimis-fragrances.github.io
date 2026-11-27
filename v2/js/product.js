@@ -87,8 +87,6 @@
           '<span class="card__currency">' + esc(K.t('card.currency')) + '</span> ' +
           '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
         '</div>' +
-        '<a href="' + wa + '" class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">' + WA_ICON + esc(K.t('detail.order')) + '</a>' +
-        '<button type="button" class="btn btn--ghost" data-add="' + esc(p.id) + '">' + esc(K.t('detail.add')) + '</button>' +
       '</div>' +
     '</div>' +
     '<section class="notes" aria-label="Notes">' +

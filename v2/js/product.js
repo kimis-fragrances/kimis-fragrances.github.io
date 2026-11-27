@@ -87,6 +87,7 @@
           '<span class="card__currency">' + esc(K.t('card.currency')) + '</span> ' +
           '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
         '</div>' +
+        '<button type="button" class="btn btn--ghost detail-add" data-add="' + esc(p.id) + '">' + esc(K.t('detail.add')) + '</button>' +
       '</div>' +
     '</div>' +
     '<section class="notes" aria-label="Notes">' +
@@ -97,11 +98,6 @@
     '</section>' +
     moreCarousel(p, K, en);
 
-    let bar = document.querySelector('.sticky-order');
-    if (!bar) { bar = document.createElement('div'); bar.className = 'sticky-order'; document.body.appendChild(bar); }
-    document.body.classList.add('has-sticky-order');
-    bar.innerHTML = '<a href="' + wa + '" class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">' +
-      esc(K.t('detail.order')) + ' · ' + esc(String(p.price)) + ' ' + esc(K.t('card.currency')) + '</a>';
 
     const mt = root.querySelector('.more-track');
     if (mt) {

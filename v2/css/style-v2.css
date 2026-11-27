@@ -1237,7 +1237,7 @@ img { display: block; max-width: 100%; }
 .detail-price-row { margin: 18px 0 22px; }
 .detail-price-row .card__price { font-size: 2rem; }
 
-.detail-info .btn--whatsapp { width: auto; padding: 13px 34px; display: inline-flex; }
+.detail-info .detail-add { display: flex; width: 100%; justify-content: center; padding: 15px 20px; margin-top: 4px; border-radius: 3px; }
 
 .compare, .notes { margin-bottom: 48px; }
 

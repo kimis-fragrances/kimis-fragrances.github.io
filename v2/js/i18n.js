@@ -5,6 +5,9 @@
   const UI = {
     en: {
       'nav.home': 'Home', 'nav.men': 'Men', 'nav.women': 'Women',
+      'tile.men.cta': 'Shop for him', 'tile.women.cta': 'Shop for her',
+      'feat.over': 'THE SIGNATURE SCENT', 'feat.title': 'ROYAL',
+      'feat.sub': 'Inspired by Madawi (Arabian Oud)', 'feat.cta': 'Discover it',
       'nav.winter': 'Winter', 'nav.summer': 'Summer', 'nav.contact': 'Contact us',
       'hero.pre': 'Welcome to the world of',
       'hero.tagline': "Fragrances inspired by the world's most famous brands",
@@ -63,6 +66,9 @@
     },
     ar: {
       'nav.home': 'الرئيسية', 'nav.men': 'رجالي', 'nav.women': 'حريمي',
+      'tile.men.cta': 'شوف الرجالي', 'tile.women.cta': 'شوف الحريمي',
+      'feat.over': 'العطر المميز', 'feat.title': 'رويال',
+      'feat.sub': 'مستوحى من مضاوي (أريبيان عود)', 'feat.cta': 'اكتشفه',
       'nav.winter': 'شتاء', 'nav.summer': 'صيف', 'nav.contact': 'تواصل معنا',
       'hero.pre': 'مرحباً بك في عالم',
       'hero.tagline': 'عطور مستوحاة من أشهر الماركات العالمية',

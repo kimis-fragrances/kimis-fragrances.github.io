@@ -1795,7 +1795,7 @@ html[dir="rtl"] .more-card__name{font-family:'Cairo',sans-serif;letter-spacing:0
 .testi-slider { overflow: hidden; }
 .testi-track {
   display: flex; gap: 14px;
-  overflow-x: auto; scroll-snap-type: x mandatory;
+  overflow-x: auto;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
   padding: 4px 0 14px;
 }

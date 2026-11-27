@@ -1,0 +1,470 @@
+{
+  "products": [
+    {
+      "id": "fivar",
+      "name_ar": "فيڤار",
+      "inspired_ar": "سترونجر وذ يو انتنسلي",
+      "inspired_en": "Stronger With You Intensely",
+      "brand_en": "Giorgio Armani",
+      "price": 550,
+      "gender": "men",
+      "season": "winter",
+      "image": "assets/fivar.jpg",
+      "orig_family": "أوريانتال فوجير",
+      "orig_year": 2019,
+      "orig_longevity": "6–8 ساعات",
+      "orig_sillage": "قوي",
+      "kimis_longevity": "5.5–7 ساعات",
+      "kimis_sillage": "قوي",
+      "notes_top": [
+        "فلفل وردي",
+        "عرعر",
+        "بنفسج"
+      ],
+      "notes_mid": [
+        "توفي",
+        "قرفة",
+        "لافندر",
+        "مريمية"
+      ],
+      "notes_base": [
+        "فانيليا",
+        "عنبر",
+        "تونكا",
+        "شمواه"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Giorgio-Armani/Emporio-Armani-Stronger-With-You-Intensely-52802.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر فيڤار (550 جنيه - 50 مل)"
+    },
+    {
+      "id": "royal",
+      "name_ar": "رويال",
+      "inspired_ar": "مضاوي",
+      "inspired_en": "Madawi",
+      "brand_en": "Arabian Oud",
+      "price": 550,
+      "gender": "men",
+      "season": "summer",
+      "image": "assets/royal.jpg",
+      "orig_family": "فروتي فلورال",
+      "orig_year": 2017,
+      "orig_longevity": "3–5 ساعات",
+      "orig_sillage": "هادئ قريب من الجلد",
+      "kimis_longevity": "3–4.5 ساعات",
+      "kimis_sillage": "هادئ",
+      "notes_top": [
+        "خوخ",
+        "زهر التفاح"
+      ],
+      "notes_mid": [
+        "زهر الأناناس"
+      ],
+      "notes_base": [
+        "مسك",
+        "ورد بري",
+        "باتشولي"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Arabian-Oud/Madawi-51307.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر رويال (550 جنيه - 50 مل)"
+    },
+    {
+      "id": "fruza",
+      "name_ar": "فروزا",
+      "inspired_ar": "إربا بيورا",
+      "inspired_en": "Erba Pura",
+      "brand_en": "Xerjoff",
+      "price": 550,
+      "gender": "men",
+      "season": "summer",
+      "image": "assets/farooza.jpg",
+      "orig_family": "أوريانتال فروتي",
+      "orig_year": 2019,
+      "orig_longevity": "8–10 ساعات",
+      "orig_sillage": "قوي جدًا",
+      "kimis_longevity": "7–9 ساعات",
+      "kimis_sillage": "قوي جدًا",
+      "notes_top": [
+        "برتقال صقلي",
+        "برغموت كالابري",
+        "ليمون صقلي"
+      ],
+      "notes_mid": [
+        "فواكه"
+      ],
+      "notes_base": [
+        "مسك أبيض",
+        "فانيليا مدغشقر",
+        "عنبر"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Xerjoff/Erba-Pura-55157.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر فروزا (550 جنيه - 50 مل)"
+    },
+    {
+      "id": "prestige",
+      "name_ar": "برستيج",
+      "inspired_ar": "بلاك إكس إس ليكسيه فور هيم",
+      "inspired_en": "Black XS L'Excès for Him",
+      "brand_en": "Rabanne",
+      "price": 500,
+      "gender": "men",
+      "season": "winter",
+      "image": "assets/prestige.jpg",
+      "orig_family": "وودي أروماتيك",
+      "orig_year": 2012,
+      "orig_longevity": "4–6 ساعات",
+      "orig_sillage": "متوسط",
+      "kimis_longevity": "3.5–5 ساعات",
+      "kimis_sillage": "متوسط",
+      "notes_top": [
+        "ليمون أمالفي",
+        "لافندر"
+      ],
+      "notes_mid": [
+        "سايبرول (نجارموثا)",
+        "نوتات بحرية"
+      ],
+      "notes_base": [
+        "عنبر",
+        "باتشولي"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Rabanne/Black-XS-L-Exces-for-Him-13805.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر برستيج (500 جنيه - 50 مل)"
+    },
+    {
+      "id": "aura",
+      "name_ar": "أورا",
+      "inspired_ar": "انفكتوس فيكتوري إليكسير",
+      "inspired_en": "Invictus Victory Elixir",
+      "brand_en": "Rabanne",
+      "price": 500,
+      "gender": "men",
+      "season": "winter",
+      "image": "assets/aura.jpg",
+      "badge": "صورة مؤقتة",
+      "orig_family": "أوريانتال وودي",
+      "orig_year": 2023,
+      "orig_longevity": "10–13 ساعة",
+      "orig_sillage": "قوي جدًا",
+      "kimis_longevity": "9–11 ساعة",
+      "kimis_sillage": "قوي جدًا",
+      "notes_top": [
+        "لافندر",
+        "هيل",
+        "فلفل أسود"
+      ],
+      "notes_mid": [
+        "بخور",
+        "باتشولي"
+      ],
+      "notes_base": [
+        "قرون فانيليا",
+        "تونكا"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Rabanne/Invictus-Victory-Elixir-78575.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر أورا (500 جنيه - 50 مل)"
+    },
+    {
+      "id": "phantom",
+      "name_ar": "فانتوم",
+      "inspired_ar": "ألترا مال",
+      "inspired_en": "Ultra Male",
+      "brand_en": "Jean Paul Gaultier",
+      "price": 500,
+      "gender": "men",
+      "season": "winter",
+      "image": "assets/phantom.jpg",
+      "orig_family": "أوريانتال فوجير",
+      "orig_year": 2015,
+      "orig_longevity": "6–7 ساعات",
+      "orig_sillage": "قوي",
+      "kimis_longevity": "5.5–6.5 ساعات",
+      "kimis_sillage": "قوي",
+      "notes_top": [
+        "كمثرى",
+        "لافندر",
+        "نعناع",
+        "برغموت",
+        "ليمون"
+      ],
+      "notes_mid": [
+        "قرفة",
+        "مريمية",
+        "كراوية"
+      ],
+      "notes_base": [
+        "فانيليا سوداء",
+        "عنبر",
+        "باتشولي",
+        "أرز"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Jean-Paul-Gaultier/Ultra-Male-30947.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر فانتوم (500 جنيه - 50 مل)"
+    },
+    {
+      "id": "tropica",
+      "name_ar": "تروبيكا",
+      "inspired_ar": "جود أوف فاير",
+      "inspired_en": "God of Fire",
+      "brand_en": "Stéphane Humbert Lucas 777",
+      "price": 750,
+      "gender": "men",
+      "season": "summer",
+      "image": "assets/tropica.jpg",
+      "orig_family": "أوريانتال وودي",
+      "orig_year": 2022,
+      "orig_longevity": "4–6 ساعات",
+      "orig_sillage": "متوسط",
+      "kimis_longevity": "3.5–5 ساعات",
+      "kimis_sillage": "متوسط",
+      "notes_top": [
+        "مانجو",
+        "ليمون",
+        "زنجبيل",
+        "توت أحمر"
+      ],
+      "notes_mid": [
+        "كومارين",
+        "ياسمين",
+        "أرز"
+      ],
+      "notes_base": [
+        "مسك",
+        "عود",
+        "عنبر",
+        "سايبرول"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Stephane-Humbert-Lucas-777/God-of-Fire-72381.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر تروبيكا (750 جنيه - 50 مل)"
+    },
+    {
+      "id": "symphoria",
+      "name_ar": "سيمفوريا",
+      "inspired_ar": "سيمفوني",
+      "inspired_en": "Symphony",
+      "brand_en": "Louis Vuitton",
+      "price": 750,
+      "gender": "men",
+      "season": "summer",
+      "image": "assets/symphoria.jpg",
+      "orig_family": "سيترس",
+      "orig_year": 2021,
+      "orig_longevity": "7–8 ساعات",
+      "orig_sillage": "قوي",
+      "kimis_longevity": "6–7 ساعات",
+      "kimis_sillage": "قوي",
+      "notes_top": [
+        "برغموت",
+        "جريب فروت",
+        "زنجبيل"
+      ],
+      "notes_mid": [],
+      "notes_base": [],
+      "source": "https://www.fragrantica.com/perfume/Louis-Vuitton/Symphony-68357.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر سيمفوريا (750 جنيه - 50 مل)"
+    },
+    {
+      "id": "inferno",
+      "name_ar": "انفرنو",
+      "inspired_ar": "ألثير (الثائر)",
+      "inspired_en": "Althaïr",
+      "brand_en": "Parfums de Marly",
+      "price": 600,
+      "gender": "men",
+      "season": "winter",
+      "image": "assets/inferno.jpg",
+      "orig_family": "أوريانتال فانيليا",
+      "orig_year": 2023,
+      "orig_longevity": "8 ساعات فأكثر",
+      "orig_sillage": "قوي",
+      "kimis_longevity": "7–8 ساعات",
+      "kimis_sillage": "قوي",
+      "notes_top": [
+        "قرفة",
+        "زهر البرتقال",
+        "هيل",
+        "برغموت"
+      ],
+      "notes_mid": [
+        "فانيليا بوربون",
+        "إيليمي"
+      ],
+      "notes_base": [
+        "برالينيه",
+        "مسك",
+        "أمبروكسان",
+        "تونكا",
+        "خشب الجاياك",
+        "لوز مسكر"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Parfums-de-Marly/Althair-84109.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر انفرنو (600 جنيه - 50 مل)"
+    },
+    {
+      "id": "berry",
+      "name_ar": "بيري",
+      "inspired_ar": "بربري هير",
+      "inspired_en": "Burberry Her",
+      "brand_en": "Burberry",
+      "price": 500,
+      "gender": "women",
+      "season": null,
+      "image": "assets/berry.jpg",
+      "orig_family": "فلورال فروتي جورماند",
+      "orig_year": 2018,
+      "orig_longevity": "4–6 ساعات",
+      "orig_sillage": "متوسط",
+      "kimis_longevity": "3.5–5 ساعات",
+      "kimis_sillage": "متوسط",
+      "notes_top": [
+        "فراولة",
+        "توت العليق",
+        "توت أسود",
+        "كرز حامض",
+        "كشمش أسود",
+        "ماندرين",
+        "ليمون"
+      ],
+      "notes_mid": [
+        "بنفسج",
+        "ياسمين"
+      ],
+      "notes_base": [
+        "مسك",
+        "فانيليا",
+        "كشمران",
+        "نوتات خشبية",
+        "عنبر",
+        "طحلب البلوط",
+        "باتشولي"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Burberry/Burberry-Her-51694.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر بيري (500 جنيه - 50 مل)"
+    },
+    {
+      "id": "desire",
+      "name_ar": "ديزاير",
+      "inspired_ar": "سي باشوني",
+      "inspired_en": "Sì Passione",
+      "brand_en": "Giorgio Armani",
+      "price": 500,
+      "gender": "women",
+      "season": null,
+      "image": "assets/desire.jpg",
+      "orig_family": "فلورال فروتي",
+      "orig_year": 2017,
+      "orig_longevity": "7–8 ساعات",
+      "orig_sillage": "قوي",
+      "kimis_longevity": "6–7 ساعات",
+      "kimis_sillage": "قوي",
+      "notes_top": [
+        "كمثرى",
+        "كشمش أسود",
+        "فلفل وردي",
+        "جريب فروت"
+      ],
+      "notes_mid": [
+        "أناناس",
+        "ورد",
+        "ياسمين",
+        "هليوتروب"
+      ],
+      "notes_base": [
+        "فانيليا",
+        "أرز",
+        "باتشولي",
+        "أمبروود"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Giorgio-Armani/Si-Passione-48002.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر ديزاير (500 جنيه - 50 مل)"
+    },
+    {
+      "id": "glaze",
+      "name_ar": "جليز",
+      "inspired_ar": "يارا كاندي",
+      "inspired_en": "Yara Candy",
+      "brand_en": "Lattafa",
+      "price": 500,
+      "gender": "women",
+      "season": null,
+      "image": "assets/glaze.jpg",
+      "orig_family": "فلورال فروتي جورماند",
+      "orig_year": 2024,
+      "orig_longevity": "4–6 ساعات",
+      "orig_sillage": "متوسط",
+      "kimis_longevity": "3.5–5 ساعات",
+      "kimis_sillage": "متوسط",
+      "notes_top": [
+        "كشمش أسود",
+        "يوسفي أخضر"
+      ],
+      "notes_mid": [
+        "حلوى الفراولة الغازية",
+        "جاردينيا"
+      ],
+      "notes_base": [
+        "فانيليا",
+        "مسك",
+        "عنبر",
+        "صندل"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Yara-Candy-95752.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر جليز (500 جنيه - 50 مل)"
+    },
+    {
+      "id": "fairy",
+      "name_ar": "فيري",
+      "inspired_ar": "جادور",
+      "inspired_en": "J'adore",
+      "brand_en": "Dior",
+      "price": 500,
+      "gender": "women",
+      "season": null,
+      "image": "assets/fairy.jpg",
+      "orig_family": "فلورال فروتي",
+      "orig_year": 1999,
+      "orig_longevity": "8–10 ساعات",
+      "orig_sillage": "متوسط إلى قوي",
+      "kimis_longevity": "7–9 ساعات",
+      "kimis_sillage": "متوسط إلى قوي",
+      "notes_top": [
+        "كمثرى",
+        "شمام",
+        "ماجنوليا",
+        "خوخ",
+        "ماندرين",
+        "برغموت"
+      ],
+      "notes_mid": [
+        "ياسمين",
+        "زنبق الوادي",
+        "مسك الروم",
+        "فريزيا",
+        "ورد",
+        "أوركيد",
+        "بنفسج",
+        "برقوق"
+      ],
+      "notes_base": [
+        "مسك",
+        "فانيليا",
+        "أرز",
+        "توت أسود"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Dior/J-adore-210.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر فيري (500 جنيه - 50 مل)"
+    }
+  ]
+}

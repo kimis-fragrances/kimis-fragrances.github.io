@@ -1,0 +1,70 @@
+backend:
+  name: github
+  repo: kimis-fragrances/kimis-fragrances.github.io
+  branch: main
+  base_url: https://WORKER_URL_PLACEHOLDER
+  auth_endpoint: auth
+
+site_url: https://kimis-fragrances.github.io
+locale: ar
+media_folder: assets
+public_folder: assets
+
+collections:
+  - name: catalog
+    label: العطور
+    files:
+      - name: products
+        label: قائمة العطور
+        file: data/products.json
+        fields:
+          - name: products
+            label: العطور
+            label_singular: عطر
+            widget: list
+            fields:
+              - { name: id, label: المعرف (إنجليزي بدون مسافات), widget: string }
+              - { name: name_ar, label: اسم العطر, widget: string }
+              - { name: inspired_ar, label: مستوحى من (عربي), widget: string }
+              - { name: inspired_en, label: مستوحى من (إنجليزي), widget: string }
+              - { name: brand_en, label: البراند الأصلي, widget: string }
+              - { name: price, label: السعر بالجنيه, widget: number, value_type: int }
+              - { name: volume, label: الحجم, widget: string, default: "50 مل" }
+              - { name: image, label: الصورة, widget: image }
+              - name: gender
+                label: القسم
+                widget: select
+                options:
+                  - { label: رجالي, value: men }
+                  - { label: حريمي, value: women }
+              - name: season
+                label: الموسم (للرجالي بس)
+                widget: select
+                required: false
+                options:
+                  - { label: شتاء, value: winter }
+                  - { label: صيف, value: summer }
+              - { name: badge, label: ملاحظة على الصورة (اختياري), widget: string, required: false }
+              - { name: order_text, label: رسالة طلب الواتساب, widget: string }
+              - { name: orig_family, label: عائلة الأصلي, widget: string }
+              - { name: orig_year, label: سنة صدور الأصلي, widget: number, value_type: int }
+              - { name: orig_longevity, label: ثبات الأصلي, widget: string }
+              - { name: orig_sillage, label: فوحان الأصلي, widget: string }
+              - { name: kimis_longevity, label: ثبات كيميز, widget: string }
+              - { name: kimis_sillage, label: فوحان كيميز, widget: string }
+              - name: notes_top
+                label: نوتات المقدمة
+                widget: list
+                required: false
+                field: { name: note, label: نوتة, widget: string }
+              - name: notes_mid
+                label: نوتات القلب
+                widget: list
+                required: false
+                field: { name: note, label: نوتة, widget: string }
+              - name: notes_base
+                label: نوتات القاعدة
+                widget: list
+                required: false
+                field: { name: note, label: نوتة, widget: string }
+              - { name: source, label: لينك مصدر بيانات الأصلي, widget: string }

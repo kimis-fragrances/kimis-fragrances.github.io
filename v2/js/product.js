@@ -25,7 +25,7 @@
     const name = en ? K.nameEn(p) : p.name_ar;
     const inspired = en
       ? esc(p.inspired_en) + ' <span class="inspired-en">(' + esc(p.brand_en) + ')</span>'
-      : esc(p.inspired_ar) + ' <span class="inspired-en">(' + esc(p.inspired_en) + ' — ' + esc(p.brand_en) + ')</span>';
+      : esc(p.inspired_ar);
     document.title = "KIMI'S | " + name + ' — ' + K.t('doc.title.detail');
     return '' +
     '<div class="detail-grid">' +

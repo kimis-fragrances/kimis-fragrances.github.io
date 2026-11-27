@@ -1789,3 +1789,32 @@ html[dir="rtl"] .slide-tag{font-family:'Cairo',sans-serif;letter-spacing:0;}
 .more-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;}
 .more-card__name{display:block;margin-top:7px;font-family:Cinzel,serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;}
 html[dir="rtl"] .more-card__name{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:11px;}
+
+/* ── Testimonials ── */
+.testimonials { padding: 44px 0 8px; }
+.testi-slider { overflow: hidden; }
+.testi-track {
+  display: flex; gap: 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 4px 0 14px;
+}
+.testi-track::-webkit-scrollbar { display: none; }
+.testi-card {
+  flex: 0 0 82%; scroll-snap-align: center;
+  margin: 0; padding: 22px 20px 18px;
+  background: #0e0e0e; border: 1px solid rgba(255,255,255,.14); border-radius: 14px;
+  position: relative;
+}
+.testi-card::before {
+  content: "\201C"; position: absolute; top: 2px; inset-inline-start: 14px;
+  font-family: 'Cinzel', serif; font-size: 44px; line-height: 1; color: rgba(255,255,255,.18);
+}
+.testi-card__quote {
+  margin: 0 0 14px; font-size: 15.5px; line-height: 1.85; color: #eaeaea;
+}
+.testi-card__by {
+  font-family: 'Cinzel', serif; font-size: 11.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: #9a9a9a;
+}
+@media (min-width: 720px) { .testi-card { flex-basis: 46%; } }

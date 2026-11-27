@@ -1794,7 +1794,7 @@ html[dir="rtl"] .more-card__name{font-family:'Cairo',sans-serif;letter-spacing:0
 .testimonials { padding: 44px 0 8px; }
 .testi-slider { overflow: hidden; }
 .testi-track {
-  display: flex; gap: 14px;
+  display: flex;
   overflow-x: auto;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
   padding: 4px 0 14px;
@@ -1818,3 +1818,10 @@ html[dir="rtl"] .more-card__name{font-family:'Cairo',sans-serif;letter-spacing:0
   text-transform: uppercase; color: #9a9a9a;
 }
 @media (min-width: 720px) { .testi-card { flex-basis: 46%; } }
+.testi-inner {
+  display: flex; width: max-content;
+  animation: testi-marquee 46s linear infinite;
+}
+.testi-inner .testi-card { margin-inline-end: 14px; }
+.testi-track:active .testi-inner, .testi-track:hover .testi-inner { animation-play-state: paused; }
+@keyframes testi-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

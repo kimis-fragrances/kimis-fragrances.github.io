@@ -18,7 +18,7 @@
             '<blockquote class="testi-card__quote">' + esc(t.text) + '</blockquote>' +
             '<figcaption class="testi-card__by">— ' + esc(by) + '</figcaption>' +
           '</figure>';
-        track.innerHTML = list.map(card).join('') + list.map(card).join('');
+        track.innerHTML = '<div class="testi-inner">' + list.map(card).join('') + list.map(card).join('') + '</div>';
       };
       paint();
       sec.hidden = false;
@@ -27,16 +27,7 @@
       const prev = window.KIMIS_rerender;
       window.KIMIS_rerender = function () { if (prev) prev(); paint(); };
 
-      // continuous smooth marquee, swipeable, pauses on touch
-      let paused = false, resume = null;
-      const SPEED = 0.45; // px per frame
-      const tick = () => {
-        if (!paused) {
-          track.scrollLeft += SPEED;
-          const half = track.scrollWidth / 2;
-          if (track.scrollLeft >= half) track.scrollLeft -= half;
-        }
-        requestAnimationFrame(tick);
+
       };
       track.addEventListener('pointerdown', () => { paused = true; if (resume) clearTimeout(resume); });
       const release = () => { resume = setTimeout(() => { paused = false; }, 1500); };

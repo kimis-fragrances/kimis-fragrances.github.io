@@ -22,6 +22,7 @@
       };
       paint();
       sec.hidden = false;
+      if (window.KIMIS_observeCards) window.KIMIS_observeCards();
 
       // re-label on language toggle
       const prev = window.KIMIS_rerender;

@@ -26,14 +26,6 @@
       // re-label on language toggle
       const prev = window.KIMIS_rerender;
       window.KIMIS_rerender = function () { if (prev) prev(); paint(); };
-
-
-      };
-      track.addEventListener('pointerdown', () => { paused = true; if (resume) clearTimeout(resume); });
-      const release = () => { resume = setTimeout(() => { paused = false; }, 1500); };
-      track.addEventListener('pointerup', release);
-      track.addEventListener('pointercancel', release);
-      requestAnimationFrame(tick);
     })
     .catch(() => {});
 })();

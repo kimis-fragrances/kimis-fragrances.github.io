@@ -1578,8 +1578,8 @@ html[dir="ltr"] body { text-align: left; }
 }
 .tile__bg {
   position: absolute; inset: 0;
-  background-size: cover; background-position: center 30%;
-  filter: grayscale(1) brightness(0.62);
+  background-size: cover; background-position: center 58%;
+  filter: grayscale(1) brightness(0.52);
   transition: transform 0.8s ease;
 }
 .tile__link:hover .tile__bg { transform: scale(1.05); }
@@ -1606,8 +1606,8 @@ html[dir="ltr"] body { text-align: left; }
 .feature { position: relative; overflow: hidden; }
 .feature__bg {
   position: absolute; inset: 0;
-  background-size: cover; background-position: center 25%;
-  filter: grayscale(1) brightness(0.5);
+  background-size: cover; background-position: center 62%;
+  filter: grayscale(1) brightness(0.45);
 }
 .feature::after {
   content: ''; position: absolute; inset: 0;

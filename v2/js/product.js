@@ -98,6 +98,12 @@
     '</section>' +
     moreCarousel(p, K, en);
 
+    let bar = document.querySelector('.sticky-order');
+    if (!bar) { bar = document.createElement('div'); bar.className = 'sticky-order'; document.body.appendChild(bar); }
+    document.body.classList.add('has-sticky-order');
+    bar.innerHTML = '<a href="' + wa + '" class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">' +
+      esc(K.t('detail.order')) + ' · ' + esc(String(p.price)) + ' ' + esc(K.t('card.currency')) + '</a>';
+
     const mt = root.querySelector('.more-track');
     if (mt) {
       let timer = null, resume = null;

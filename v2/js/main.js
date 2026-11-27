@@ -101,13 +101,17 @@
       { threshold: 0.12 }
     );
     window.KIMIS_observeCards = function () {
-      document.querySelectorAll('.product-card:not(.visible)').forEach((card) => observer.observe(card));
+      document.querySelectorAll('.product-card:not(.visible), .section-header:not(.visible), .contact-card:not(.visible), .testi-card:not(.visible)').forEach((card) => observer.observe(card));
     };
   } else {
     window.KIMIS_observeCards = function () {
-      document.querySelectorAll('.product-card').forEach((card) => card.classList.add('visible'));
+      document.querySelectorAll('.product-card, .section-header, .contact-card, .testi-card').forEach((card) => card.classList.add('visible'));
     };
   }
   window.KIMIS_observeCards();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 
 })();

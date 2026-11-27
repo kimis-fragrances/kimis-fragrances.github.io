@@ -1827,3 +1827,17 @@ html[dir="rtl"] .more-card__name{font-family:'Cairo',sans-serif;letter-spacing:0
 @keyframes testi-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 .detail-image--wide{object-fit:contain;background:#060a13;}
+
+/* ── Sticky order bar (product pages) ── */
+.sticky-order {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: rgba(0,0,0,.88); backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.sticky-order .btn { display: block; width: 100%; text-align: center; }
+body.has-sticky-order .footer { padding-bottom: 84px; }
+
+/* ── Reveal-on-scroll for headers/cards ── */
+.section-header, .contact-card, .testi-card { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.section-header.visible, .contact-card.visible, .testi-card.visible { opacity: 1; transform: none; }

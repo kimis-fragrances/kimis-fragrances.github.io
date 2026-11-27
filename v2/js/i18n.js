@@ -66,7 +66,24 @@
       'notes.source': 'Original data source',
       'notes.source.tail': '(user ratings & reviews)',
       'badge.temp': 'Temporary photo',
-      'doc.title.detail': 'Product details'
+      'doc.title.detail': 'Product details',
+      'cart.title': 'Your cart', 'cart.empty': 'Your cart is empty',
+      'cart.subtotal': 'Subtotal', 'cart.checkout': 'Checkout',
+      'cart.wa': 'or order on WhatsApp', 'card.add': '+ Cart',
+      'detail.add': 'Add to cart',
+      'co.title': 'Checkout — cash on delivery',
+      'co.name': 'Full name', 'co.phone': 'Mobile number (WhatsApp)',
+      'co.gov': 'Governorate', 'co.address': 'Address in detail',
+      'co.note': 'Notes (optional)', 'co.submit': 'Place order',
+      'co.summary': 'Order summary', 'co.delivery': 'Delivery (1–2 days)',
+      'co.total': 'Total', 'co.sending': 'Placing your order…',
+      'ok.title': 'Order received!',
+      'ok.body': 'Thank you! We will call you to confirm your order.',
+      'ok.ref': 'Order number', 'ok.wa': 'Reach us on WhatsApp',
+      'ok.back': 'Back to shopping',
+      'err.required': 'Please fill in the required fields',
+      'err.phone': 'Please enter a valid Egyptian mobile number (01xxxxxxxxx)',
+      'err.fail': 'Something went wrong sending your order. Please order on WhatsApp.'
     },
     ar: {
       'nav.home': 'الرئيسية', 'nav.men': 'رجالي', 'nav.women': 'حريمي',
@@ -131,7 +148,24 @@
       'notes.source': 'مصدر بيانات الأصلي',
       'notes.source.tail': '(تقييمات ومراجعات المستخدمين)',
       'badge.temp': 'صورة مؤقتة',
-      'doc.title.detail': 'تفاصيل العطر'
+      'doc.title.detail': 'تفاصيل العطر',
+      'cart.title': 'السلة', 'cart.empty': 'السلة فاضية',
+      'cart.subtotal': 'المجموع', 'cart.checkout': 'إتمام الطلب',
+      'cart.wa': 'أو اطلب عبر واتساب', 'card.add': '+ السلة',
+      'detail.add': 'ضيف للسلة',
+      'co.title': 'إتمام الطلب — الدفع عند الاستلام',
+      'co.name': 'الاسم بالكامل', 'co.phone': 'رقم الموبايل (واتساب)',
+      'co.gov': 'المحافظة', 'co.address': 'العنوان بالتفصيل',
+      'co.note': 'ملاحظات (اختياري)', 'co.submit': 'أكّد الطلب',
+      'co.summary': 'ملخص الطلب', 'co.delivery': 'الشحن (١-٢ يوم)',
+      'co.total': 'الإجمالي', 'co.sending': 'بنبعت طلبك…',
+      'ok.title': 'طلبك وصلنا!',
+      'ok.body': 'شكرًا! هنتصل بيك لتأكيد الطلب.',
+      'ok.ref': 'رقم الطلب', 'ok.wa': 'كلمنا واتساب',
+      'ok.back': 'ارجع للتسوق',
+      'err.required': 'من فضلك املأ البيانات المطلوبة',
+      'err.phone': 'من فضلك اكتب رقم موبايل مصري صحيح (01xxxxxxxxx)',
+      'err.fail': 'حصلت مشكلة في إرسال الطلب. من فضلك اطلب عبر واتساب.'
     }
   };
 

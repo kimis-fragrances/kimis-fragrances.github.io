@@ -54,6 +54,7 @@
         '</div>' +
         '<div class="card__actions">' +
           '<a href="' + wa + '" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">' + WA_ICON + esc(K.t('card.order')) + '</a>' +
+          '<button type="button" class="btn btn--ghost btn--sm" data-add="' + esc(p.id) + '">' + esc(K.t('card.add')) + '</button>' +
         '</div>' +
       '</div>' +
     '</article>';

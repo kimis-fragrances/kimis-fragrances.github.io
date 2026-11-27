@@ -36,7 +36,7 @@
       "source": "https://www.fragrantica.com/perfume/Giorgio-Armani/Emporio-Armani-Stronger-With-You-Intensely-52802.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر فيڤار (550 جنيه - 50 مل)",
-      "orig_image": "assets/orig/fivar.jpg"
+      "orig_image": "assets/orig/fivar.png"
     },
     {
       "id": "royal",
@@ -69,7 +69,7 @@
       "source": "https://www.fragrantica.com/perfume/Arabian-Oud/Madawi-51307.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر رويال (550 جنيه - 50 مل)",
-      "orig_image": "assets/orig/royal.jpg"
+      "orig_image": "assets/orig/royal.png"
     },
     {
       "id": "fruza",
@@ -103,7 +103,7 @@
       "source": "https://www.fragrantica.com/perfume/Xerjoff/Erba-Pura-55157.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر فروزا (550 جنيه - 50 مل)",
-      "orig_image": "assets/orig/fruza.jpg"
+      "orig_image": "assets/orig/fruza.png"
     },
     {
       "id": "prestige",
@@ -136,7 +136,7 @@
       "source": "https://www.fragrantica.com/perfume/Rabanne/Black-XS-L-Exces-for-Him-13805.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر برستيج (500 جنيه - 50 مل)",
-      "orig_image": "assets/orig/prestige.jpg"
+      "orig_image": "assets/orig/prestige.png"
     },
     {
       "id": "aura",
@@ -171,7 +171,7 @@
       "source": "https://www.fragrantica.com/perfume/Rabanne/Invictus-Victory-Elixir-78575.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر أورا (500 جنيه - 50 مل)",
-      "orig_image": "assets/orig/aura.jpg"
+      "orig_image": "assets/orig/aura.png"
     },
     {
       "id": "phantom",
@@ -210,7 +210,7 @@
       "source": "https://www.fragrantica.com/perfume/Jean-Paul-Gaultier/Ultra-Male-30947.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر فانتوم (500 جنيه - 50 مل)",
-      "orig_image": "assets/orig/phantom.jpg"
+      "orig_image": "assets/orig/phantom.png"
     },
     {
       "id": "tropica",
@@ -248,7 +248,7 @@
       "source": "https://www.fragrantica.com/perfume/Stephane-Humbert-Lucas-777/God-of-Fire-72381.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر تروبيكا (750 جنيه - 50 مل)",
-      "orig_image": "assets/orig/tropica.jpg"
+      "orig_image": "assets/orig/tropica.png"
     },
     {
       "id": "symphoria",
@@ -276,7 +276,7 @@
       "source": "https://www.fragrantica.com/perfume/Louis-Vuitton/Symphony-68357.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر سيمفوريا (750 جنيه - 50 مل)",
-      "orig_image": "assets/orig/symphoria.jpg"
+      "orig_image": "assets/orig/symphoria.png"
     },
     {
       "id": "inferno",
@@ -315,7 +315,7 @@
       "source": "https://www.fragrantica.com/perfume/Parfums-de-Marly/Althair-84109.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر انفرنو (600 جنيه - 50 مل)",
-      "orig_image": "assets/orig/inferno.jpg"
+      "orig_image": "assets/orig/inferno.png"
     },
     {
       "id": "berry",
@@ -358,7 +358,7 @@
       "source": "https://www.fragrantica.com/perfume/Burberry/Burberry-Her-51694.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر بيري (500 جنيه - 50 مل)",
-      "orig_image": "assets/orig/berry.jpg"
+      "orig_image": "assets/orig/berry.png"
     },
     {
       "id": "desire",
@@ -397,7 +397,7 @@
       "source": "https://www.fragrantica.com/perfume/Giorgio-Armani/Si-Passione-48002.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر ديزاير (500 جنيه - 50 مل)",
-      "orig_image": "assets/orig/desire.jpg"
+      "orig_image": "assets/orig/desire.png"
     },
     {
       "id": "glaze",
@@ -432,7 +432,7 @@
       "source": "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Yara-Candy-95752.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر جليز (500 جنيه - 50 مل)",
-      "orig_image": "assets/orig/glaze.jpg"
+      "orig_image": "assets/orig/glaze.png"
     },
     {
       "id": "fairy",

@@ -160,7 +160,7 @@
     'كومارين': 'Coumarin', 'لافندر': 'Lavender', 'لوز مسكر': 'Sugared Almond',
     'ليمون أمالفي': 'Amalfi Lemon', 'ليمون صقلي': 'Sicilian Lemon', 'ليمون': 'Lemon',
     'ماجنوليا': 'Magnolia', 'مانجو': 'Mango', 'ماندرين': 'Mandarin', 'مريمية': 'Clary Sage',
-    'مسك أبيض': 'White Musk', 'مسك الروم': 'Rum Musk', 'مسك': 'Musk', 'نعناع': 'Mint',
+    'مسك أبيض': 'White Musk', 'مسك الروم': 'Tuberose', 'مسك': 'Musk', 'نعناع': 'Mint',
     'نوتات بحرية': 'Marine Notes', 'نوتات خشبية': 'Woody Notes', 'هليوتروب': 'Heliotrope',
     'هيل': 'Cardamom', 'ورد بري': 'Wild Rose', 'ورد': 'Rose', 'ياسمين': 'Jasmine',
     'يوسفي أخضر': 'Green Mandarin', '50 مل': '50 ml', 'صورة مؤقتة': 'Temporary photo'

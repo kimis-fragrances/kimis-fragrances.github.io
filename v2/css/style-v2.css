@@ -1396,6 +1396,7 @@ img { display: block; max-width: 100%; }
 
 /* Detail page image */
 /* Posters show in their original colors everywhere */
+.detail-info .card__inspired { display: block !important; font-size: 1.05rem; margin: 0 0 14px; }
 
 /* Contact icons pulse */
 .contact-card__icon { transition: transform .4s cubic-bezier(.34,1.56,.64,1); }

@@ -122,7 +122,7 @@
   };
 
   const NAME_EN = {
-    fivar: 'Fivar', royal: 'Royal', fruza: 'Fruza', prestige: 'Prestige',
+    fivar: 'Fever', royal: 'Royal', fruza: 'Fruza', prestige: 'Prestige',
     aura: 'Aura', phantom: 'Phantom', tropica: 'Tropica', symphoria: 'Symphoria',
     inferno: 'Inferno', berry: 'Berry', desire: 'Desire', glaze: 'Glaze', fairy: 'Fairy'
   };

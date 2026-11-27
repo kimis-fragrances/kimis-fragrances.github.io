@@ -159,6 +159,7 @@
         '<form id="co-form" novalidate>' +
           '<label>' + esc(k.t('co.name')) + ' *<input type="text" name="name" required autocomplete="name"/></label>' +
           '<label>' + esc(k.t('co.phone')) + ' *<input type="tel" name="phone" required autocomplete="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr"/></label>' +
+          '<label>' + esc(k.t('co.email')) + '<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="email@example.com" dir="ltr"/></label>' +
           '<label>' + esc(k.t('co.gov')) + ' *<select name="gov" id="co-gov" required>' + govOpts + '</select></label>' +
           '<label>' + esc(k.t('co.address')) + ' *<input type="text" name="address" required autocomplete="street-address"/></label>' +
           '<label>' + esc(k.t('co.note')) + '<input type="text" name="note"/></label>' +
@@ -202,10 +203,12 @@
     const phone = els.namedItem('phone').value.replace(/[\s-]/g, '');
     const address = els.namedItem('address').value.trim();
     const note = els.namedItem('note').value.trim();
+    const email = (els.namedItem('email').value || '').trim();
     const honey = els.namedItem('website').value;
     err.hidden = true;
     if (!name || !phone || !govEn || !address) { err.textContent = k.t('err.required'); err.hidden = false; return; }
     if (!/^01[0-9]{9}$/.test(phone)) { err.textContent = k.t('err.phone'); err.hidden = false; return; }
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = k.t('err.email'); err.hidden = false; return; }
     btn.disabled = true;
     btn.textContent = k.t('co.sending');
     const ref = 'KM-' + Date.now().toString(36).toUpperCase().slice(-6);
@@ -213,7 +216,8 @@
     const fee = feeFor(govEn);
     const payload = {
       ref: ref, name: name, phone: phone, gov: govAr, address: address, note: note,
-      items: entries().map(x => ({ name: x.p.name_ar, qty: x.qty })),
+      email: email, fee: fee, subtotal: subtotal(), lang: k.lang,
+      items: entries().map(x => ({ name: (K().lang === 'en' ? K().nameEn(x.p) : x.p.name_ar), qty: x.qty, price: x.p.price })),
       total: subtotal() + fee, website: honey
     };
     fetch(ORDER_ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) })

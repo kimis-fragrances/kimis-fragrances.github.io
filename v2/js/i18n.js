@@ -74,7 +74,9 @@
       'co.title': 'Checkout — cash on delivery',
       'co.name': 'Full name', 'co.phone': 'Mobile number (WhatsApp)',
       'co.gov': 'Governorate', 'co.address': 'Address in detail',
-      'co.note': 'Notes (optional)', 'co.submit': 'Place order',
+      'co.note': 'Notes (optional)',
+      'co.email': 'البريد الإلكتروني (اختياري)',
+      'co.email': 'Email (optional)', 'co.submit': 'Place order',
       'co.summary': 'Order summary', 'co.delivery': 'Delivery (1–2 days)',
       'co.total': 'Total', 'co.sending': 'Placing your order…',
       'ok.title': 'Order received!',
@@ -83,6 +85,8 @@
       'ok.back': 'Back to shopping',
       'err.required': 'Please fill in the required fields',
       'err.phone': 'Please enter a valid Egyptian mobile number (01xxxxxxxxx)',
+      'err.email': 'من فضلك اكتب بريد إلكتروني صحيح',
+      'err.email': 'Please enter a valid email address',
       'err.fail': 'Something went wrong sending your order. Please order on WhatsApp.'
     },
     ar: {

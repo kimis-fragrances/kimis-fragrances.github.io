@@ -53,11 +53,26 @@
 
     document.title = name + ' | KIMI\'S';
 
+    const origTag = esc(K.t('detail.original')) +
+      (p.id === 'royal' ? '' : ' — ' + (en ? esc(p.inspired_en) : esc(p.inspired_ar)));
+    const slider = p.orig_image
+      ? '<div class="detail-slider" dir="ltr">' +
+          '<div class="detail-slider__track">' +
+            '<div class="detail-slide"><img class="detail-image" src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" />' + badge +
+              '<span class="slide-tag">KIMI\'S</span></div>' +
+            '<div class="detail-slide"><img class="detail-image detail-image--orig" src="../' + esc(p.orig_image) + '" alt="' + origTag + '" />' +
+              '<span class="slide-tag">' + origTag + '</span></div>' +
+          '</div>' +
+          '<div class="detail-slider__dots">' +
+            '<button type="button" class="dot is-active" data-i="0" aria-label="KIMI\'S"></button>' +
+            '<button type="button" class="dot" data-i="1" aria-label="' + esc(K.t('detail.original')) + '"></button>' +
+          '</div>' +
+        '</div>'
+      : '<img class="detail-image" src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" />' + badge;
+
     root.innerHTML = '' +
     '<div class="detail-grid">' +
-      '<div class="detail-image-wrap">' +
-        '<img class="detail-image" src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" />' + badge +
-      '</div>' +
+      '<div class="detail-image-wrap">' + slider + '</div>' +
       '<div class="detail-info">' +
         '<h1 class="detail-name">' + esc(name) + '</h1>' +
         (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
@@ -76,6 +91,18 @@
       notesRow(p.notes_mid, 'notes.mid', K) +
       notesRow(p.notes_base, 'notes.base', K) +
     '</section>';
+
+    const track = root.querySelector('.detail-slider__track');
+    if (track) {
+      const dots = Array.from(root.querySelectorAll('.detail-slider__dots .dot'));
+      track.addEventListener('scroll', function () {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((d, j) => d.classList.toggle('is-active', j === i));
+      }, { passive: true });
+      dots.forEach(d => d.addEventListener('click', function () {
+        track.scrollTo({ left: track.clientWidth * Number(d.dataset.i), behavior: 'smooth' });
+      }));
+    }
   }
 
   window.KIMIS_rerender = render;

@@ -25,7 +25,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <!-- META PIXEL SLOT: paste the Meta Pixel base code here when the pixel ID is ready -->
-  <link rel="stylesheet" href="css/style-v2.css?v=35" />
+  <link rel="stylesheet" href="css/style-v2.css?v=36" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 </head>
 <body>
@@ -45,8 +45,13 @@
       <!-- Desktop nav links -->
       <ul class="navbar__links" role="list">
         <li><a href="#hero"     class="nav-link active" data-i18n="nav.home">Home</a></li>
-        <li><a href="#winter"   class="nav-link" data-i18n="nav.winter">Winter</a></li>
-        <li><a href="#summer"   class="nav-link" data-i18n="nav.summer">Summer</a></li>
+        <li class="nav-dropdown">
+          <button type="button" class="nav-link nav-dropdown__toggle" data-i18n="nav.men" aria-expanded="false" aria-haspopup="true">Men</button>
+          <ul class="nav-dropdown__menu" role="list">
+            <li><a href="#winter" class="nav-link" data-i18n="nav.winter">Winter</a></li>
+            <li><a href="#summer" class="nav-link" data-i18n="nav.summer">Summer</a></li>
+          </ul>
+        </li>
         <li><a href="#women"    class="nav-link" data-i18n="nav.women">Women</a></li>
         <li><a href="#contact"  class="nav-link" data-i18n="nav.contact">Contact us</a></li>
       </ul>
@@ -65,8 +70,13 @@
     <div class="mobile-menu" id="mobile-menu" role="menu">
       <ul>
         <li><a href="#hero"     class="nav-link" data-i18n="nav.home">Home</a></li>
-        <li><a href="#winter"   class="nav-link" data-i18n="nav.winter">Winter</a></li>
-        <li><a href="#summer"   class="nav-link" data-i18n="nav.summer">Summer</a></li>
+        <li class="mobile-group">
+          <span class="mobile-group__label" data-i18n="nav.men">Men</span>
+          <ul class="mobile-group__items" role="list">
+            <li><a href="#winter" class="nav-link" data-i18n="nav.winter">Winter</a></li>
+            <li><a href="#summer" class="nav-link" data-i18n="nav.summer">Summer</a></li>
+          </ul>
+        </li>
         <li><a href="#women"    class="nav-link" data-i18n="nav.women">Women</a></li>
         <li><a href="#contact"  class="nav-link" data-i18n="nav.contact">Contact us</a></li>
       </ul>
@@ -310,7 +320,7 @@
   <script src="js/i18n.js?v=13"></script>
   <script src="js/catalog.js?v=19"></script>
   <script src="js/cart.js?v=3"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
   <script src="js/testimonials.js?v=6"></script>
   <script>
     // Set current year in footer

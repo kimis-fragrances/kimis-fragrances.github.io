@@ -47,6 +47,23 @@
   window.addEventListener('scroll', updateActiveLink, { passive: true });
   updateActiveLink(); // run once on load
 
+  /* ── Men dropdown (tap-friendly for iPhone) ── */
+  document.querySelectorAll('.nav-dropdown__toggle').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const li = btn.closest('.nav-dropdown');
+      const open = li.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.nav-dropdown.open').forEach((d) => {
+      d.classList.remove('open');
+      const t = d.querySelector('.nav-dropdown__toggle');
+      if (t) t.setAttribute('aria-expanded', 'false');
+    });
+  });
+
   /* ── Smooth scroll for nav links ── */
   navLinks.forEach((link) => {
     link.addEventListener('click', (e) => {

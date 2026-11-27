@@ -40,7 +40,7 @@
   --transition-med:   0.35s ease;
   --transition-slow:  0.5s ease;
 
-  --font:             'Cairo', 'Segoe UI', Arial, sans-serif;
+  --font:             'Cinzel', 'Cairo', 'Segoe UI', serif;
 
   --shadow-card:      0 4px 28px rgba(0,0,0,0.55);
   --shadow-card-hover:0 14px 44px rgba(0,0,0,0.22), 0 2px 14px rgba(0,0,0,0.65);
@@ -1668,3 +1668,18 @@ html[dir="ltr"] body { text-align: left; }
   .hero__logo-wrap { width: 132px; height: 132px; }
   .hero__logo { width: 118px; height: 118px; }
 }
+
+/* ============================================================
+   POSTER SERIF EVERYWHERE (v13) - Cinzel across the English UI,
+   Cairo kept only for long body text and Arabic fallback
+   ============================================================ */
+.nav-link { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
+.btn, .btn--tile, .lang-toggle { font-family: var(--font-serif); }
+.card__price, .card__currency, .card__volume, .card__perf,
+.hero__badge, .hero__scroll-hint, .section-over,
+.footer__logo-ar, .footer p, .footer a, .marquee { font-family: var(--font-serif); }
+.card__currency, .card__volume { letter-spacing: 0.06em; }
+
+/* Clean companion only for longer reading text */
+.hero__sub, .section-subheading, .contact-card__text, .card__inspired,
+.hero__pre-title + p, .footer__brand p { font-family: 'Cairo', 'Segoe UI', sans-serif; }

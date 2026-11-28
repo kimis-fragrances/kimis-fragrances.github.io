@@ -2373,3 +2373,13 @@ body.cart-open .wa-float { display: none; }
 }
 
 /* cache-nudge 0347 */
+
+/* Header hamburger (opens the menu overlay) */
+.menu-toggle {
+  display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 5px; width: 42px; height: 42px; padding: 0; margin-inline-start: 6px;
+  background: transparent; border: 1px solid rgba(255,255,255,.28); border-radius: 50%;
+  cursor: pointer; transition: border-color .25s ease;
+}
+.menu-toggle:hover { border-color: rgba(255,255,255,.75); }
+.menu-toggle__bar { display: block; width: 16px; height: 1.6px; background: #eee; border-radius: 2px; }

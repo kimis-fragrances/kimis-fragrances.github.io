@@ -25,7 +25,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <!-- META PIXEL SLOT: paste the Meta Pixel base code here when the pixel ID is ready -->
-  <link rel="stylesheet" href="css/style-v2.css?v=53" />
+  <link rel="stylesheet" href="css/style-v2.css?v=54" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 </head>
 <body>
@@ -58,6 +58,12 @@
       </ul>
 
       <button id="lang-toggle" class="lang-toggle" aria-label="Switch language">عربي</button>
+
+      <button type="button" id="menu-open" class="menu-toggle" aria-label="Menu" aria-haspopup="true">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
 
     </nav>
 
@@ -310,11 +316,6 @@
           <span class="footer__logo-ar">كيميز</span>
           <p class="footer__tagline" data-i18n="footer.tagline">Fragrances inspired by the world's most famous brands</p>
           <p class="footer__volume-note" data-i18n="footer.vol">All fragrances 50 ml</p>
-        </div>
-
-        <!-- Menu -->
-        <div class="footer__menu">
-          <button type="button" class="footer__menu-link" id="menu-open" data-i18n="footer.menu">Menu</button>
         </div>
 
         <!-- Social links -->

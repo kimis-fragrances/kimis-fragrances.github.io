@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzVMC3wB9FLnXYrfpdsJd0ZoTkwFz3TmG0qppUivyL--5VAN5VDtvvWBgkvAcyMo-Gu9A/exec';
+  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbztVLzUruKq7wTS9rCUDB8dKKKaAw6J01PTXUnBgcFFfnaNQ_H6Hd0gmHrAZRIhpwjs9g/exec';
   const WA_NUMBER = '201099552221';
   const STORE_KEY = 'kimis_cart';
 

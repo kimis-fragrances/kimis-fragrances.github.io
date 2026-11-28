@@ -25,7 +25,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <!-- META PIXEL SLOT: paste the Meta Pixel base code here when the pixel ID is ready -->
-  <link rel="stylesheet" href="css/style-v2.css?v=51" />
+  <link rel="stylesheet" href="css/style-v2.css?v=52" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 </head>
 <body>
@@ -53,6 +53,7 @@
           </ul>
         </li>
         <li><a href="#women"    class="nav-link" data-i18n="nav.women">Women</a></li>
+        <li><a href="#musk"     class="nav-link" data-i18n="nav.musk">Musk</a></li>
         <li><a href="#contact"  class="nav-link" data-i18n="nav.contact">Contact us</a></li>
       </ul>
 
@@ -132,6 +133,16 @@
     </a>
   </section>
 
+  <section class="tile tile--musk" aria-label="Musk">
+    <a href="#musk" class="tile__link">
+      <div class="tile__bg" aria-hidden="true"></div>
+      <div class="tile__content">
+        <h2 class="tile__title" data-i18n="nav.musk">Musk</h2>
+        <span class="btn--tile" data-i18n="tile.musk.cta">Shop musk</span>
+      </div>
+    </a>
+  </section>
+
   <section class="tile tile--women" aria-label="Women">
     <a href="#women" class="tile__link">
       <div class="tile__bg" aria-hidden="true"></div>
@@ -176,6 +187,19 @@
       <div class="products-grid" role="list" data-section="women"></div>
     </div>
   </section>
+
+  <section class="products products--musk" id="musk" aria-labelledby="musk-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-over" data-i18n="sec.musk.over">THE CATALOG — 04</p>
+        <h2 class="section-heading" id="musk-title" data-i18n="sec.musk">Musk Collection</h2>
+        <p class="section-subheading" data-i18n="sec.musk.sub">Pure musk oils in three signature blends</p>
+      </div>
+      <div class="products-grid" role="list" data-section="musk"></div>
+    </div>
+  </section>
+
+
 
 
   <!-- ══════════════════════════════════════
@@ -331,11 +355,11 @@
   </footer>
 
 
-  <script src="js/i18n.js?v=19"></script>
-  <script src="js/catalog.js?v=21"></script>
+  <script src="js/i18n.js?v=20"></script>
+  <script src="js/catalog.js?v=22"></script>
   <script src="js/cart.js?v=10"></script>
   <script src="js/compare.js?v=3"></script>
-  <script src="js/main.js?v=10"></script>
+  <script src="js/main.js?v=11"></script>
   <script src="js/testimonials.js?v=6"></script>
   <script>
     // Set current year in footer

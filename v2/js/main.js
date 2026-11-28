@@ -132,6 +132,7 @@
         '<a class="menu-page__link menu-page__link--sub" href="#winter" data-i18n="nav.winter">' + t('nav.winter') + '</a>' +
         '<a class="menu-page__link menu-page__link--sub" href="#summer" data-i18n="nav.summer">' + t('nav.summer') + '</a>' +
         '<a class="menu-page__link" href="#women" data-i18n="nav.women">' + t('nav.women') + '</a>' +
+        '<a class="menu-page__link" href="#musk" data-i18n="nav.musk">' + t('nav.musk') + '</a>' +
         '<a class="menu-page__link" href="#contact" data-i18n="nav.contact">' + t('nav.contact') + '</a>' +
       '</nav>';
   }

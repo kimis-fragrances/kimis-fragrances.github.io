@@ -504,6 +504,54 @@
       "stock": "in",
       "story_en": "A bouquet of jasmine and white flowers, timeless and elegant.",
       "story_ar": "باقة ياسمين وزهور بيضاء، أناقة ما بتنتهيش."
+    },
+    {
+      "id": "musk-pomegranate",
+      "name_ar": "مسك الرمان",
+      "inspired_ar": null,
+      "inspired_en": null,
+      "brand_en": null,
+      "price": null,
+      "gender": "musk",
+      "season": null,
+      "image": "assets/musk-pomegranate.webp",
+      "volume": "٣ · ٦ · ١٢ مل",
+      "stock": "out",
+      "story_en": "A harmonious fusion of clean musk and vibrant pomegranate.",
+      "story_ar": "مسك نقي مع انتعاش الرمان.",
+      "order_text": "أهلاً كيميز، عايز أسأل عن مسك الرمان (٣/٦/١٢ مل)"
+    },
+    {
+      "id": "musk-vanilla",
+      "name_ar": "مسك الفانيليا",
+      "inspired_ar": null,
+      "inspired_en": null,
+      "brand_en": null,
+      "price": null,
+      "gender": "musk",
+      "season": null,
+      "image": "assets/musk-vanilla.webp",
+      "volume": "٣ · ٦ · ١٢ مل",
+      "stock": "out",
+      "story_en": "A beautiful blend of musk and warm vanilla.",
+      "story_ar": "مسك مع دفء الفانيليا.",
+      "order_text": "أهلاً كيميز، عايز أسأل عن مسك الفانيليا (٣/٦/١٢ مل)"
+    },
+    {
+      "id": "musk-powder",
+      "name_ar": "مسك البودر",
+      "inspired_ar": null,
+      "inspired_en": null,
+      "brand_en": null,
+      "price": null,
+      "gender": "musk",
+      "season": null,
+      "image": "assets/musk-powder.webp",
+      "volume": "٣ · ٦ · ١٢ مل",
+      "stock": "out",
+      "story_en": "Not just a fragrance, but a signature.",
+      "story_ar": "مش مجرد عطر، ده توقيعك.",
+      "order_text": "أهلاً كيميز، عايز أسأل عن مسك البودر (٣/٦/١٢ مل)"
     }
   ]
 }

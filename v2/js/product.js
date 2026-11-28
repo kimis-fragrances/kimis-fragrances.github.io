@@ -100,23 +100,29 @@
       '<div class="detail-info">' +
         '<h1 class="detail-name">' + esc(name) + '</h1>' +
         '<p class="detail-story">' + esc(en ? (p.story_en || '') : (p.story_ar || '')) + '</p>' +
-        (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
-        perfLine(p, K, en) +
-        '<div class="card__stock">' + stockLine(p, K) + '</div>' +
-        '<div class="detail-price-row">' +
-          '<span class="card__price">' + esc(p.price) + '</span> ' +
-          '<span class="card__currency">' + esc(K.t('card.currency')) + '</span> ' +
-          '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
-        '</div>' +
-        '<button type="button" class="btn btn--ghost detail-add" data-add="' + esc(p.id) + '">' + esc(K.t('detail.add')) + '</button>' +
+        (p.gender === 'musk'
+          ? '<div class="detail-price-row">' +
+            '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
+          '</div>' +
+          '<div class="card__stock">' + stockLine(p, K) + '</div>'
+          : (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
+          perfLine(p, K, en) +
+          '<div class="card__stock">' + stockLine(p, K) + '</div>' +
+          '<div class="detail-price-row">' +
+            '<span class="card__price">' + esc(p.price) + '</span> ' +
+            '<span class="card__currency">' + esc(K.t('card.currency')) + '</span> ' +
+            '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn btn--ghost detail-add" data-add="' + esc(p.id) + '">' + esc(K.t('detail.add')) + '</button>') +
       '</div>' +
     '</div>' +
+    (p.gender === 'musk' ? '' :
     '<section class="notes" aria-label="Notes">' +
       '<h2 class="section-heading">' + esc(K.t('notes.title')) + '</h2>' +
       notesRow(p.notes_top, 'notes.top', K) +
       notesRow(p.notes_mid, 'notes.mid', K) +
       notesRow(p.notes_base, 'notes.base', K) +
-    '</section>' +
+    '</section>') +
     moreCarousel(p, K, en);
 
 
@@ -125,7 +131,7 @@
   window.KIMIS_rerender = render;
 
   const id = new URLSearchParams(location.search).get('id');
-  fetch('../data/products.json?v=15')
+  fetch('../data/products.json?v=16')
     .then(r => r.json())
     .then(data => {
       ALL_PRODUCTS = data.products || [];

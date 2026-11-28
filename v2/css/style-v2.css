@@ -2315,3 +2315,25 @@ body.cart-open .wa-float { display: none; }
 /* === Review fixes === */
 /* Men dropdown: opaque background so links never blend with content behind */
 .nav-dropdown__menu { background: #0a0a0a !important; border: 1px solid rgba(255,255,255,0.14); }
+
+/* Musk cards: price on request */
+.card__price--tba { font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; color: #b9b9b9; }
+.card__story { color: #b9b9b9; font-size: .92rem; line-height: 1.5; min-height: 2.6em; }
+.card--musk .card__image-wrap { background: #0a0a0a; }
+
+/* Musk category tile */
+.tile--musk .tile__bg {
+  background:
+    linear-gradient(200deg, rgba(150,140,110,0.13) 0%, rgba(0,0,0,0) 50%),
+    radial-gradient(ellipse 130% 85% at 50% 0%, #24211a 0%, #12100b 55%, #070605 100%);
+}
+
+/* Out of stock */
+.stock--out { color: #e06565; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.stock--out .stock__dot { background: #e06565; box-shadow: 0 0 6px rgba(224,101,101,.6); }
+.card__oos-tag {
+  position: absolute; top: 12px; inset-inline-start: 12px; z-index: 3;
+  padding: 5px 12px; border: 1px solid rgba(224,101,101,.85); border-radius: 3px;
+  background: rgba(10,10,10,.72); color: #ff8a8a;
+  font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+}

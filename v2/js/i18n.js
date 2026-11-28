@@ -9,6 +9,8 @@
       'feat.over': 'THE SIGNATURE SCENT', 'feat.title': 'ROYAL',
       'feat.sub': 'Inspired by Madawi (Arabian Oud)', 'feat.cta': 'Order it now',
       'nav.winter': 'Winter', 'nav.summer': 'Summer', 'nav.contact': 'Contact us',
+      'nav.musk': 'Musk',
+      'tile.musk.cta': 'Shop musk', 'stock.out': 'Out of stock',
       'hero.pre': 'Welcome to the world of',
       'hero.tagline': "Fragrances inspired by the world's most famous brands",
       'hero.sub': 'Discover our luxury collection with exceptional quality at prices for everyone',
@@ -26,6 +28,10 @@
       'sec.men.sub': "Men's fragrances inspired by the world's most famous brands",
       'sec.women': "Women's Perfumes",
       'sec.women.sub': "Women's fragrances inspired by the world's most famous brands",
+      'sec.musk.over': 'THE CATALOG — 04',
+      'sec.musk': 'Musk Collection',
+      'sec.musk.sub': 'Pure musk oils in three signature blends',
+      'card.price_on_request': 'Price on request', 'card.ask': 'Ask on WhatsApp',
       'sec.winter': "Men's Winter Collection",
       'sec.winter.sub': 'Warm, deep scents made for cold weather',
       'sec.summer': "Men's Summer Collection",
@@ -125,6 +131,12 @@
       'sec.men.sub': 'عطور رجالية مستوحاة من أشهر الماركات العالمية',
       'sec.women': 'عطور حريمي',
       'sec.women.sub': 'عطور نسائية مستوحاة من أشهر الماركات العالمية',
+      'nav.musk': 'مسك',
+      'tile.musk.cta': 'تسوق المسك', 'stock.out': 'نفذت الكمية',
+      'sec.musk.over': 'الكتالوج — ٠٤',
+      'sec.musk': 'مجموعة المسك',
+      'sec.musk.sub': 'مسك نقي بثلاث خلطات مميزة',
+      'card.price_on_request': 'السعر عند الطلب', 'card.ask': 'اسأل عبر واتساب',
       'sec.winter': 'مجموعة الشتاء الرجالية',
       'sec.winter.sub': 'عطور دافئة تقيلة تناسب الجو البارد',
       'sec.summer': 'مجموعة الصيف الرجالية',
@@ -202,7 +214,8 @@
   const NAME_EN = {
     fivar: 'Fever', royal: 'Royal', fruza: 'Fruza', prestige: 'Prestige',
     aura: 'Aura', phantom: 'Phantom', tropica: 'Tropica', symphoria: 'Symphoria',
-    inferno: 'Inferno', berry: 'Berry', desire: 'Desire', glaze: 'Glaze', fairy: 'Fairy'
+    inferno: 'Inferno', berry: 'Berry', desire: 'Desire', glaze: 'Glaze', fairy: 'Fairy',
+    'musk-pomegranate': 'Pomegranate Musk', 'musk-vanilla': 'Vanilla Musk', 'musk-powder': 'Powder Musk'
   };
 
   const TR = {
@@ -233,7 +246,7 @@
     'مسك أبيض': 'White Musk', 'مسك الروم': 'Tuberose', 'مسك': 'Musk', 'نعناع': 'Mint',
     'نوتات بحرية': 'Marine Notes', 'نوتات خشبية': 'Woody Notes', 'هليوتروب': 'Heliotrope',
     'هيل': 'Cardamom', 'ورد بري': 'Wild Rose', 'ورد': 'Rose', 'ياسمين': 'Jasmine',
-    'يوسفي أخضر': 'Green Mandarin', '50 مل': '50 ml', 'صورة مؤقتة': 'Temporary photo'
+    'يوسفي أخضر': 'Green Mandarin', '50 مل': '50 ml', '٣ · ٦ · ١٢ مل': '3 · 6 · 12 ml', 'صورة مؤقتة': 'Temporary photo'
   };
 
   function tr(s) {

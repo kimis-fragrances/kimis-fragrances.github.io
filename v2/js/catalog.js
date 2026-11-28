@@ -14,9 +14,10 @@
   const SILL_EN = { 'قوي': 'Strong', 'قوي جدًا': 'Very strong', 'متوسط': 'Moderate', 'هادئ': 'Soft', 'متوسط إلى قوي': 'Moderate to strong', 'هادئ قريب من الجلد': 'Intimate' };
 
   function stockLine(p, K) {
+    const out = p.stock === 'out';
     const low = p.stock === 'low';
-    return '<span class="stock stock--' + (low ? 'low' : 'in') + '">' +
-      '<span class="stock__dot"></span>' + esc(K.t(low ? 'stock.low' : 'stock.in')) + '</span>';
+    return '<span class="stock stock--' + (out ? 'out' : (low ? 'low' : 'in')) + '">' +
+      '<span class="stock__dot"></span>' + esc(K.t(out ? 'stock.out' : (low ? 'stock.low' : 'stock.in'))) + '</span>';
   }
 
   function perfLine(p, K, en) {
@@ -39,29 +40,36 @@
     const inspired = en
       ? esc(p.inspired_en) + ' <span class="inspired-en">(' + esc(p.brand_en) + ')</span>'
       : esc(p.inspired_ar);
+    const oosTag = p.stock === 'out' ? '<span class="card__oos-tag">' + esc(K.t('stock.out')) + '</span>' : '';
     return '' +
-    '<article class="product-card card--' + (p.gender === 'women' ? 'women' : (p.season || 'none')) + '" role="listitem" aria-label="' + esc(name) + '">' +
+    '<article class="product-card card--' + (p.gender === 'women' ? 'women' : (p.gender === 'musk' ? 'musk' : (p.season || 'none'))) + '" role="listitem" aria-label="' + esc(name) + '">' +
       '<a class="card__link" href="product.html?id=' + esc(p.id) + '" tabindex="-1" aria-hidden="true">' +
         '<div class="card__image-wrap">' +
           '<img src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" class="card__image" loading="lazy" width="400" height="260"/>' +
-          '<div class="card__image-overlay" aria-hidden="true"></div>' + badge +
+          '<div class="card__image-overlay" aria-hidden="true"></div>' + badge + oosTag +
         '</div>' +
       '</a>' +
       '<div class="card__body">' +
         '<a class="card__link" href="product.html?id=' + esc(p.id) + '">' +
           '<h3 class="card__name">' + esc(name) + '</h3>' +
         '</a>' +
-        (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
-        perfLine(p, K, en) +
-        '<div class="card__price-row">' +
-          '<span class="card__price">' + esc(p.price) + '</span>' +
-          '<span class="card__currency">' + esc(K.t('card.currency')) + '</span>' +
-          '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
-        '</div>' +
-        '<div class="card__stock">' + stockLine(p, K) + '</div>' +
-        '<div class="card__actions">' +
-          '<button type="button" class="btn btn--ghost btn--sm" data-add="' + esc(p.id) + '">' + esc(K.t('card.add')) + '</button>' +
-        '</div>' +
+        (p.gender === 'musk'
+          ? '<p class="card__inspired card__story">' + esc(en ? (p.story_en || '') : (p.story_ar || '')) + '</p>' +
+            '<div class="card__price-row">' +
+              '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
+            '</div>' +
+            '<div class="card__stock">' + stockLine(p, K) + '</div>'
+          : (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
+            perfLine(p, K, en) +
+            '<div class="card__price-row">' +
+              '<span class="card__price">' + esc(p.price) + '</span>' +
+              '<span class="card__currency">' + esc(K.t('card.currency')) + '</span>' +
+              '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
+            '</div>' +
+            '<div class="card__stock">' + stockLine(p, K) + '</div>' +
+            '<div class="card__actions">' +
+              '<button type="button" class="btn btn--ghost btn--sm" data-add="' + esc(p.id) + '">' + esc(K.t('card.add')) + '</button>' +
+            '</div>') +
       '</div>' +
     '</article>';
   }
@@ -69,6 +77,7 @@
   function pick(products, section) {
     if (section === 'men') return products.filter(p => p.gender === 'men');
     if (section === 'women') return products.filter(p => p.gender === 'women');
+    if (section === 'musk') return products.filter(p => p.gender === 'musk');
     if (section === 'winter') return products.filter(p => p.gender === 'men' && p.season === 'winter');
     if (section === 'summer') return products.filter(p => p.gender === 'men' && p.season === 'summer');
     return [];
@@ -83,7 +92,7 @@
 
   window.KIMIS_rerender = renderAll;
 
-  fetch('../data/products.json?v=15')
+  fetch('../data/products.json?v=16')
     .then(r => r.json())
     .then(data => { PRODUCTS = data.products; renderAll(); })
     .catch(err => { console.error('catalog load failed', err); });

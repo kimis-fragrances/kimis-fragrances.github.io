@@ -84,7 +84,7 @@
       wa.addEventListener('click', function (e) {
         e.preventDefault();
         const en = K().lang === 'en';
-        const msg = en ? "Hi KIMI'S! I'd like to ask about your fragrances." : 'أهلاً كيميز! عايز أسأل عن العطور.';
+        const msg = en ? "Hi KIMI'S! I'd like to ask about your fragrances." : 'مرحبًا كيميز، أودّ الاستفسار عن العطور.';
         window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
       });
     }
@@ -115,7 +115,7 @@
     }
     const waText = list.map(x => itemName(x) + ' ×' + x.qty).join('، ') +
       ' (' + subtotal() + ' ' + k.t('card.currency') + ')';
-    const wa = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('أهلاً كيميز، عايز أطلب: ' + waText);
+    const wa = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('مرحبًا كيميز، أودّ طلب: ' + waText);
     return '' +
     '<div class="cart-overlay" id="cart-overlay"></div>' +
     '<aside class="cart-drawer" role="dialog" aria-label="' + esc(k.t('cart.title')) + '">' +

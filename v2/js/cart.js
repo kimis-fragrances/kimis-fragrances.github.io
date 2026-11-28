@@ -289,7 +289,7 @@
     const t = e.target.closest('[data-add],[data-inc],[data-dec]');
     if (!t) return;
     if (t.dataset.add) {
-      add(t.dataset.add, true);
+      add(t.dataset.add, false);
       t.classList.add('btn--added');
       setTimeout(() => t.classList.remove('btn--added'), 700);
       return;

@@ -255,7 +255,7 @@
     const note = els.namedItem('note').value.trim();
     const honey = els.namedItem('website').value;
     err.hidden = true;
-    if (!name || !phone || !govEn || !address) { err.textContent = k.t('err.required'); err.hidden = false; return; }
+    if (!name || !phoneL || !govEn || !address) { err.textContent = k.t('err.required'); err.hidden = false; return; }
     if (!/^1[0-9]{9}$/.test(phoneL) || !/^1[0-9]{9}$/.test(whatsappL)) { err.textContent = k.t('err.phone'); err.hidden = false; return; }
     const phone = '20' + phoneL, whatsapp = '20' + whatsappL;
     btn.disabled = true;

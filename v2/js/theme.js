@@ -7,7 +7,7 @@
 
   function label(theme) {
     var ar = (root.getAttribute('lang') || 'en') === 'ar';
-    if (theme === 'light') return ar ? 'الوضع الليلي' : 'Switch to dark mode';
+    if (theme === 'light') return ar ? 'الوضع الداكن' : 'Switch to dark mode';
     return ar ? 'الوضع الفاتح' : 'Switch to light mode';
   }
 

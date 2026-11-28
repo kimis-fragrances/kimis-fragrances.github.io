@@ -85,6 +85,12 @@
       grid.innerHTML = pick(PRODUCTS, grid.dataset.section).map(cardHTML).join('');
     });
     if (window.KIMIS_observeCards) window.KIMIS_observeCards();
+    // Land on the requested section when arriving via a #hash from another page
+    if (location.hash) {
+      const scrollToHash = () => { const el = document.querySelector(location.hash); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+      scrollToHash();
+      setTimeout(scrollToHash, 900);
+    }
   }
 
   window.KIMIS_rerender = renderAll;

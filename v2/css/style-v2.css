@@ -2337,3 +2337,39 @@ body.cart-open .wa-float { display: none; }
   background: rgba(10,10,10,.72); color: #ff8a8a;
   font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
 }
+
+/* Musk size selector buttons */
+.size-btns { display: flex; gap: 8px; justify-content: center; margin: 10px 0 4px; }
+.size-btns--detail { justify-content: flex-start; margin: 14px 0 10px; }
+[dir="rtl"] .size-btns--detail { justify-content: flex-end; }
+.size-btn {
+  padding: 7px 16px; background: transparent; color: #e8e8e8;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 4px;
+  font: inherit; font-size: .82rem; letter-spacing: .1em; cursor: pointer;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+.size-btn:hover { border-color: rgba(255,255,255,.8); }
+.size-btn.is-selected { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+
+/* Subtle ambient glow behind hero logo */
+.hero__logo-wrap { position: relative; }
+.hero__logo-wrap::before {
+  content: ''; position: absolute; inset: -45%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,244,220,0.14) 0%, rgba(255,244,220,0.05) 40%, transparent 70%);
+  animation: heroGlow 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes heroGlow {
+  0%, 100% { opacity: .75; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.06); }
+}
+
+/* Reduced motion: keep the gentle reveal + glow running */
+@media (prefers-reduced-motion: reduce) {
+  .js-anim .product-card, .js-anim .section-header, .js-anim .contact-card, .js-anim .testi-card {
+    transition: opacity .6s ease, transform .6s ease !important;
+  }
+  .hero__logo-wrap::before { animation: heroGlow 8s ease-in-out infinite !important; }
+}
+
+/* cache-nudge 0347 */

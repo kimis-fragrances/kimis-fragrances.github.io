@@ -97,6 +97,13 @@
   }
   window.KIMIS_observeCards();
 
+  /* Musk size selector (single-select per group) */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.size-btn');
+    if (!btn) return;
+    btn.closest('.size-btns').querySelectorAll('.size-btn').forEach(b => b.classList.toggle('is-selected', b === btn));
+  });
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }

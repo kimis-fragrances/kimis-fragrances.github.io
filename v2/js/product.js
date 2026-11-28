@@ -102,8 +102,10 @@
         '<h1 class="detail-name">' + esc(name) + '</h1>' +
         '<p class="detail-story">' + esc(en ? (p.story_en || '') : (p.story_ar || '')) + '</p>' +
         (p.gender === 'musk'
-          ? '<div class="detail-price-row">' +
-            '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
+          ? '<div class="size-btns size-btns--detail" role="group" aria-label="Size">' +
+            '<button type="button" class="size-btn" data-size="3">' + esc(K.t('size.3')) + '</button>' +
+            '<button type="button" class="size-btn" data-size="6">' + esc(K.t('size.6')) + '</button>' +
+            '<button type="button" class="size-btn" data-size="12">' + esc(K.t('size.12')) + '</button>' +
           '</div>' +
           '<div class="card__stock">' + stockLine(p, K) + '</div>'
           : (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +

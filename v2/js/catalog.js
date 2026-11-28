@@ -88,8 +88,8 @@
     // Land on the requested section when arriving via a #hash from another page
     if (location.hash) {
       const scrollToHash = () => { const el = document.querySelector(location.hash); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
-      scrollToHash();
-      setTimeout(scrollToHash, 900);
+      [0, 400, 1200, 2500, 4000].forEach((ms) => setTimeout(scrollToHash, ms));
+      window.addEventListener('load', scrollToHash, { once: true });
     }
   }
 

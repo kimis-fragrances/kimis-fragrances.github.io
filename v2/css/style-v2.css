@@ -2405,3 +2405,6 @@ body.cart-open .wa-float { display: none; }
 .info-page { align-items: flex-start; }
 .info-page .section-header, .info-page .tip, .info-page .story__text { opacity: 1 !important; transform: none !important; }
 .info-page .story__text { margin: 0 0 20px; line-height: 1.9; font-size: 1.02rem; }
+
+/* Clean card: keep the "inspired by" line visible */
+.card__image[src*="clean"]{object-position:center top;}

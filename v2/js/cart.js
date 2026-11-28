@@ -31,10 +31,27 @@
   }
   function K() { return window.KIMIS; }
   function prod(id) { return PRODUCTS.find(p => p.id === id); }
-  function entries() { return Object.keys(cart).map(id => ({ p: prod(id), qty: cart[id] })).filter(x => x.p && x.qty > 0); }
+  function parseKey(key) { const i = key.indexOf('|'); return i < 0 ? { id: key, size: null } : { id: key.slice(0, i), size: key.slice(i + 1) }; }
+  function entries() {
+    return Object.keys(cart).map(key => {
+      const k = parseKey(key); const p = prod(k.id);
+      return p ? { p: p, qty: cart[key], size: k.size, key: key } : null;
+    }).filter(x => x && x.qty > 0);
+  }
   function count() { return entries().reduce((n, x) => n + x.qty, 0); }
-  function subtotal() { return entries().reduce((n, x) => n + x.p.price * x.qty, 0); }
+  function unitPrice(x) { return (x.size && x.p.size_prices && x.p.size_prices[x.size]) || x.p.price; }
+  function subtotal() { return entries().reduce((n, x) => n + unitPrice(x) * x.qty, 0); }
   function pname(p) { return K().lang === 'en' ? K().nameEn(p) : p.name_ar; }
+  function itemName(x) { return pname(x.p) + (x.size ? ' ' + x.size + ' ml' : ''); }
+  /* Egyptian mobile → 10-digit local part (1xxxxxxxxx), any prefix tolerated */
+  function normEG(v) {
+    let s = String(v || '').replace(/\D/g, '');
+    while ((s.indexOf('0') === 0 || s.indexOf('20') === 0) && s.length > 10) {
+      s = s.indexOf('20') === 0 ? s.slice(2) : s.slice(1);
+    }
+    if (s.indexOf('0') === 0) s = s.slice(1);
+    return s;
+  }
 
   /* ── Inject UI skeleton ── */
   function inject() {
@@ -85,18 +102,18 @@
         '<div class="cart-item">' +
           '<img src="../' + esc(x.p.image) + '" alt="" class="cart-item__img"/>' +
           '<div class="cart-item__info">' +
-            '<span class="cart-item__name">' + esc(pname(x.p)) + '</span>' +
-            '<span class="cart-item__price">' + x.p.price + ' ' + esc(k.t('card.currency')) + '</span>' +
+            '<span class="cart-item__name">' + esc(itemName(x)) + '</span>' +
+            '<span class="cart-item__price">' + unitPrice(x) + ' ' + esc(k.t('card.currency')) + '</span>' +
           '</div>' +
           '<div class="cart-item__qty">' +
-            '<button data-dec="' + esc(x.p.id) + '" aria-label="-">−</button>' +
+            '<button data-dec="' + esc(x.key) + '" aria-label="-">−</button>' +
             '<span>' + x.qty + '</span>' +
-            '<button data-inc="' + esc(x.p.id) + '" aria-label="+">+</button>' +
+            '<button data-inc="' + esc(x.key) + '" aria-label="+">+</button>' +
           '</div>' +
         '</div>'
       ).join('');
     }
-    const waText = list.map(x => pname(x.p) + ' ×' + x.qty).join('، ') +
+    const waText = list.map(x => itemName(x) + ' ×' + x.qty).join('، ') +
       ' (' + subtotal() + ' ' + k.t('card.currency') + ')';
     const wa = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('أهلاً كيميز، عايز أطلب: ' + waText);
     return '' +
@@ -171,7 +188,7 @@
     const k = K(), en = k.lang === 'en';
     const list = entries();
     const lines = list.map(x =>
-      '<div class="co-line"><span>' + esc(pname(x.p)) + ' ×' + x.qty + '</span><span>' + (x.p.price * x.qty) + '</span></div>'
+      '<div class="co-line"><span>' + esc(itemName(x)) + ' ×' + x.qty + '</span><span>' + (unitPrice(x) * x.qty) + '</span></div>'
     ).join('');
     const govOpts = '<option value=""></option>' + GOVS.map(g =>
       '<option value="' + esc(g[0]) + '">' + esc(en ? g[0] : g[1]) + '</option>').join('');
@@ -190,8 +207,8 @@
         '</div>' +
         '<form id="co-form" novalidate>' +
           '<label>' + esc(k.t('co.name')) + ' *<input type="text" name="name" required autocomplete="name"/></label>' +
-          '<label>' + esc(k.t('co.phone')) + ' *<input type="tel" name="phone" required autocomplete="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr"/></label>' +
-          '<label>' + esc(k.t('co.wa')) + ' *<input type="tel" name="whatsapp" required inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr"/><span class="co-field-hint">' + esc(k.t('co.wa.hint')) + '</span></label>' +
+          '<label>' + esc(k.t('co.phone')) + ' *<span class="co-phone-wrap"><span class="co-phone-prefix" dir="ltr">+20</span><input type="tel" name="phone" required inputmode="numeric" placeholder="1xxxxxxxxx" dir="ltr"/></span></label>' +
+          '<label>' + esc(k.t('co.wa')) + ' *<span class="co-phone-wrap"><span class="co-phone-prefix" dir="ltr">+20</span><input type="tel" name="whatsapp" required inputmode="numeric" placeholder="1xxxxxxxxx" dir="ltr"/></span><span class="co-field-hint">' + esc(k.t('co.wa.hint')) + '</span></label>' +
           '<label>' + esc(k.t('co.gov')) + ' *<select name="gov" id="co-gov" required>' + govOpts + '</select></label>' +
           '<label>' + esc(k.t('co.address')) + ' *<input type="text" name="address" required autocomplete="street-address"/></label>' +
           '<label>' + esc(k.t('co.note')) + '<input type="text" name="note"/></label>' +
@@ -232,14 +249,15 @@
     const btn = document.getElementById('co-submit');
     const els = f.elements;
     const name = els.namedItem('name').value.trim();
-    const phone = els.namedItem('phone').value.replace(/[\s-]/g, '');
-    const whatsapp = els.namedItem('whatsapp').value.replace(/[\s-]/g, '');
+    const phoneL = normEG(els.namedItem('phone').value);
+    const whatsappL = normEG(els.namedItem('whatsapp').value);
     const address = els.namedItem('address').value.trim();
     const note = els.namedItem('note').value.trim();
     const honey = els.namedItem('website').value;
     err.hidden = true;
     if (!name || !phone || !govEn || !address) { err.textContent = k.t('err.required'); err.hidden = false; return; }
-    if (!/^01[0-9]{9}$/.test(phone) || !/^01[0-9]{9}$/.test(whatsapp)) { err.textContent = k.t('err.phone'); err.hidden = false; return; }
+    if (!/^1[0-9]{9}$/.test(phoneL) || !/^1[0-9]{9}$/.test(whatsappL)) { err.textContent = k.t('err.phone'); err.hidden = false; return; }
+    const phone = '20' + phoneL, whatsapp = '20' + whatsappL;
     btn.disabled = true;
     btn.textContent = k.t('co.sending');
     const ref = 'KM-' + Date.now().toString(36).toUpperCase().slice(-6);
@@ -248,7 +266,7 @@
     const payload = {
       ref: ref, name: name, phone: phone, whatsapp: whatsapp, gov: govAr, address: address, note: note,
       fee: fee, subtotal: subtotal(), lang: k.lang,
-      items: entries().map(x => ({ name: (K().lang === 'en' ? K().nameEn(x.p) : x.p.name_ar), qty: x.qty, price: x.p.price })),
+      items: entries().map(x => ({ name: (K().lang === 'en' ? K().nameEn(x.p) : x.p.name_ar), qty: x.qty, price: unitPrice(x), size: x.size ? x.size + ' ml' : '' })),
       total: subtotal() + fee, website: honey
     };
     fetch(ORDER_ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) })

@@ -105,7 +105,7 @@
       'ok.ref': 'Order number', 'ok.wa': 'Reach us on WhatsApp',
       'ok.back': 'Back to shopping',
       'err.required': 'Please fill in the required fields',
-      'err.phone': 'Please enter a valid Egyptian mobile number (01xxxxxxxxx)',
+      'err.phone': 'Please enter a valid Egyptian mobile number (+20 1xxxxxxxxx)',
       'err.email': 'من فضلك اكتب بريد إلكتروني صحيح',
       'err.email': 'Please enter a valid email address',
       'err.fail': 'Something went wrong sending your order. Please order on WhatsApp.'
@@ -210,7 +210,7 @@
       'ok.ref': 'رقم الطلب', 'ok.wa': 'كلمنا واتساب',
       'ok.back': 'ارجع للتسوق',
       'err.required': 'من فضلك املأ البيانات المطلوبة',
-      'err.phone': 'من فضلك اكتب رقم موبايل مصري صحيح (01xxxxxxxxx)',
+      'err.phone': 'من فضلك اكتب رقم موبايل مصري صحيح (+20 1xxxxxxxxx)',
       'err.fail': 'حصلت مشكلة في إرسال الطلب. من فضلك اطلب عبر واتساب.'
     }
   };

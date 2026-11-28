@@ -2112,6 +2112,11 @@ body.cart-open { overflow: hidden; }
 .co-back { background: none; border: none; cursor: pointer; }
 .co-back-primary { padding: 13px 34px !important; margin-top: 20px !important; }
 .co-field-hint { display: block; font-size: 0.72rem; opacity: 0.55; margin-top: 2px; }
+.co-phone-wrap { display: flex; align-items: center; gap: 8px; direction: ltr; }
+.co-phone-prefix { color: #fff; opacity: 0.85; font-size: 0.92rem; font-weight: 700; flex-shrink: 0; }
+.co-phone-wrap input { flex: 1; min-width: 0; }
+.card__sizes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.card__size { border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 2px 10px; font-size: 0.7rem; letter-spacing: 0.04em; opacity: 0.85; }
 .cart-count[hidden] { display: none; }
 
 /* gentle add-to-cart feedback */

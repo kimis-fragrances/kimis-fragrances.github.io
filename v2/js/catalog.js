@@ -55,6 +55,13 @@
         '</a>' +
         (p.gender === 'musk'
           ? '<p class="card__inspired card__story">' + esc(en ? (p.story_en || '') : (p.story_ar || '')) + '</p>' +
+            (p.size_prices
+              ? '<div class="card__sizes">' +
+                '<span class="card__size">' + esc(K.t('size.3')) + ' · ' + p.size_prices['3'] + '</span>' +
+                '<span class="card__size">' + esc(K.t('size.6')) + ' · ' + p.size_prices['6'] + '</span>' +
+                '<span class="card__size">' + esc(K.t('size.12')) + ' · ' + p.size_prices['12'] + '</span>' +
+              '</div>'
+              : '') +
             '<div class="card__stock">' + stockLine(p, K) + '</div>'
           : (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
             perfLine(p, K, en) +
@@ -95,7 +102,7 @@
 
   window.KIMIS_rerender = renderAll;
 
-  fetch('../data/products.json?v=16')
+  fetch('../data/products.json?v=17')
     .then(r => r.json())
     .then(data => { PRODUCTS = data.products; renderAll(); })
     .catch(err => { console.error('catalog load failed', err); });

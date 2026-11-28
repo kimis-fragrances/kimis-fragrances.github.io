@@ -103,11 +103,16 @@
         '<p class="detail-story">' + esc(en ? (p.story_en || '') : (p.story_ar || '')) + '</p>' +
         (p.gender === 'musk'
           ? '<div class="size-btns size-btns--detail" role="group" aria-label="Size">' +
-            '<button type="button" class="size-btn" data-size="3">' + esc(K.t('size.3')) + '</button>' +
+            '<button type="button" class="size-btn is-selected" data-size="3">' + esc(K.t('size.3')) + '</button>' +
             '<button type="button" class="size-btn" data-size="6">' + esc(K.t('size.6')) + '</button>' +
             '<button type="button" class="size-btn" data-size="12">' + esc(K.t('size.12')) + '</button>' +
           '</div>' +
-          '<div class="card__stock">' + stockLine(p, K) + '</div>'
+          '<div class="detail-price-row">' +
+            '<span class="card__price" id="detail-price">' + (p.size_prices ? p.size_prices['3'] : esc(p.price)) + '</span> ' +
+            '<span class="card__currency">' + esc(K.t('card.currency')) + '</span>' +
+          '</div>' +
+          '<div class="card__stock">' + stockLine(p, K) + '</div>' +
+          '<button type="button" class="btn btn--ghost detail-add" id="musk-add" data-add="' + esc(p.id) + '|3">' + esc(K.t('detail.add')) + '</button>'
           : (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
           perfLine(p, K, en) +
           '<div class="card__stock">' + stockLine(p, K) + '</div>' +
@@ -134,7 +139,7 @@
   window.KIMIS_rerender = render;
 
   const id = new URLSearchParams(location.search).get('id');
-  fetch('../data/products.json?v=16')
+  fetch('../data/products.json?v=17')
     .then(r => r.json())
     .then(data => {
       ALL_PRODUCTS = data.products || [];
@@ -143,6 +148,14 @@
     })
     .catch(() => { PRODUCT = null; render(); });
 
-  /* Size-selector clicks are handled by main.js (loaded on this page too). */
+  /* Musk size → price + add-to-cart key */
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.size-btn');
+    if (!btn || !PRODUCT || !PRODUCT.size_prices) return;
+    const priceEl = document.getElementById('detail-price');
+    if (priceEl) priceEl.textContent = PRODUCT.size_prices[btn.dataset.size];
+    const addBtn = document.getElementById('musk-add');
+    if (addBtn) addBtn.setAttribute('data-add', PRODUCT.id + '|' + btn.dataset.size);
+  });
 
 })();

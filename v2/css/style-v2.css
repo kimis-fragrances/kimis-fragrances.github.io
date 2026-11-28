@@ -2218,3 +2218,45 @@ body.cart-open .wa-float { display: none; }
   color: #b5b5b5; font-size: 14px; line-height: 1.9; font-style: italic;
   margin: 10px 0 2px; max-width: 46ch;
 }
+
+/* ── Footer menu entry ── */
+.footer__menu { display: flex; justify-content: center; margin: 6px 0 2px; }
+.footer__menu-link {
+  background: none; border: 1px solid rgba(255,255,255,.28); border-radius: 999px;
+  color: #e8e8e8; cursor: pointer; text-decoration: none;
+  font-family: Cinzel, serif; font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+  padding: 12px 34px; transition: border-color .3s, color .3s;
+}
+[dir="rtl"] .footer__menu-link { font-family: 'Noto Kufi Arabic', sans-serif; letter-spacing: 0; font-size: 14px; }
+.footer__menu-link:hover { border-color: rgba(255,255,255,.65); color: #fff; }
+
+/* ── Menu page ── */
+.menu-page {
+  position: fixed; inset: 0; z-index: 1400; background: #060606;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .35s ease;
+}
+.menu-page--open { opacity: 1; pointer-events: auto; }
+.menu-page__close {
+  position: absolute; top: 18px; inset-inline-end: 20px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: none; border: 1px solid rgba(255,255,255,.3); color: #e8e8e8;
+  font-size: 15px; cursor: pointer; transition: border-color .3s;
+}
+.menu-page__close:hover { border-color: #fff; }
+.menu-page__nav { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; padding: 0 40px; }
+.menu-page__link {
+  color: #f0f0f0; text-decoration: none;
+  font-family: Cinzel, serif; font-size: 21px; letter-spacing: .3em; text-transform: uppercase;
+  transition: color .3s, padding .3s;
+}
+[dir="rtl"] .menu-page__link { font-family: 'Noto Kufi Arabic', sans-serif; letter-spacing: 0; font-size: 23px; }
+.menu-page__link:hover { color: #fff; }
+.menu-page__link--sub { font-size: 15px; color: #a9a9a9; padding-inline-start: 30px; letter-spacing: .24em; }
+[dir="rtl"] .menu-page__link--sub { font-size: 17px; }
+.menu-page__link--sub:hover { color: #e8e8e8; }
+.menu-page__group {
+  color: #6f6f6f; font-family: Cinzel, serif; font-size: 12px; letter-spacing: .34em;
+  text-transform: uppercase; margin-bottom: -12px;
+}
+[dir="rtl"] .menu-page__group { font-family: 'Noto Kufi Arabic', sans-serif; letter-spacing: 0; font-size: 13px; }

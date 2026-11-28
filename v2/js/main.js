@@ -74,34 +74,9 @@
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        // Close mobile menu if open
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileMenu) mobileMenu.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
       }
     });
   });
-
-  /* ── Mobile hamburger toggle ── */
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobile-menu');
-
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('open');
-      hamburger.classList.toggle('active');
-      hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-
-    // Close on outside click
-    document.addEventListener('click', (e) => {
-      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
-        mobileMenu.classList.remove('open');
-        hamburger.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
 
   /* ── Card entrance animation via IntersectionObserver ── */
   // Cards are rendered async by catalog.js; expose an observer hook it calls after render.
@@ -143,3 +118,48 @@
     toTop.classList.toggle('to-top--show', window.scrollY > 600);
   }, { passive: true });
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── Menu page (footer entry) ── */
+  const menuPage = document.createElement('div');
+  menuPage.className = 'menu-page';
+  menuPage.id = 'menu-page';
+  menuPage.setAttribute('role', 'dialog');
+  menuPage.setAttribute('aria-label', 'Menu');
+  document.body.appendChild(menuPage);
+
+  function menuHTML() {
+    const t = (k) => window.KIMIS.t(k);
+    return '' +
+      '<button type="button" class="menu-page__close" id="menu-page-close" aria-label="Close">✕</button>' +
+      '<nav class="menu-page__nav">' +
+        '<a class="menu-page__link" href="#hero">' + t('nav.home') + '</a>' +
+        '<span class="menu-page__group">' + t('nav.men') + '</span>' +
+        '<a class="menu-page__link menu-page__link--sub" href="#winter">' + t('nav.winter') + '</a>' +
+        '<a class="menu-page__link menu-page__link--sub" href="#summer">' + t('nav.summer') + '</a>' +
+        '<a class="menu-page__link" href="#women">' + t('nav.women') + '</a>' +
+        '<a class="menu-page__link" href="#contact">' + t('nav.contact') + '</a>' +
+      '</nav>';
+  }
+  function openMenuPage() {
+    menuPage.innerHTML = menuHTML();
+    menuPage.classList.add('menu-page--open');
+    document.body.classList.add('cart-open');
+    document.getElementById('menu-page-close').addEventListener('click', closeMenuPage);
+  }
+  function closeMenuPage() {
+    menuPage.classList.remove('menu-page--open');
+    document.body.classList.remove('cart-open');
+    if (location.hash === '#menu') history.replaceState(null, '', location.pathname + location.search);
+  }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#menu-open')) { e.preventDefault(); openMenuPage(); return; }
+    const link = e.target.closest('.menu-page__link');
+    if (link) {
+      e.preventDefault();
+      closeMenuPage();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenuPage(); });
+  if (location.hash === '#menu') openMenuPage();

@@ -58,29 +58,9 @@
 
       <button id="lang-toggle" class="lang-toggle" aria-label="Switch language">عربي</button>
 
-      <!-- Mobile hamburger -->
-      <button class="hamburger" id="hamburger" aria-label="فتح القائمة" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
     </nav>
 
     <!-- Mobile dropdown menu -->
-    <div class="mobile-menu" id="mobile-menu" role="menu">
-      <ul>
-        <li><a href="#hero"     class="nav-link" data-i18n="nav.home">Home</a></li>
-        <li class="mobile-group">
-          <span class="mobile-group__label" data-i18n="nav.men">Men</span>
-          <ul class="mobile-group__items" role="list">
-            <li><a href="#winter" class="nav-link" data-i18n="nav.winter">Winter</a></li>
-            <li><a href="#summer" class="nav-link" data-i18n="nav.summer">Summer</a></li>
-          </ul>
-        </li>
-        <li><a href="#women"    class="nav-link" data-i18n="nav.women">Women</a></li>
-        <li><a href="#contact"  class="nav-link" data-i18n="nav.contact">Contact us</a></li>
-      </ul>
-    </div>
   </header>
 
 
@@ -308,6 +288,11 @@
           <p class="footer__volume-note" data-i18n="footer.vol">All fragrances 50 ml</p>
         </div>
 
+        <!-- Menu -->
+        <div class="footer__menu">
+          <button type="button" class="footer__menu-link" id="menu-open" data-i18n="footer.menu">Menu</button>
+        </div>
+
         <!-- Social links -->
         <div class="footer__social">
           <a
@@ -350,7 +335,7 @@
   <script src="js/catalog.js?v=20"></script>
   <script src="js/cart.js?v=10"></script>
   <script src="js/compare.js?v=2"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/main.js?v=7"></script>
   <script src="js/testimonials.js?v=6"></script>
   <script>
     // Set current year in footer

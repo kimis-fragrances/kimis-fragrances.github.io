@@ -938,7 +938,7 @@ html[dir="rtl"] .nav-dropdown__menu { transform: translateX(50%); }
 
 .contact-card__icon--ig {
   background: rgba(255,255,255,0.12);
-  color: #2a2a2a;
+  color: #ffffff;
 }
 
 .contact-card__title {
@@ -1462,6 +1462,13 @@ html[dir="rtl"] .nav-dropdown__menu { transform: translateX(50%); }
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Gentle ambient motion stays on under reduced motion (no vestibular risk, brand-defining) */
+@media (prefers-reduced-motion: reduce) {
+  .hero__logo-wrap { animation: logoFloat 6.5s ease-in-out infinite !important; }
+  .hero__logo { animation: logoSpin 42s linear infinite !important; }
+  .marquee__track { animation: marquee 30s linear infinite !important; }
 }
 
 /* ============================================================

@@ -2287,3 +2287,10 @@ body.cart-open .wa-float { display: none; }
 .product-card.card--winter { border-color: rgba(196,164,106,0.34); }
 .product-card.card--summer { border-color: rgba(127,184,196,0.30); }
 .product-card.card--women  { border-color: rgba(214,164,157,0.32); }
+
+/* === Review fixes === */
+/* Inspired-by line in soft muted gold (winter accent family), cards + product page */
+.card__inspired, .card__inspired .inspired-en { color: #c9a868 !important; }
+.card__inspired .inspired-label { color: rgba(201,168,104,0.72) !important; }
+/* Men dropdown: opaque background so links never blend with content behind */
+.nav-dropdown__menu { background: #0a0a0a !important; border: 1px solid rgba(255,255,255,0.14); }

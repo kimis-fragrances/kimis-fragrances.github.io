@@ -2371,3 +2371,5 @@ body.cart-open .wa-float { display: none; }
   }
   .hero__logo-wrap::before { animation: heroGlow 8s ease-in-out infinite !important; }
 }
+
+/* cache-nudge 0347 */

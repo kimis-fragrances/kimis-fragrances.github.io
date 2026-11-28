@@ -128,9 +128,9 @@ img { display: block; max-width: 100%; }
 }
 
 .navbar.scrolled {
-  background: rgba(8,8,8,0.62);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(8,8,8,0.74);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 /* Brand inside nav */
@@ -1599,7 +1599,7 @@ html[dir="ltr"] body { text-align: left; }
 }
 .hero::before {
   content: ''; position: absolute; inset: 0;
-  background: url('../../assets/fivar.jpg') center 28% / cover no-repeat;
+  background: url('../../assets/fivar.webp') center 28% / cover no-repeat;
   filter: grayscale(1) brightness(0.6) contrast(1.05);
   opacity: 0.6;
 }
@@ -1611,8 +1611,9 @@ html[dir="ltr"] body { text-align: left; }
 .hero__scroll-hint { z-index: 2; }
 .hero__glow, .hero__deco { display: none; }
 
-/* The logo itself is the animated element: slow elegant spin, rings stay static */
+/* The logo itself is the animated element: gentle float on the wrap, slow spin on the logo, rings stay static */
 .hero__logo-wrap::before, .hero__logo-wrap::after { animation: none; }
+.hero__logo-wrap { animation: logoFloat 5.5s ease-in-out 1.3s infinite; }
 .hero__logo {
   animation: logoDrop 1.1s cubic-bezier(.22,1.4,.36,1) both,
              logoSpin 42s linear 1.4s infinite;

@@ -7,58 +7,40 @@
   /* ── Progressive enhancement: opt-in animations ── */
   document.documentElement.classList.add('js-anim');
 
-  /* ── Navbar scroll behavior ── */
+  /* ── Scroll handling: one rAF-throttled listener for navbar, active link, progress ── */
   const navbar = document.getElementById('navbar');
-  let lastScrollY = window.scrollY;
-
-  window.addEventListener('scroll', () => {
-    const currentScrollY = window.scrollY;
-
-    // Add scrolled class for subtle style change after leaving top
-    if (currentScrollY > 60) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-
-    lastScrollY = currentScrollY;
-  }, { passive: true });
-
-  /* ── Active nav link on scroll ── */
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
-
-  function updateActiveLink() {
-    const scrollMid = window.scrollY + window.innerHeight / 3;
-
-    sections.forEach((section) => {
-      const top    = section.offsetTop;
-      const bottom = top + section.offsetHeight;
-
-      if (scrollMid >= top && scrollMid < bottom) {
-        const id = section.getAttribute('id');
-        navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-        });
-      }
-    });
+  let sectionTops = [];
+  function cacheSectionTops() {
+    sectionTops = Array.from(sections).map(sec => ({ id: sec.getAttribute('id'), top: sec.offsetTop, bottom: sec.offsetTop + sec.offsetHeight }));
   }
+  cacheSectionTops();
 
-  window.addEventListener('scroll', updateActiveLink, { passive: true });
-  updateActiveLink(); // run once on load
-
-  /* ── Scroll progress line (2px, top) ── */
   const progress = document.createElement('div');
   progress.id = 'scroll-progress';
   progress.setAttribute('aria-hidden', 'true');
   document.body.appendChild(progress);
-  function updateProgress() {
+
+  let scrollTicking = false;
+  function onScroll() {
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 60);
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    const scrollMid = y + window.innerHeight / 3;
+    let activeId = null;
+    for (const s2 of sectionTops) {
+      if (scrollMid >= s2.top && scrollMid < s2.bottom) { activeId = s2.id; break; }
+    }
+    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + activeId));
+    scrollTicking = false;
   }
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', updateProgress);
-  updateProgress();
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener('resize', () => { cacheSectionTops(); onScroll(); });
+  onScroll(); // run once on load
 
   /* ── Men dropdown (tap-friendly for iPhone) ── */
   document.querySelectorAll('.nav-dropdown__toggle').forEach((btn) => {

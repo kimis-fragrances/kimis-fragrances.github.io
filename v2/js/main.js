@@ -47,6 +47,19 @@
   window.addEventListener('scroll', updateActiveLink, { passive: true });
   updateActiveLink(); // run once on load
 
+  /* ── Scroll progress line (2px, top) ── */
+  const progress = document.createElement('div');
+  progress.id = 'scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
   /* ── Men dropdown (tap-friendly for iPhone) ── */
   document.querySelectorAll('.nav-dropdown__toggle').forEach((btn) => {
     btn.addEventListener('click', (e) => {

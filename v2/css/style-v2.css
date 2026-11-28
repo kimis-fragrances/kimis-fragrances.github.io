@@ -2262,3 +2262,19 @@ body.cart-open .wa-float { display: none; }
   text-transform: uppercase; margin-bottom: -12px;
 }
 [dir="rtl"] .menu-page__group { font-family: 'Noto Kufi Arabic', sans-serif; letter-spacing: 0; font-size: 13px; }
+
+/* === AI-review accents (revertable): scroll progress + season hairlines === */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(245,240,230,0.92);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 1001;
+  pointer-events: none;
+  transition: transform .08s linear;
+}
+.product-card.card--winter { border-color: rgba(196,164,106,0.34); }
+.product-card.card--summer { border-color: rgba(127,184,196,0.30); }
+.product-card.card--women  { border-color: rgba(214,164,157,0.32); }

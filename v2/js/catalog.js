@@ -40,7 +40,7 @@
       ? esc(p.inspired_en) + ' <span class="inspired-en">(' + esc(p.brand_en) + ')</span>'
       : esc(p.inspired_ar);
     return '' +
-    '<article class="product-card" role="listitem" aria-label="' + esc(name) + '">' +
+    '<article class="product-card card--' + (p.gender === 'women' ? 'women' : (p.season || 'none')) + '" role="listitem" aria-label="' + esc(name) + '">' +
       '<a class="card__link" href="product.html?id=' + esc(p.id) + '" tabindex="-1" aria-hidden="true">' +
         '<div class="card__image-wrap">' +
           '<img src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" class="card__image" loading="lazy" width="400" height="260"/>' +

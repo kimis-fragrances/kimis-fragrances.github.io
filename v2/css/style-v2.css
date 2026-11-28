@@ -2110,6 +2110,8 @@ body.cart-open { overflow: hidden; }
 .co-ref { font-size: 0.95rem; }
 .co-success-inner .btn--whatsapp { width: auto; padding: 12px 26px; margin-top: 12px; }
 .co-back { background: none; border: none; cursor: pointer; }
+.co-back-primary { padding: 13px 34px !important; margin-top: 20px !important; }
+.co-field-hint { display: block; font-size: 0.72rem; opacity: 0.55; margin-top: 2px; }
 .cart-count[hidden] { display: none; }
 
 /* gentle add-to-cart feedback */

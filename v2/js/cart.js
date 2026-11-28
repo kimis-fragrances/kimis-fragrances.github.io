@@ -191,6 +191,7 @@
         '<form id="co-form" novalidate>' +
           '<label>' + esc(k.t('co.name')) + ' *<input type="text" name="name" required autocomplete="name"/></label>' +
           '<label>' + esc(k.t('co.phone')) + ' *<input type="tel" name="phone" required autocomplete="tel" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr"/></label>' +
+          '<label>' + esc(k.t('co.wa')) + ' *<input type="tel" name="whatsapp" required inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr"/><span class="co-field-hint">' + esc(k.t('co.wa.hint')) + '</span></label>' +
           '<label>' + esc(k.t('co.gov')) + ' *<select name="gov" id="co-gov" required>' + govOpts + '</select></label>' +
           '<label>' + esc(k.t('co.address')) + ' *<input type="text" name="address" required autocomplete="street-address"/></label>' +
           '<label>' + esc(k.t('co.note')) + '<input type="text" name="note"/></label>' +
@@ -232,19 +233,20 @@
     const els = f.elements;
     const name = els.namedItem('name').value.trim();
     const phone = els.namedItem('phone').value.replace(/[\s-]/g, '');
+    const whatsapp = els.namedItem('whatsapp').value.replace(/[\s-]/g, '');
     const address = els.namedItem('address').value.trim();
     const note = els.namedItem('note').value.trim();
     const honey = els.namedItem('website').value;
     err.hidden = true;
     if (!name || !phone || !govEn || !address) { err.textContent = k.t('err.required'); err.hidden = false; return; }
-    if (!/^01[0-9]{9}$/.test(phone)) { err.textContent = k.t('err.phone'); err.hidden = false; return; }
+    if (!/^01[0-9]{9}$/.test(phone) || !/^01[0-9]{9}$/.test(whatsapp)) { err.textContent = k.t('err.phone'); err.hidden = false; return; }
     btn.disabled = true;
     btn.textContent = k.t('co.sending');
     const ref = 'KM-' + Date.now().toString(36).toUpperCase().slice(-6);
     const govAr = (GOVS.find(g => g[0] === govEn) || [govEn, govEn])[1];
     const fee = feeFor(govEn);
     const payload = {
-      ref: ref, name: name, phone: phone, gov: govAr, address: address, note: note,
+      ref: ref, name: name, phone: phone, whatsapp: whatsapp, gov: govAr, address: address, note: note,
       fee: fee, subtotal: subtotal(), lang: k.lang,
       items: entries().map(x => ({ name: (K().lang === 'en' ? K().nameEn(x.p) : x.p.name_ar), qty: x.qty, price: x.p.price })),
       total: subtotal() + fee, website: honey
@@ -272,8 +274,7 @@
         '<h3>' + esc(k.t('ok.title')) + '</h3>' +
         '<p>' + esc(k.t('ok.body')) + '</p>' +
         '<p class="co-ref">' + esc(k.t('ok.ref')) + ': <strong>' + esc(ref) + '</strong></p>' +
-        '<a class="btn btn--whatsapp" href="https://wa.me/' + WA_NUMBER + '" target="_blank" rel="noopener noreferrer">' + esc(k.t('ok.wa')) + '</a>' +
-        '<button class="cart-wa co-back" id="ok-back">' + esc(k.t('ok.back')) + '</button>' +
+        '<button class="btn btn--whatsapp co-back-primary" id="ok-back">' + esc(k.t('ok.back')) + '</button>' +
       '</div>' +
     '</div>';
   }

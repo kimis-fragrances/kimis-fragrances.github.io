@@ -2383,3 +2383,9 @@ body.cart-open .wa-float { display: none; }
 }
 .menu-toggle:hover { border-color: rgba(255,255,255,.75); }
 .menu-toggle__bar { display: block; width: 16px; height: 1.6px; background: #eee; border-radius: 2px; }
+
+/* Mobile musk polish */
+@media (max-width: 600px) {
+  .products-grid[data-section="musk"] { grid-template-columns: 1fr; }
+  .card__oos-tag { display: none; }
+}

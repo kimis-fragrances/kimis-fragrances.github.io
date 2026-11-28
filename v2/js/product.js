@@ -143,11 +143,6 @@
     })
     .catch(() => { PRODUCT = null; render(); });
 
-  /* Musk size selector (single-select) */
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.size-btn');
-    if (!btn) return;
-    btn.closest('.size-btns').querySelectorAll('.size-btn').forEach(b => b.classList.toggle('is-selected', b === btn));
-  });
+  /* Size-selector clicks are handled by main.js (loaded on this page too). */
 
 })();

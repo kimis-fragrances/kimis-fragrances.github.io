@@ -1255,7 +1255,8 @@ html[dir="rtl"] .nav-dropdown__menu { transform: translateX(50%); }
   padding: 14px 0;
 }
 
-.product-detail { padding: 40px 20px 80px; }
+.product-detail { padding: 110px 20px 80px; }
+@media (max-width: 600px) { .product-detail { padding-top: 92px; } }
 .detail-loading { color: var(--text-muted); text-align: center; padding: 60px 0; }
 .detail-loading a { color: var(--gold); }
 

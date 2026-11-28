@@ -68,6 +68,8 @@
         const target = document.querySelector(href);
         if (target) {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          location.href = 'index.html' + href;
         }
       }
     });
@@ -161,8 +163,10 @@
     if (link) {
       e.preventDefault();
       closeMenuPage();
-      const target = document.querySelector(link.getAttribute('href'));
+      const href = link.getAttribute('href');
+      const target = document.querySelector(href);
       if (target) target.scrollIntoView({ behavior: 'smooth' });
+      else if (href && href.startsWith('#')) location.href = 'index.html' + href;
     }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenuPage(); });

@@ -125,8 +125,9 @@
     sheet.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none'; }, { passive: true });
     sheet.addEventListener('touchmove', (e) => {
       if (startY === null) return;
-      dy = Math.max(0, e.touches[0].clientY - startY);
-      if (sheet.scrollTop <= 0 || e.target.closest('.cart-head')) sheet.style.transform = 'translateY(' + dy + 'px)';
+      const canDrag = sheet.scrollTop <= 0;
+      dy = canDrag ? Math.max(0, e.touches[0].clientY - startY) : 0;
+      if (canDrag) sheet.style.transform = 'translateY(' + dy + 'px)';
     }, { passive: true });
     sheet.addEventListener('touchend', () => {
       sheet.style.transition = '';

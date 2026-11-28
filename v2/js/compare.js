@@ -2,7 +2,6 @@
 (function () {
   'use strict';
 
-  const NOTES_EN = {"أرز": "Rice", "أمبروكسان": "Ambroxan", "أمبروود": "Amberwood", "أناناس": "Pineapple", "أوركيد": "Orchid", "إيليمي": "Elemi", "باتشولي": "Patchouli", "بخور": "Incense", "برالينيه": "Praline", "برتقال صقلي": "Sicilian orange", "برغموت": "Bergamot", "برغموت كالالابري": "Calabrian bergamot", "برغموت كالابري": "Calabrian bergamot", "برقوق": "Plum", "بنفسج": "Violet", "توت أحمر": "Red berries", "توت أسود": "Blackberry", "توت العليق": "Raspberry", "توفي": "Toffee", "تونكا": "Tonka bean", "جاردينيا": "Gardenia", "جريب فروت": "Grapefruit", "حلوى الفراولة الغازية": "Fizzy strawberry candy", "خشب الجاياك": "Guaiac wood", "خوخ": "Peach", "زنبق الوادي": "Lily of the valley", "زنجبيل": "Ginger", "زهر الأناناس": "Pineapple blossom", "زهر البرتقال": "Orange blossom", "زهر التفاح": "Apple blossom", "سايبرول": "Cypriol", "سايبرول (نجارموثا)": "Cypriol (Nagarmotha)", "شمام": "Melon", "شمواه": "Suede", "صندل": "Sandalwood", "طحلب البلوط": "Oakmoss", "عرعر": "Juniper", "عنبر": "Amber", "عود": "Oud", "فانيليا": "Vanilla", "فانيليا بوربون": "Bourbon vanilla", "فانيليا سوداء": "Black vanilla", "فانيليا مدغشقر": "Madagascar vanilla", "فراولة": "Strawberry", "فريزيا": "Freesia", "فلفل أسود": "Black pepper", "فلفل وردي": "Pink pepper", "فواكه": "Fruity notes", "قرفة": "Cinnamon", "قرون فانيليا": "Vanilla pods", "كراوية": "Caraway", "كرز حامض": "Sour cherry", "كشمران": "Cashmeran", "كشمش أسود": "Blackcurrant", "كمثرى": "Pear", "كومارين": "Coumarin", "لافندر": "Lavender", "لوز مسكر": "Sugared almond", "ليمون": "Lemon", "ليمون أمالفي": "Amalfi lemon", "ليمون صقلي": "Sicilian lemon", "ماجنوليا": "Magnolia", "مانجو": "Mango", "ماندرين": "Mandarin", "مريمية": "Clary sage", "مسك": "Musk", "مسك أبيض": "White musk", "مسك الروم": "Rum accord", "نعناع": "Mint", "نوتات بحرية": "Marine notes", "نوتات خشبية": "Woody notes", "هليوتروب": "Heliotrope", "هيل": "Cardamom", "ورد": "Rose", "ورد بري": "Wild rose", "ياسمين": "Jasmine", "يوسفي أخضر": "Green mandarin"};
 
   const SILL_EN = { 'قوي': 'Strong', 'قوي جدًا': 'Very strong', 'متوسط': 'Moderate', 'هادئ': 'Soft', 'متوسط إلى قوي': 'Moderate to strong', 'هادئ قريب من الجلد': 'Intimate' };
 
@@ -87,7 +86,7 @@
         '<img src="../' + esc(p.image) + '" alt="' + esc(nameOf(p)) + '" loading="lazy"/>' +
         '<h3>' + esc(nameOf(p)) + '</h3>' +
       '</td>';
-    const notes = (p, k) => esc((p[k] || []).map(n => en() ? (NOTES_EN[n] || n) : n).join(en() ? ', ' : '، '));
+    const notes = (p, k) => esc((p[k] || []).map(n => en() ? K().tr(n) : n).join(en() ? ', ' : '، '));
     const html =
       '<div class="cmp-overlay" id="cmp-overlay"></div>' +
       '<div class="cmp-modal" role="dialog" aria-label="' + esc(t('cmp.title')) + '">' +
@@ -121,7 +120,22 @@
     document.body.classList.add('cart-open');
     document.getElementById('cmp-close').addEventListener('click', closeModal);
     document.getElementById('cmp-overlay').addEventListener('click', closeModal);
+    const sheet = root.querySelector('.cmp-modal');
+    let startY = null, dy = 0;
+    sheet.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none'; }, { passive: true });
+    sheet.addEventListener('touchmove', (e) => {
+      if (startY === null) return;
+      dy = Math.max(0, e.touches[0].clientY - startY);
+      if (sheet.scrollTop <= 0 || e.target.closest('.cart-head')) sheet.style.transform = 'translateY(' + dy + 'px)';
+    }, { passive: true });
+    sheet.addEventListener('touchend', () => {
+      sheet.style.transition = '';
+      if (dy > 90) { closeModal(); } else { sheet.style.transform = ''; }
+      startY = null; dy = 0;
+    });
   }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
   function closeModal() {
     const root = document.getElementById('cmp-root');
     if (root) root.innerHTML = '';

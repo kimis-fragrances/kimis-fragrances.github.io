@@ -127,12 +127,12 @@
     return '' +
       '<button type="button" class="menu-page__close" id="menu-page-close" aria-label="Close">✕</button>' +
       '<nav class="menu-page__nav">' +
-        '<a class="menu-page__link" href="#hero">' + t('nav.home') + '</a>' +
-        '<span class="menu-page__group">' + t('nav.men') + '</span>' +
-        '<a class="menu-page__link menu-page__link--sub" href="#winter">' + t('nav.winter') + '</a>' +
-        '<a class="menu-page__link menu-page__link--sub" href="#summer">' + t('nav.summer') + '</a>' +
-        '<a class="menu-page__link" href="#women">' + t('nav.women') + '</a>' +
-        '<a class="menu-page__link" href="#contact">' + t('nav.contact') + '</a>' +
+        '<a class="menu-page__link" href="#hero" data-i18n="nav.home">' + t('nav.home') + '</a>' +
+        '<span class="menu-page__group" data-i18n="nav.men">' + t('nav.men') + '</span>' +
+        '<a class="menu-page__link menu-page__link--sub" href="#winter" data-i18n="nav.winter">' + t('nav.winter') + '</a>' +
+        '<a class="menu-page__link menu-page__link--sub" href="#summer" data-i18n="nav.summer">' + t('nav.summer') + '</a>' +
+        '<a class="menu-page__link" href="#women" data-i18n="nav.women">' + t('nav.women') + '</a>' +
+        '<a class="menu-page__link" href="#contact" data-i18n="nav.contact">' + t('nav.contact') + '</a>' +
       '</nav>';
   }
   function openMenuPage() {
@@ -140,6 +140,7 @@
     menuPage.classList.add('menu-page--open');
     document.body.classList.add('cart-open');
     document.getElementById('menu-page-close').addEventListener('click', closeMenuPage);
+    menuPage.querySelectorAll('.menu-page__link').forEach(l => l.addEventListener('click', closeMenuPage));
   }
   function closeMenuPage() {
     menuPage.classList.remove('menu-page--open');

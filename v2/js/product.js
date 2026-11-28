@@ -26,6 +26,12 @@
     '</p>';
   }
 
+  function stockLine(p, K) {
+    const low = p.stock === 'low';
+    return '<span class="stock stock--' + (low ? 'low' : 'in') + '">' +
+      '<span class="stock__dot"></span>' + esc(K.t(low ? 'stock.low' : 'stock.in')) + '</span>';
+  }
+
   function notesRow(list, labelKey, K) {
     if (!list || !list.length) return '';
     const chips = list.map(n => '<span class="note-chip">' + esc(K.tr(n)) + '</span>').join('');
@@ -80,8 +86,10 @@
       '<div class="detail-image-wrap">' + slider + '</div>' +
       '<div class="detail-info">' +
         '<h1 class="detail-name">' + esc(name) + '</h1>' +
+        '<p class="detail-story">' + esc(en ? (p.story_en || '') : (p.story_ar || '')) + '</p>' +
         (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
         perfLine(p, K, en) +
+        '<div class="card__stock">' + stockLine(p, K) + '</div>' +
         '<div class="detail-price-row">' +
           '<span class="card__price">' + esc(p.price) + '</span> ' +
           '<span class="card__currency">' + esc(K.t('card.currency')) + '</span> ' +
@@ -104,7 +112,7 @@
   window.KIMIS_rerender = render;
 
   const id = new URLSearchParams(location.search).get('id');
-  fetch('../data/products.json?v=13')
+  fetch('../data/products.json?v=14')
     .then(r => r.json())
     .then(data => {
       ALL_PRODUCTS = data.products || [];

@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  const NOTES_EN = {"أرز": "Rice", "أمبروكسان": "Ambroxan", "أمبروود": "Amberwood", "أناناس": "Pineapple", "أوركيد": "Orchid", "إيليمي": "Elemi", "باتشولي": "Patchouli", "بخور": "Incense", "برالينيه": "Praline", "برتقال صقلي": "Sicilian orange", "برغموت": "Bergamot", "برغموت كالالابري": "Calabrian bergamot", "برغموت كالابري": "Calabrian bergamot", "برقوق": "Plum", "بنفسج": "Violet", "توت أحمر": "Red berries", "توت أسود": "Blackberry", "توت العليق": "Raspberry", "توفي": "Toffee", "تونكا": "Tonka bean", "جاردينيا": "Gardenia", "جريب فروت": "Grapefruit", "حلوى الفراولة الغازية": "Fizzy strawberry candy", "خشب الجاياك": "Guaiac wood", "خوخ": "Peach", "زنبق الوادي": "Lily of the valley", "زنجبيل": "Ginger", "زهر الأناناس": "Pineapple blossom", "زهر البرتقال": "Orange blossom", "زهر التفاح": "Apple blossom", "سايبرول": "Cypriol", "سايبرول (نجارموثا)": "Cypriol (Nagarmotha)", "شمام": "Melon", "شمواه": "Suede", "صندل": "Sandalwood", "طحلب البلوط": "Oakmoss", "عرعر": "Juniper", "عنبر": "Amber", "عود": "Oud", "فانيليا": "Vanilla", "فانيليا بوربون": "Bourbon vanilla", "فانيليا سوداء": "Black vanilla", "فانيليا مدغشقر": "Madagascar vanilla", "فراولة": "Strawberry", "فريزيا": "Freesia", "فلفل أسود": "Black pepper", "فلفل وردي": "Pink pepper", "فواكه": "Fruity notes", "قرفة": "Cinnamon", "قرون فانيليا": "Vanilla pods", "كراوية": "Caraway", "كرز حامض": "Sour cherry", "كشمران": "Cashmeran", "كشمش أسود": "Blackcurrant", "كمثرى": "Pear", "كومارين": "Coumarin", "لافندر": "Lavender", "لوز مسكر": "Sugared almond", "ليمون": "Lemon", "ليمون أمالفي": "Amalfi lemon", "ليمون صقلي": "Sicilian lemon", "ماجنوليا": "Magnolia", "مانجو": "Mango", "ماندرين": "Mandarin", "مريمية": "Clary sage", "مسك": "Musk", "مسك أبيض": "White musk", "مسك الروم": "Rum accord", "نعناع": "Mint", "نوتات بحرية": "Marine notes", "نوتات خشبية": "Woody notes", "هليوتروب": "Heliotrope", "هيل": "Cardamom", "ورد": "Rose", "ورد بري": "Wild rose", "ياسمين": "Jasmine", "يوسفي أخضر": "Green mandarin"};
+
   const SILL_EN = { 'قوي': 'Strong', 'قوي جدًا': 'Very strong', 'متوسط': 'Moderate', 'هادئ': 'Soft', 'متوسط إلى قوي': 'Moderate to strong', 'هادئ قريب من الجلد': 'Intimate' };
 
   let PRODUCTS = [];
@@ -85,7 +87,7 @@
         '<img src="../' + esc(p.image) + '" alt="' + esc(nameOf(p)) + '" loading="lazy"/>' +
         '<h3>' + esc(nameOf(p)) + '</h3>' +
       '</td>';
-    const notes = (p, k) => esc((p[k] || []).join(en() ? ', ' : '، '));
+    const notes = (p, k) => esc((p[k] || []).map(n => en() ? (NOTES_EN[n] || n) : n).join(en() ? ', ' : '، '));
     const html =
       '<div class="cmp-overlay" id="cmp-overlay"></div>' +
       '<div class="cmp-modal" role="dialog" aria-label="' + esc(t('cmp.title')) + '">' +
@@ -142,7 +144,7 @@
   const mo = new MutationObserver(() => injectAll());
   mo.observe(document.body, { childList: true, subtree: true });
 
-  fetch('../data/products.json?v=13')
+  fetch('../data/products.json?v=14')
     .then(r => r.json())
     .then(d => { PRODUCTS = Array.isArray(d) ? d : (d.products || []); injectAll(); })
     .catch(() => {});

@@ -2198,3 +2198,23 @@ body.cart-open .wa-float { display: none; }
 .cmp-prod h3 { font-family: Cinzel, serif; font-size: 13px; letter-spacing: .1em; margin: 8px 0 0; text-transform: uppercase; }
 [dir="rtl"] .cmp-prod h3 { font-family: 'Noto Kufi Arabic', sans-serif; letter-spacing: 0; }
 .cmp-note { color: #777; font-size: 10px; text-align: center; margin: 12px 0 4px; }
+
+/* ── Stock indicator ── */
+.card__stock { display: flex; justify-content: center; margin: 8px 0 2px; }
+.stock {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: Cinzel, serif; font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+  color: #a8a8a8;
+}
+[dir="rtl"] .stock { font-family: 'Noto Kufi Arabic', sans-serif; letter-spacing: 0; font-size: 11px; }
+.stock__dot { width: 6px; height: 6px; border-radius: 50%; background: #7dc98f; box-shadow: 0 0 6px rgba(125,201,143,.55); }
+.stock--low .stock__dot { background: #e06565; box-shadow: 0 0 6px rgba(224,101,101,.5); animation: stockPulse 2.2s ease-in-out infinite; }
+.stock--low { color: #d79a9a; }
+@keyframes stockPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.detail-info .card__stock { justify-content: flex-start; margin: 4px 0 10px; }
+
+/* ── Scent story ── */
+.detail-story {
+  color: #b5b5b5; font-size: 14px; line-height: 1.9; font-style: italic;
+  margin: 10px 0 2px; max-width: 46ch;
+}

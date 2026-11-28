@@ -13,6 +13,12 @@
 
   const SILL_EN = { 'قوي': 'Strong', 'قوي جدًا': 'Very strong', 'متوسط': 'Moderate', 'هادئ': 'Soft', 'متوسط إلى قوي': 'Moderate to strong', 'هادئ قريب من الجلد': 'Intimate' };
 
+  function stockLine(p, K) {
+    const low = p.stock === 'low';
+    return '<span class="stock stock--' + (low ? 'low' : 'in') + '">' +
+      '<span class="stock__dot"></span>' + esc(K.t(low ? 'stock.low' : 'stock.in')) + '</span>';
+  }
+
   function perfLine(p, K, en) {
     if (!p.kimis_sillage && !p.kimis_longevity) return '';
     const sil = en ? (SILL_EN[p.kimis_sillage] || p.kimis_sillage) : (p.kimis_sillage || '');
@@ -52,6 +58,7 @@
           '<span class="card__currency">' + esc(K.t('card.currency')) + '</span>' +
           '<span class="card__volume">' + esc(K.tr(p.volume)) + '</span>' +
         '</div>' +
+        '<div class="card__stock">' + stockLine(p, K) + '</div>' +
         '<div class="card__actions">' +
           '<button type="button" class="btn btn--ghost btn--sm" data-add="' + esc(p.id) + '">' + esc(K.t('card.add')) + '</button>' +
         '</div>' +
@@ -76,7 +83,7 @@
 
   window.KIMIS_rerender = renderAll;
 
-  fetch('../data/products.json?v=13')
+  fetch('../data/products.json?v=14')
     .then(r => r.json())
     .then(data => { PRODUCTS = data.products; renderAll(); })
     .catch(err => { console.error('catalog load failed', err); });

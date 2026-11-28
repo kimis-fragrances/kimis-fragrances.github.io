@@ -35,7 +35,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Giorgio-Armani/Emporio-Armani-Stronger-With-You-Intensely-52802.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر فيڤار (550 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر فيڤار (550 جنيه - 50 مل)",
+      "stock": "in",
+      "story_en": "Sweet spice and vanilla, made for cold winter nights.",
+      "story_ar": "توابل حلوة وفانيليا، معمولة لليالي الشتاء الباردة."
     },
     {
       "id": "royal",
@@ -67,7 +70,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Arabian-Oud/Madawi-51307.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر رويال (550 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر رويال (550 جنيه - 50 مل)",
+      "stock": "low",
+      "story_en": "Fruit and wild rose with quiet confidence, a presence fit for a king.",
+      "story_ar": "فاكهة وورد بري بثقة هادية، حضور يليق بالملوك."
     },
     {
       "id": "fruza",
@@ -100,7 +106,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Xerjoff/Erba-Pura-55157.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر فروزا (550 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر فروزا (550 جنيه - 50 مل)",
+      "stock": "low",
+      "story_en": "Sicilian citrus on a bright summer morning by the Mediterranean.",
+      "story_ar": "حمضيات صقلية في صباح صيفي مشرق على البحر المتوسط."
     },
     {
       "id": "prestige",
@@ -132,7 +141,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Rabanne/Black-XS-L-Exces-for-Him-13805.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر برستيج (500 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر برستيج (500 جنيه - 50 مل)",
+      "stock": "low",
+      "story_en": "Sea breeze, lavender and Amalfi lemon, sharp without trying.",
+      "story_ar": "نسيم بحر ولافندر وليمون أمالفي، أناقة من غير تكلّف."
     },
     {
       "id": "aura",
@@ -166,7 +178,10 @@
       "source": "https://www.fragrantica.com/perfume/Rabanne/Invictus-Victory-Elixir-78575.html",
       "volume": "50 مل",
       "order_text": "أهلاً كيميز، عايز أطلب عطر أورا (500 جنيه - 50 مل)",
-      "wide_image": "assets/aura-wide.webp"
+      "wide_image": "assets/aura-wide.webp",
+      "stock": "in",
+      "story_en": "Incense and vanilla, made for grand entrances on winter nights.",
+      "story_ar": "بخور وفانيليا، لدخول يلفت الأنظار في ليالي الشتاء."
     },
     {
       "id": "phantom",
@@ -204,7 +219,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Jean-Paul-Gaultier/Ultra-Male-30947.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر فانتوم (500 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر فانتوم (500 جنيه - 50 مل)",
+      "stock": "in",
+      "story_en": "Playful pear and vanilla after dark, the life of the evening.",
+      "story_ar": "كمثرى وفانيليا بعد الغروب، روح السهرة."
     },
     {
       "id": "tropica",
@@ -241,7 +259,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Stephane-Humbert-Lucas-777/God-of-Fire-72381.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر تروبيكا (750 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر تروبيكا (750 جنيه - 50 مل)",
+      "stock": "low",
+      "story_en": "Ripe mango and ginger, a tropical escape in every spray.",
+      "story_ar": "مانجو ناضجة وزنجبيل، رحلة استوائية في كل رشة."
     },
     {
       "id": "symphoria",
@@ -268,7 +289,10 @@
       "notes_base": [],
       "source": "https://www.fragrantica.com/perfume/Louis-Vuitton/Symphony-68357.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر سيمفوريا (750 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر سيمفوريا (750 جنيه - 50 مل)",
+      "stock": "low",
+      "story_en": "Bergamot and ginger in perfect harmony, fresh as a summer breeze.",
+      "story_ar": "برغموت وزنجبيل في تناغم تام، زي نسيم الصيف المنعش."
     },
     {
       "id": "inferno",
@@ -306,7 +330,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Parfums-de-Marly/Althair-84109.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر انفرنو (600 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر انفرنو (600 جنيه - 50 مل)",
+      "stock": "low",
+      "story_en": "Cinnamon, praline and bourbon vanilla, pure warmth by the fire.",
+      "story_ar": "قرفة وبرالينيه وفانيليا بوربون، دفء صافي جمب النار."
     },
     {
       "id": "berry",
@@ -348,7 +375,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Burberry/Burberry-Her-51694.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر بيري (500 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر بيري (500 جنيه - 50 مل)",
+      "stock": "in",
+      "story_en": "A basket of wild berries on a bright spring day.",
+      "story_ar": "سلة توت بري في يوم ربيعي مشرق."
     },
     {
       "id": "desire",
@@ -386,7 +416,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Giorgio-Armani/Si-Passione-48002.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر ديزاير (500 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر ديزاير (500 جنيه - 50 مل)",
+      "stock": "in",
+      "story_en": "Bold blackcurrant and rose, for the woman who says yes to life.",
+      "story_ar": "كشمش أسود وورد بجرأة، للست اللي بتقول نعم للحياة."
     },
     {
       "id": "glaze",
@@ -420,7 +453,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Yara-Candy-95752.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر جليز (500 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر جليز (500 جنيه - 50 مل)",
+      "stock": "in",
+      "story_en": "Strawberry candy and gardenia, sweetness with a playful wink.",
+      "story_ar": "حلوى فراولة وجاردينيا، حلاوة بلمحة مرحة."
     },
     {
       "id": "fairy",
@@ -464,7 +500,10 @@
       ],
       "source": "https://www.fragrantica.com/perfume/Dior/J-adore-210.html",
       "volume": "50 مل",
-      "order_text": "أهلاً كيميز، عايز أطلب عطر فيري (500 جنيه - 50 مل)"
+      "order_text": "أهلاً كيميز، عايز أطلب عطر فيري (500 جنيه - 50 مل)",
+      "stock": "in",
+      "story_en": "A bouquet of jasmine and white flowers, timeless and elegant.",
+      "story_ar": "باقة ياسمين وزهور بيضاء، أناقة ما بتنتهيش."
     }
   ]
 }

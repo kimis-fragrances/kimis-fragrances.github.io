@@ -145,20 +145,23 @@ html[data-theme="light"] .marquee__track i { color: #9a9a9a; }
    ============================================================ */
 html[data-theme="light"] .tile--men .tile__bg {
   background:
-    linear-gradient(155deg, rgba(70,78,92,0.10) 0%, rgba(0,0,0,0) 45%),
-    radial-gradient(ellipse 130% 85% at 50% 0%, #f2f4f8 0%, #fafbfc 55%, #ffffff 100%);
+    linear-gradient(155deg, rgba(88,110,140,0.20) 0%, rgba(0,0,0,0) 55%),
+    radial-gradient(ellipse 130% 85% at 50% 0%, #dde4ec 0%, #eff4f8 50%, #ffffff 100%);
 }
 html[data-theme="light"] .tile--women .tile__bg {
   background:
-    linear-gradient(25deg, rgba(120,60,80,0.09) 0%, rgba(0,0,0,0) 50%),
-    radial-gradient(ellipse 130% 85% at 50% 0%, #f9f0f3 0%, #fdfafb 55%, #ffffff 100%);
+    linear-gradient(25deg, rgba(196,118,144,0.20) 0%, rgba(0,0,0,0) 55%),
+    radial-gradient(ellipse 130% 85% at 50% 0%, #f6dbe4 0%, #fdf1f4 50%, #ffffff 100%);
 }
 html[data-theme="light"] .tile--musk .tile__bg {
   background:
-    linear-gradient(200deg, rgba(150,140,110,0.12) 0%, rgba(0,0,0,0) 50%),
-    radial-gradient(ellipse 130% 85% at 50% 0%, #f7f3ea 0%, #fcfaf6 55%, #ffffff 100%);
+    linear-gradient(200deg, rgba(170,142,94,0.20) 0%, rgba(0,0,0,0) 55%),
+    radial-gradient(ellipse 130% 85% at 50% 0%, #f1e7d3 0%, #faf4e8 50%, #ffffff 100%);
 }
 html[data-theme="light"] .tile { border-top: 1px solid rgba(0,0,0,0.07); }
+html[data-theme="light"] .tile--men   { border-top-color: rgba(92,116,148,0.34); }
+html[data-theme="light"] .tile--women { border-top-color: rgba(190,108,138,0.34); }
+html[data-theme="light"] .tile--musk  { border-top-color: rgba(166,138,92,0.34); }
 html[data-theme="light"] .tile__title { color: #111111; text-shadow: none; }
 html[data-theme="light"] .btn--tile { background: #111111; color: #ffffff; }
 html[data-theme="light"] .btn--tile:hover { background: rgba(0,0,0,0.80); }

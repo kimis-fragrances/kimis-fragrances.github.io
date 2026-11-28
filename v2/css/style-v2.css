@@ -2397,3 +2397,11 @@ body.cart-open .wa-float { display: none; }
   .products-grid[data-section="musk"] { grid-template-columns: 1fr; }
   .card__oos-tag { display: none; }
 }
+
+/* info panels opened from menu */
+.info-page { overflow-y: auto; }
+.info-page__body { max-width: 860px; margin: 0 auto; padding: 84px 22px 60px; }
+.info-page__body .story, .info-page__body .tips { padding: 0; background: none; }
+.info-page { align-items: flex-start; }
+.info-page .section-header, .info-page .tip, .info-page .story__text { opacity: 1 !important; transform: none !important; }
+.info-page .story__text { margin: 0 0 20px; line-height: 1.9; font-size: 1.02rem; }

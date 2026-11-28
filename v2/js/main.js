@@ -142,6 +142,8 @@
         '<a class="menu-page__link menu-page__link--sub" href="#summer" data-i18n="nav.summer">' + t('nav.summer') + '</a>' +
         '<a class="menu-page__link" href="#women" data-i18n="nav.women">' + t('nav.women') + '</a>' +
         '<a class="menu-page__link" href="#musk" data-i18n="nav.musk">' + t('nav.musk') + '</a>' +
+        '<a class="menu-page__link" href="#story" data-panel="story" data-i18n="story.title">' + t('story.title') + '</a>' +
+        '<a class="menu-page__link" href="#tips" data-panel="tips" data-i18n="tips.title">' + t('tips.title') + '</a>' +
         '<a class="menu-page__link" href="#contact" data-i18n="nav.contact">' + t('nav.contact') + '</a>' +
       '</nav>';
   }
@@ -169,5 +171,35 @@
       else if (href && href.startsWith('#')) location.href = 'index.html' + href;
     }
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenuPage(); });
+  /* Info panels (Our Story / Scent Tips): content lives in #info-src on index.html */
+  const infoPage = document.createElement('div');
+  infoPage.className = 'menu-page info-page';
+  infoPage.setAttribute('role', 'dialog');
+  document.body.appendChild(infoPage);
+  function openInfo(id) {
+    const src = document.querySelector('#info-src #' + id);
+    if (!src) { location.href = 'index.html#' + id; return false; }
+    const clone = src.cloneNode(true);
+    clone.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = window.KIMIS.t(el.getAttribute('data-i18n')); });
+    infoPage.innerHTML = '<button type="button" class="menu-page__close" id="info-close" aria-label="Close">✕</button><div class="info-page__body"></div>';
+    infoPage.querySelector('.info-page__body').appendChild(clone);
+    infoPage.classList.add('menu-page--open');
+    document.body.classList.add('cart-open');
+    document.getElementById('info-close').addEventListener('click', closeInfo);
+    return true;
+  }
+  function closeInfo() {
+    infoPage.classList.remove('menu-page--open');
+    document.body.classList.remove('cart-open');
+    if (/^#(story|tips)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  }
+  document.addEventListener('click', (e) => {
+    const l = e.target.closest('[data-panel]');
+    if (!l) return;
+    e.preventDefault(); e.stopPropagation();
+    closeMenuPage();
+    openInfo(l.getAttribute('data-panel'));
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMenuPage(); closeInfo(); } });
+  if (/^#(story|tips)$/.test(location.hash)) setTimeout(() => openInfo(location.hash.slice(1)), 400);
   if (location.hash === '#menu') openMenuPage();

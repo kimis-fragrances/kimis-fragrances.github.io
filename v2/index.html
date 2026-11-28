@@ -25,7 +25,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <!-- META PIXEL SLOT: paste the Meta Pixel base code here when the pixel ID is ready -->
-  <link rel="stylesheet" href="css/style-v2.css?v=58" />
+  <link rel="stylesheet" href="css/style-v2.css?v=60" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 </head>
 <body>
@@ -209,6 +209,56 @@
 
 
   <!-- ══════════════════════════════════════
+       TESTIMONIALS (hidden until entries exist)
+  ══════════════════════════════════════ -->
+  <section class="testimonials" id="testimonials" aria-labelledby="testi-title" hidden>
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-heading" id="testi-title" data-i18n="testi.title">What our customers say</h2>
+      </div>
+      <div class="testi-slider">
+        <div class="testi-track" id="testi-track" dir="ltr"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Our Story + Scent Tips: not in the page body; opened from the menu -->
+  <div id="info-src" hidden>
+  <!-- ══════════════════════════════════════
+       BRAND STORY
+  ══════════════════════════════════════ -->
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-heading" id="story-title" data-i18n="story.title">Our Story</h2>
+      </div>
+      <p class="story__text" data-i18n="story.text">Every KIMI'S fragrance starts with French oils, enriched with premium aroma ingredients from leading fragrance houses.</p>
+      <p class="story__text" data-i18n="story.text2"></p>
+      <p class="story__text" data-i18n="story.text3"></p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SCENT TIPS
+  ══════════════════════════════════════ -->
+  <section class="tips" id="tips" aria-labelledby="tips-title">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-heading" id="tips-title" data-i18n="tips.title">Scent Tips</h2>
+      </div>
+      <div class="tips__grid">
+        <div class="tip"><span class="tip__num">01</span><h3 class="tip__title" data-i18n="tips.1.t">Moisturise first</h3><p class="tip__text" data-i18n="tips.1.d">Perfume holds longer on moisturised skin. Apply an unscented lotion before spraying.</p></div>
+        <div class="tip"><span class="tip__num">02</span><h3 class="tip__title" data-i18n="tips.2.t">Aim for pulse points</h3><p class="tip__text" data-i18n="tips.2.d">Wrists, neck and behind the ears are warmer spots, and warmth helps the scent diffuse.</p></div>
+        <div class="tip"><span class="tip__num">03</span><h3 class="tip__title" data-i18n="tips.3.t">Don't rub</h3><p class="tip__text" data-i18n="tips.3.d">Rubbing your wrists together after spraying breaks down the top notes.</p></div>
+        <div class="tip"><span class="tip__num">04</span><h3 class="tip__title" data-i18n="tips.4.t">Store it right</h3><p class="tip__text" data-i18n="tips.4.d">Keep the bottle away from heat and direct light so the scent stays as it is.</p></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
        CONTACT SECTION
   ══════════════════════════════════════ -->
   <section class="contact" id="contact" aria-labelledby="contact-title">
@@ -257,50 +307,6 @@
     </div>
   </section>
 
-
-  <!-- ══════════════════════════════════════
-       TESTIMONIALS (hidden until entries exist)
-  ══════════════════════════════════════ -->
-  <section class="testimonials" id="testimonials" aria-labelledby="testi-title" hidden>
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-heading" id="testi-title" data-i18n="testi.title">What our customers say</h2>
-      </div>
-      <div class="testi-slider">
-        <div class="testi-track" id="testi-track" dir="ltr"></div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ══════════════════════════════════════
-       BRAND STORY
-  ══════════════════════════════════════ -->
-  <section class="story" id="story" aria-labelledby="story-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-heading" id="story-title" data-i18n="story.title">Our Story</h2>
-      </div>
-      <p class="story__text" data-i18n="story.text">Every KIMI'S fragrance starts with French oils, enriched with premium aroma ingredients from leading fragrance houses.</p>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════
-       SCENT TIPS
-  ══════════════════════════════════════ -->
-  <section class="tips" id="tips" aria-labelledby="tips-title">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-heading" id="tips-title" data-i18n="tips.title">Scent Tips</h2>
-      </div>
-      <div class="tips__grid">
-        <div class="tip"><span class="tip__num">01</span><h3 class="tip__title" data-i18n="tips.1.t">Moisturise first</h3><p class="tip__text" data-i18n="tips.1.d">Perfume holds longer on moisturised skin. Apply an unscented lotion before spraying.</p></div>
-        <div class="tip"><span class="tip__num">02</span><h3 class="tip__title" data-i18n="tips.2.t">Aim for pulse points</h3><p class="tip__text" data-i18n="tips.2.d">Wrists, neck and behind the ears are warmer spots, and warmth helps the scent diffuse.</p></div>
-        <div class="tip"><span class="tip__num">03</span><h3 class="tip__title" data-i18n="tips.3.t">Don't rub</h3><p class="tip__text" data-i18n="tips.3.d">Rubbing your wrists together after spraying breaks down the top notes.</p></div>
-        <div class="tip"><span class="tip__num">04</span><h3 class="tip__title" data-i18n="tips.4.t">Store it right</h3><p class="tip__text" data-i18n="tips.4.d">Keep the bottle away from heat and direct light so the scent stays as it is.</p></div>
-      </div>
-    </div>
-  </section>
 
   <!-- ══════════════════════════════════════
        FOOTER
@@ -356,11 +362,11 @@
   </footer>
 
 
-  <script src="js/i18n.js?v=24"></script>
+  <script src="js/i18n.js?v=25"></script>
   <script src="js/catalog.js?v=27"></script>
   <script src="js/cart.js?v=13"></script>
   <script src="js/compare.js?v=3"></script>
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=14"></script>
   <script src="js/testimonials.js?v=6"></script>
   <script>
     // Set current year in footer

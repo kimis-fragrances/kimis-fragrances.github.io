@@ -260,7 +260,11 @@
   }
 
   const KIMIS = {
-    lang: localStorage.getItem('kimis-lang') || 'en',
+    lang: (() => {
+      const u = new URLSearchParams(location.search).get('lang');
+      if (u === 'ar' || u === 'en') { localStorage.setItem('kimis-lang', u); return u; }
+      return localStorage.getItem('kimis-lang') || 'en';
+    })(),
     t(key) { return (UI[this.lang] && UI[this.lang][key]) || UI.en[key] || key; },
     tr,
     nameEn(p) { return NAME_EN[p.id] || p.id; },

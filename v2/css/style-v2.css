@@ -1363,6 +1363,14 @@ html[dir="rtl"] .nav-dropdown__menu { transform: translateX(50%); }
 .btn--whatsapp:hover { box-shadow: 0 6px 26px rgba(255,255,255,0.22); }
 .btn--whatsapp .whatsapp-icon { color: #0a0a0a; }
 .btn--outline-wa { border-color: rgba(255,255,255,0.85) !important; color: #fff !important; }
+/* Contact/social buttons: readable B/W outline (fixes white-on-white and dark-on-dark) */
+.btn--whatsapp.btn--outline-wa { background: transparent !important; color: #fff !important; }
+.btn--whatsapp.btn--outline-wa .whatsapp-icon { color: #fff !important; }
+.btn--whatsapp.btn--outline-wa:hover { background: #fff !important; color: #0a0a0a !important; box-shadow: none !important; }
+.btn--whatsapp.btn--outline-wa:hover .whatsapp-icon { color: #0a0a0a !important; }
+.btn--instagram { background: transparent !important; border: 1.5px solid rgba(255,255,255,0.85) !important; color: #fff !important; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.08em; }
+.btn--instagram:hover { background: #fff !important; color: #0a0a0a !important; box-shadow: none !important; }
+.btn--instagram:hover .instagram-icon, .btn--instagram:hover svg { color: #0a0a0a !important; }
 .btn--instagram { background: linear-gradient(135deg,#1a1a1a,#3d3d3d) !important; }
 .btn--details {
   background: transparent !important;

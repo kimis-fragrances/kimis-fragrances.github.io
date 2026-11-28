@@ -40,9 +40,10 @@
   }
 
   function stockLine(p, K) {
+    const out = p.stock === 'out';
     const low = p.stock === 'low';
-    return '<span class="stock stock--' + (low ? 'low' : 'in') + '">' +
-      '<span class="stock__dot"></span>' + esc(K.t(low ? 'stock.low' : 'stock.in')) + '</span>';
+    return '<span class="stock stock--' + (out ? 'out' : (low ? 'low' : 'in')) + '">' +
+      '<span class="stock__dot"></span>' + esc(K.t(out ? 'stock.out' : (low ? 'stock.low' : 'stock.in'))) + '</span>';
   }
 
   function notesRow(list, labelKey, K) {

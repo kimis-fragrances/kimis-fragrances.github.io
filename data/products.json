@@ -506,6 +506,47 @@
       "story_ar": "باقة ياسمين وزهور بيضاء، أناقة ما بتنتهيش."
     },
     {
+      "id": "clean",
+      "name_ar": "كلين",
+      "inspired_ar": "لوف إز هيفنلي",
+      "inspired_en": "Love is Heavenly",
+      "brand_en": "Victoria's Secret",
+      "price": 550,
+      "gender": "women",
+      "season": null,
+      "image": "assets/clean.webp",
+      "orig_family": "فلورال فروتي",
+      "orig_year": 2016,
+      "orig_longevity": "3–5 ساعات",
+      "orig_sillage": "هادئ",
+      "kimis_longevity": "3–5 ساعات",
+      "kimis_sillage": "هادئ",
+      "notes_top": [
+        "زهر الماندرين",
+        "توت أسود",
+        "برتقال",
+        "كيوي"
+      ],
+      "notes_mid": [
+        "زنبق الماء",
+        "فريزيا",
+        "فاوانيا",
+        "أوركيد"
+      ],
+      "notes_base": [
+        "مسك",
+        "خشب الصندل",
+        "خشب الأبنوس",
+        "ماهوجني"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Victoria-s-Secret/Love-is-Heavenly-2016-39089.html",
+      "volume": "50 مل",
+      "order_text": "أهلاً كيميز، عايز أطلب عطر كلين (550 جنيه - 50 مل)",
+      "stock": "in",
+      "story_en": "A fresh, clean blend of water lily, kiwi and soft sugared musk.",
+      "story_ar": "انتعاش نضيف من زنبق الماء والكيوي ولمسة مسك سكرية."
+    },
+    {
       "id": "musk-pomegranate",
       "name_ar": "مسك الرمان",
       "inspired_ar": null,

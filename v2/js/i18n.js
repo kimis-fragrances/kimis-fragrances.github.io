@@ -222,7 +222,7 @@
   const NAME_EN = {
     fivar: 'Fever', royal: 'Royal', fruza: 'Fruza', prestige: 'Prestige',
     aura: 'Aura', phantom: 'Phantom', tropica: 'Tropica', symphoria: 'Symphoria',
-    inferno: 'Inferno', berry: 'Berry', desire: 'Desire', glaze: 'Glaze', fairy: 'Fairy',
+    inferno: 'Inferno', berry: 'Berry', desire: 'Desire', glaze: 'Glaze', fairy: 'Fairy', clean: 'CLEAN',
     'musk-pomegranate': 'Pomegranate Musk', 'musk-vanilla': 'Vanilla Musk', 'musk-powder': 'Powder Musk'
   };
 
@@ -233,6 +233,8 @@
     'فلورال فروتي جورماند': 'Floral Fruity Gourmand', 'وودي أروماتيك': 'Woody Aromatic',
     'قوي جدًا': 'Very strong', 'قوي': 'Strong', 'متوسط إلى قوي': 'Moderate to strong',
     'متوسط': 'Moderate', 'هادئ قريب من الجلد': 'Intimate, close to skin', 'هادئ': 'Soft',
+    'زهر الماندرين': 'Mandarin Blossom', 'برتقال': 'Orange', 'كيوي': 'Kiwi', 'زنبق الماء': 'Water Lily',
+    'فاوانيا': 'Peony', 'خشب الصندل': 'Sandalwood', 'خشب الأبنوس': 'Ebony Wood', 'ماهوجني': 'Mahogany',
     'أرز': 'Cedar', 'أمبروكسان': 'Ambroxan', 'أمبروود': 'Ambrowood', 'أناناس': 'Pineapple',
     'أوركيد': 'Orchid', 'إيليمي': 'Elemi', 'باتشولي': 'Patchouli', 'بخور': 'Incense',
     'برالينيه': 'Praline', 'برتقال صقلي': 'Sicilian Orange', 'برغموت كالابري': 'Calabrian Bergamot',

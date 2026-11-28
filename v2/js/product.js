@@ -139,7 +139,7 @@
   window.KIMIS_rerender = render;
 
   const id = new URLSearchParams(location.search).get('id');
-  fetch('../data/products.json?v=17')
+  fetch('../data/products.json?v=18')
     .then(r => r.json())
     .then(data => {
       ALL_PRODUCTS = data.products || [];

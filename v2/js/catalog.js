@@ -102,7 +102,7 @@
 
   window.KIMIS_rerender = renderAll;
 
-  fetch('../data/products.json?v=18')
+  fetch('../data/products.json?v=19')
     .then(r => r.json())
     .then(data => { PRODUCTS = data.products; renderAll(); })
     .catch(err => { console.error('catalog load failed', err); });

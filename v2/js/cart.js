@@ -335,7 +335,7 @@
     };
   }
 
-  fetch('../data/products.json?v=18')
+  fetch('../data/products.json?v=19')
     .then(r => r.json())
     .then(d => { PRODUCTS = d.products || []; bump(); })
     .catch(() => {});

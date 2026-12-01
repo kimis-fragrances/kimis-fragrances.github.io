@@ -141,6 +141,7 @@
         '<a class="menu-page__link menu-page__link--sub" href="#winter" data-i18n="nav.winter">' + t('nav.winter') + '</a>' +
         '<a class="menu-page__link menu-page__link--sub" href="#summer" data-i18n="nav.summer">' + t('nav.summer') + '</a>' +
         '<a class="menu-page__link" href="#women" data-i18n="nav.women">' + t('nav.women') + '</a>' +
+        '<a class="menu-page__link" href="#unisex" data-i18n="nav.unisex">' + t('nav.unisex') + '</a>' +
         '<a class="menu-page__link" href="#musk" data-i18n="nav.musk">' + t('nav.musk') + '</a>' +
         '<a class="menu-page__link" href="#story" data-panel="story" data-i18n="story.title">' + t('story.title') + '</a>' +
         '<a class="menu-page__link" href="#tips" data-panel="tips" data-i18n="tips.title">' + t('tips.title') + '</a>' +

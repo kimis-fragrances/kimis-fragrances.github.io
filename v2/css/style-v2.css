@@ -2319,6 +2319,7 @@ body.cart-open .wa-float { display: none; }
 .product-card.card--winter { border-color: rgba(196,164,106,0.34); }
 .product-card.card--summer { border-color: rgba(127,184,196,0.30); }
 .product-card.card--women  { border-color: rgba(214,164,157,0.32); }
+.product-card.card--unisex { border-color: rgba(150,140,196,0.34); }
 
 /* === Review fixes === */
 /* Men dropdown: opaque background so links never blend with content behind */

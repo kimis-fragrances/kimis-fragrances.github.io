@@ -204,3 +204,37 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMenuPage(); closeInfo(); } });
   if (/^#(story|tips)$/.test(location.hash)) setTimeout(() => openInfo(location.hash.slice(1)), 400);
   if (location.hash === '#menu') openMenuPage();
+
+/* ── Nav dropdown: close after selection and when pointer/tap leaves ── */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.nav-dropdown.force-closed .nav-dropdown__menu{display:none !important}';
+  document.head.appendChild(st);
+  function closeDd(d) {
+    d.classList.remove('open');
+    d.classList.add('force-closed');
+    var t = d.querySelector('.nav-dropdown__toggle');
+    if (t) t.setAttribute('aria-expanded', 'false');
+    if (document.activeElement && d.contains(document.activeElement)) document.activeElement.blur();
+  }
+  document.querySelectorAll('.nav-dropdown').forEach(function (d) {
+    d.querySelectorAll('.nav-dropdown__menu a').forEach(function (a) {
+      a.addEventListener('click', function () { closeDd(d); });
+    });
+    d.addEventListener('mouseleave', function () {
+      d.classList.remove('force-closed');
+      d.classList.remove('open');
+      var t = d.querySelector('.nav-dropdown__toggle');
+      if (t) { t.setAttribute('aria-expanded', 'false'); if (document.activeElement === t) t.blur(); }
+    });
+    d.querySelector('.nav-dropdown__toggle').addEventListener('mouseenter', function () { d.classList.remove('force-closed'); });
+  });
+  document.addEventListener('touchstart', function (e) {
+    document.querySelectorAll('.nav-dropdown').forEach(function (d) {
+      if (!d.contains(e.target)) closeDd(d);
+    });
+  }, { passive: true });
+  document.addEventListener('scroll', function () {
+    document.querySelectorAll('.nav-dropdown.open').forEach(closeDd);
+  }, { passive: true });
+})();

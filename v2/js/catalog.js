@@ -32,7 +32,14 @@
     '</p>';
   }
 
-  function cardHTML(p) {
+  function cardClass(p, section) {
+    if (p.gender === 'musk') return 'musk';
+    if (section === 'unisex' || p.gender === 'unisex') return 'unisex';
+    if (section === 'women' || p.gender === 'women') return 'women';
+    return p.season || 'none';
+  }
+
+  function cardHTML(p, section) {
     const K = window.KIMIS, en = K.lang === 'en';
     const wa = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(p.order_text);
     const badge = p.badge ? '<span class="card__placeholder-badge">' + esc(K.tr(p.badge)) + '</span>' : '';
@@ -42,7 +49,7 @@
       : esc(p.inspired_ar);
     const oosTag = p.stock === 'out' ? '<span class="card__oos-tag">' + esc(K.t('stock.out')) + '</span>' : '';
     return '' +
-    '<article class="product-card card--' + (p.gender === 'women' ? 'women' : (p.gender === 'musk' ? 'musk' : (p.season || 'none'))) + '" role="listitem" aria-label="' + esc(name) + '">' +
+    '<article class="product-card card--' + cardClass(p, section) + '" role="listitem" aria-label="' + esc(name) + '">' +
       '<a class="card__link" href="product.html?id=' + esc(p.id) + '" tabindex="-1" aria-hidden="true">' +
         '<div class="card__image-wrap">' +
           '<img src="../' + esc(p.image) + '" alt="' + esc(name) + ' — KIMI\'S" class="card__image" loading="lazy" width="400" height="260"/>' +
@@ -79,17 +86,19 @@
   }
 
   function pick(products, section) {
-    if (section === 'men') return products.filter(p => p.gender === 'men');
-    if (section === 'women') return products.filter(p => p.gender === 'women');
-    if (section === 'musk') return products.filter(p => p.gender === 'musk');
-    if (section === 'winter') return products.filter(p => p.gender === 'men' && p.season === 'winter');
-    if (section === 'summer') return products.filter(p => p.gender === 'men' && p.season === 'summer');
+    const also = p => (p.also_in || []).indexOf(section) !== -1;
+    if (section === 'men') return products.filter(p => p.gender === 'men' || also(p));
+    if (section === 'women') return products.filter(p => p.gender === 'women' || also(p));
+    if (section === 'musk') return products.filter(p => p.gender === 'musk' || also(p));
+    if (section === 'winter') return products.filter(p => (p.gender === 'men' && p.season === 'winter') || also(p));
+    if (section === 'summer') return products.filter(p => (p.gender === 'men' && p.season === 'summer') || also(p));
+    if (section === 'unisex') return products.filter(p => p.gender === 'unisex' || also(p));
     return [];
   }
 
   function renderAll() {
     document.querySelectorAll('.products-grid[data-section]').forEach(grid => {
-      grid.innerHTML = pick(PRODUCTS, grid.dataset.section).map(cardHTML).join('');
+      grid.innerHTML = pick(PRODUCTS, grid.dataset.section).map(p => cardHTML(p, grid.dataset.section)).join('');
     });
     if (window.KIMIS_observeCards) window.KIMIS_observeCards();
     // Land on the requested section when arriving via a #hash from another page

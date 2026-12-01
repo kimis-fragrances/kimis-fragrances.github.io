@@ -4,7 +4,7 @@
 
   const UI = {
     en: {
-      'nav.home': 'Home', 'nav.men': 'Men', 'nav.women': 'Women',
+      'nav.home': 'Home', 'nav.men': 'Men', 'nav.women': 'Women', 'nav.unisex': 'Unisex',
       'tile.men.cta': 'Shop for him', 'tile.women.cta': 'Shop for her',
       'feat.over': 'THE SIGNATURE SCENT', 'feat.title': 'ROYAL',
       'feat.sub': 'Inspired by Madawi (Arabian Oud)', 'feat.cta': 'Order it now',
@@ -29,7 +29,10 @@
       'sec.men.sub': "Men's fragrances inspired by the world's most famous brands",
       'sec.women': "Women's Perfumes",
       'sec.women.sub': "Women's fragrances inspired by the world's most famous brands",
-      'sec.musk.over': 'THE CATALOG — 04',
+      'sec.unisex.over': 'THE CATALOG — 04',
+      'sec.unisex': 'Unisex Perfumes',
+      'sec.unisex.sub': "Fragrances for him and her, inspired by the world's most famous brands",
+      'sec.musk.over': 'THE CATALOG — 05',
       'sec.musk': 'Musk Collection',
       'sec.musk.sub': 'Pure musk oils in three signature blends',
       'card.price_on_request': 'Price on request', 'card.ask': 'Ask on WhatsApp',
@@ -113,7 +116,7 @@
       'err.fail': 'Something went wrong sending your order. Please order on WhatsApp.'
     },
     ar: {
-      'nav.home': 'الرئيسية', 'nav.men': 'رجالي', 'nav.women': 'نسائي',
+      'nav.home': 'الرئيسية', 'nav.men': 'رجالي', 'nav.women': 'نسائي', 'nav.unisex': 'للجنسين',
       'tile.men.cta': 'تصفّح عطور الرجال', 'tile.women.cta': 'تصفّحي عطور النساء',
       'feat.over': 'العطر المميز', 'feat.title': 'رويال',
       'feat.sub': 'مستوحى من «مضاوي» (أريبيان عود)', 'feat.cta': 'اطلبه الآن',
@@ -135,10 +138,13 @@
       'sec.men.sub': 'عطور رجالية مستوحاة من أشهر الماركات العالمية',
       'sec.women': 'عطور نسائية',
       'sec.women.sub': 'عطور نسائية مستوحاة من أشهر الماركات العالمية',
+      'sec.unisex.over': 'الكتالوج — ٠٤',
+      'sec.unisex': 'عطور للجنسين',
+      'sec.unisex.sub': 'عطور للرجال والنساء مستوحاة من أشهر الماركات العالمية',
       'nav.musk': 'مسك',
       'tile.musk.cta': 'تسوق المسك', 'stock.out': 'نفذت الكمية',
       'size.3': '٣ مل', 'size.6': '٦ مل', 'size.12': '١٢ مل',
-      'sec.musk.over': 'الكتالوج — ٠٤',
+      'sec.musk.over': 'الكتالوج — ٠٥',
       'sec.musk': 'مجموعة المسك',
       'sec.musk.sub': 'مسك نقي بثلاث خلطات مميزة',
       'card.price_on_request': 'السعر عند الطلب', 'card.ask': 'اسأل عبر واتساب',
@@ -223,7 +229,8 @@
     fivar: 'Fever', royal: 'Royal', fruza: 'Fruza', prestige: 'Prestige',
     aura: 'Aura', phantom: 'Phantom', tropica: 'Tropica', symphoria: 'Symphoria',
     inferno: 'Inferno', berry: 'Berry', desire: 'Desire', glaze: 'Glaze', fairy: 'Fairy', clean: 'CLEAN',
-    'musk-pomegranate': 'Pomegranate Musk', 'musk-vanilla': 'Vanilla Musk', 'musk-powder': 'Powder Musk'
+    'musk-pomegranate': 'Pomegranate Musk', 'musk-vanilla': 'Vanilla Musk', 'musk-powder': 'Powder Musk',
+    athar: 'Athar', priscus: 'Priscus', 'caramel-elixir': 'Caramel Elixir'
   };
 
   const TR = {

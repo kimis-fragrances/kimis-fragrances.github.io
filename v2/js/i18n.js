@@ -234,6 +234,10 @@
   };
 
   const TR = {
+    'كراميل': 'Caramel', 'عسل': 'Honey', 'إيفرنيل': 'Evernyl', 'برغموت كالابريا': 'Calabrian Bergamot',
+    'فلفل': 'Pepper', 'فلفل سيتشوان': 'Sichuan Pepper', 'نجيل الهند': 'Vetiver', 'إبرة الراعي': 'Geranium',
+    'إيلمي': 'Elemi', 'خشب الأرز': 'Cedarwood', 'لابدانوم': 'Labdanum',
+    'فانيليا شرقي': 'Oriental Vanilla', 'شرقي': 'Oriental', 'أروماتيك فوجير': 'Aromatic Fougère',
     'أوريانتال فانيليا': 'Oriental Vanilla', 'أوريانتال فروتي': 'Oriental Fruity',
     'أوريانتال فوجير': 'Oriental Fougère', 'أوريانتال وودي': 'Oriental Woody',
     'سيترس': 'Citrus', 'فروتي فلورال': 'Fruity Floral', 'فلورال فروتي': 'Floral Fruity',

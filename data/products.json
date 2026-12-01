@@ -109,7 +109,10 @@
       "order_text": "مرحبًا كيميز، أودّ طلب عطر فروزا (550 جنيهًا - 50 مل)",
       "stock": "in",
       "story_en": "Sicilian citrus on a bright summer morning by the Mediterranean.",
-      "story_ar": "حمضيات صقلية في صباح صيفي مشرق على البحر المتوسط."
+      "story_ar": "حمضيات صقلية في صباح صيفي مشرق على البحر المتوسط.",
+      "also_in": [
+        "unisex"
+      ]
     },
     {
       "id": "prestige",
@@ -262,7 +265,10 @@
       "order_text": "مرحبًا كيميز، أودّ طلب عطر تروبيكا (750 جنيهًا - 50 مل)",
       "stock": "in",
       "story_en": "Ripe mango and ginger, a tropical escape in every spray.",
-      "story_ar": "مانجو ناضجة وزنجبيل، رحلة استوائية في كل رشّة."
+      "story_ar": "مانجو ناضجة وزنجبيل، رحلة استوائية في كل رشّة.",
+      "also_in": [
+        "unisex"
+      ]
     },
     {
       "id": "symphoria",
@@ -292,7 +298,10 @@
       "order_text": "مرحبًا كيميز، أودّ طلب عطر سيمفوريا (750 جنيهًا - 50 مل)",
       "stock": "in",
       "story_en": "Bergamot and ginger in perfect harmony, fresh as a summer breeze.",
-      "story_ar": "برغموت وزنجبيل في تناغم تام، كنسيم الصيف المنعش."
+      "story_ar": "برغموت وزنجبيل في تناغم تام، كنسيم الصيف المنعش.",
+      "also_in": [
+        "unisex"
+      ]
     },
     {
       "id": "inferno",
@@ -608,6 +617,115 @@
         "6": 150,
         "12": 200
       }
+    },
+    {
+      "id": "caramel-elixir",
+      "name_ar": "كراميل إليكسير",
+      "inspired_ar": "بيانكو لاتيه",
+      "inspired_en": "Bianco Latte",
+      "brand_en": "Giardini di Toscana",
+      "price": 500,
+      "gender": "unisex",
+      "season": null,
+      "image": "assets/caramel-elixir.webp",
+      "orig_family": "فانيليا شرقي",
+      "orig_year": 2014,
+      "orig_longevity": "",
+      "orig_sillage": "",
+      "kimis_longevity": "24–36 ساعة",
+      "kimis_sillage": "قوي",
+      "notes_top": [
+        "كراميل"
+      ],
+      "notes_mid": [
+        "كومارين",
+        "عسل"
+      ],
+      "notes_base": [
+        "فانيليا",
+        "مسك أبيض"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Giardini-Di-Toscana/Bianco-Latte-64757.html",
+      "volume": "50 مل",
+      "order_text": "مرحبًا كيميز، أودّ طلب عطر كراميل إليكسير (500 جنيهًا - 50 مل)",
+      "stock": "in",
+      "story_en": "Caramel, honey and vanilla. A warm, edible cloud for cold days.",
+      "story_ar": "كراميل وعسل وفانيليا. سحابة دافئة في الأيام الباردة."
+    },
+    {
+      "id": "athar",
+      "name_ar": "أثر",
+      "inspired_ar": "سلطاني أمبروود",
+      "inspired_en": "Sultani Amberwood",
+      "brand_en": "Arabian Oud",
+      "price": 750,
+      "gender": "men",
+      "season": "winter",
+      "image": "assets/athar.webp",
+      "orig_family": "شرقي",
+      "orig_year": 2025,
+      "orig_longevity": "",
+      "orig_sillage": "",
+      "kimis_longevity": "6–9 ساعات",
+      "kimis_sillage": "قوي",
+      "notes_top": [
+        "ورد",
+        "ماندرين"
+      ],
+      "notes_mid": [
+        "كراميل"
+      ],
+      "notes_base": [
+        "عنبر",
+        "إيفرنيل"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Arabian-Oud/Sultani-Amberwood-111181.html",
+      "volume": "50 مل",
+      "order_text": "مرحبًا كيميز، أودّ طلب عطر أثر (750 جنيهًا - 50 مل)",
+      "stock": "in",
+      "story_en": "Rose and mandarin over caramel, settling into amber. Made for winter evenings.",
+      "story_ar": "ورد وماندرين على قلب من الكراميل، يستقر على العنبر. صُنع لأمسيات الشتاء."
+    },
+    {
+      "id": "priscus",
+      "name_ar": "بريسكوس",
+      "inspired_ar": "سوفاج",
+      "inspired_en": "Sauvage",
+      "brand_en": "Dior",
+      "price": 550,
+      "gender": "men",
+      "season": "winter",
+      "image": "assets/priscus.webp",
+      "orig_family": "أروماتيك فوجير",
+      "orig_year": 2015,
+      "orig_longevity": "6–8 ساعات",
+      "orig_sillage": "قوي",
+      "kimis_longevity": "6–8 ساعات",
+      "kimis_sillage": "قوي",
+      "notes_top": [
+        "برغموت كالابريا",
+        "فلفل"
+      ],
+      "notes_mid": [
+        "فلفل سيتشوان",
+        "لافندر",
+        "فلفل وردي",
+        "نجيل الهند",
+        "باتشولي",
+        "إبرة الراعي",
+        "إيلمي"
+      ],
+      "notes_base": [
+        "أمبروكسان",
+        "خشب الأرز",
+        "لابدانوم"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Dior/Sauvage-31861.html",
+      "volume": "50 مل",
+      "order_text": "مرحبًا كيميز، أودّ طلب عطر بريسكوس (550 جنيهًا - 50 مل)",
+      "stock": "in",
+      "story_en": "Fresh bergamot and pepper over amber. Crisp, clean and bold.",
+      "story_ar": "برغموت وفلفل على قاعدة من العنبر. منعش ونظيف وجسور."
     }
   ]
 }

@@ -2,5 +2,5 @@
 .bs{display:flex;justify-content:center;margin:10px 0 2px}
 .bs--ghost{visibility:hidden}
 .bs span{display:inline-flex;align-items:center;font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:12px;letter-spacing:.06em;line-height:1;padding:5px 15px 6px;border-radius:999px;background:linear-gradient(180deg,#ff8f3a,#fd7b19 60%,#ee6a0c);color:#1a0f05;box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 3px 8px rgba(253,123,25,.28)}
-html[lang="ar"] .bs span{font-family:"Amiri",serif;font-style:normal;font-weight:700;font-size:14px;letter-spacing:0;padding:4px 16px 6px}
+html[lang="ar"] .bs span{font-family:"Amiri",serif;font-style:normal;font-weight:700;font-size:14px;letter-spacing:0;white-space:nowrap;line-height:1.6;padding:5px 18px 4px}
 .detail-info .bs{justify-content:flex-start;margin:10px 0 4px}

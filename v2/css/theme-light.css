@@ -274,6 +274,7 @@ html[data-theme="light"] .coming-soon-note { color: #4a4a4a; }
 html[data-theme="light"] .product-card.card--winter { border-color: rgba(150,116,54,0.35); }
 html[data-theme="light"] .product-card.card--summer { border-color: rgba(64,132,148,0.32); }
 html[data-theme="light"] .product-card.card--women { border-color: rgba(178,116,108,0.32); }
+html[data-theme="light"] .product-card.card--unisex { border-color: rgba(110,100,168,0.32); }
 
 html[data-theme="light"] .size-btn { color: #333333; border: 1px solid rgba(0,0,0,0.22); }
 html[data-theme="light"] .size-btn:hover { border-color: rgba(0,0,0,0.60); }

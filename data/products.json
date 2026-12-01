@@ -627,6 +627,7 @@
       "price": 500,
       "gender": "unisex",
       "season": null,
+      "also_in": ["winter"],
       "image": "assets/12-caramel-elixir-up.webp",
       "orig_family": "فانيليا شرقي",
       "orig_year": 2014,

@@ -2340,8 +2340,8 @@ body.cart-open .wa-float { display: none; }
 /* Unisex category tile */
 .tile--unisex .tile__bg {
   background:
-    linear-gradient(115deg, rgba(96,118,128,0.15) 0%, rgba(0,0,0,0) 48%),
-    radial-gradient(ellipse 130% 85% at 50% 0%, #21262b 0%, #111418 55%, #060708 100%);
+    linear-gradient(135deg, rgba(84,140,116,0.17) 0%, rgba(0,0,0,0) 48%),
+    radial-gradient(ellipse 130% 85% at 50% 0%, #1d2b25 0%, #0e1512 55%, #060807 100%);
 }
 
 /* Out of stock */

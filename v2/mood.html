@@ -1,3 +1,4 @@
+
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
@@ -117,6 +118,31 @@
 
 
 
+      <section class="products products--winter" id="moodpage" aria-labelledby="moodpage-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-over" id="mp-over">SHOP BY MOOD</p>
+        <h2 class="section-heading" id="moodpage-title"></h2>
+        <p class="section-subheading" id="mp-sub"></p>
+      </div>
+      <div class="products-grid" role="list" data-section="moodpage"></div>
+    </div>
+  </section>
+
+<script>
+(function(){
+var NAMES={fresh:['Fresh','منعش','Clean and cool','نظيف وبارد'],warm:['Warm','دافئ','Spicy and deep','حار وعميق'],sweet:['Sweet','حلو','Vanilla and caramel','فانيليا وكراميل'],woody:['Woody','خشبي','Oud and amber','عود وعنبر'],floral:['Floral','زهري','Rose and peony','ورد وفاوانيا'],musky:['Musky','مسكي','Soft and close','ناعم وقريب']};
+var m=new URLSearchParams(location.search).get('m')||'fresh';
+var n=NAMES[m]||NAMES.fresh;
+window.KIMIS_MOODPAGE=m;
+var AR=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('kimis-lang')||'en')==='ar';
+document.getElementById('moodpage-title').textContent=AR?n[1]:n[0];
+document.getElementById('mp-sub').textContent=AR?n[3]:n[2];
+document.getElementById('mp-over').textContent=AR?'تسوّق حسب المزاج':'SHOP BY MOOD';
+})();
+</script>
+
+
   <!-- ══════════════════════════════════════
        TESTIMONIALS (hidden until entries exist)
   ══════════════════════════════════════ -->
@@ -169,30 +195,7 @@
 
   <!-- ══════════════════════════════════════
        CONTACT SECTION
-  ══════════════════════════════════════ -->
-    <section class="products products--winter" id="moodpage" aria-labelledby="moodpage-title">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-over" id="mp-over">SHOP BY MOOD</p>
-        <h2 class="section-heading" id="moodpage-title"></h2>
-        <p class="section-subheading" id="mp-sub"></p>
-      </div>
-      <div class="products-grid" role="list" data-section="moodpage"></div>
-    </div>
-  </section>
-
-<script>
-(function(){
-var NAMES={fresh:['Fresh','منعش','Clean and cool','نظيف وبارد'],warm:['Warm','دافئ','Spicy and deep','حار وعميق'],sweet:['Sweet','حلو','Vanilla and caramel','فانيليا وكراميل'],woody:['Woody','خشبي','Oud and amber','عود وعنبر'],floral:['Floral','زهري','Rose and peony','ورد وفاوانيا'],musky:['Musky','مسكي','Soft and close','ناعم وقريب']};
-var m=new URLSearchParams(location.search).get('m')||'fresh';
-var n=NAMES[m]||NAMES.fresh;
-window.KIMIS_MOODPAGE=m;
-var AR=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('kimis-lang')||'en')==='ar';
-document.getElementById('moodpage-title').textContent=AR?n[1]:n[0];
-document.getElementById('mp-sub').textContent=AR?n[3]:n[2];
-document.getElementById('mp-over').textContent=AR?'تسوّق حسب المزاج':'SHOP BY MOOD';
-})();
-</script>
+  ══════════════════════════════════════ --><section class="contact"
 <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="container">
       <div class="section-header">

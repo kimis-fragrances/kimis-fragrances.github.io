@@ -160,14 +160,14 @@ html[data-theme="light"] .tile--musk .tile__bg {
 }
 html[data-theme="light"] .tile--unisex .tile__bg {
   background:
-    linear-gradient(115deg, rgba(96,140,150,0.20) 0%, rgba(0,0,0,0) 55%),
-    radial-gradient(ellipse 130% 85% at 50% 0%, #d9e7ea 0%, #eef6f7 50%, #ffffff 100%);
+    linear-gradient(135deg, rgba(96,148,110,0.20) 0%, rgba(0,0,0,0) 55%),
+    radial-gradient(ellipse 130% 85% at 50% 0%, #deebdd 0%, #f2f8f1 50%, #ffffff 100%);
 }
 html[data-theme="light"] .tile { border-top: 1px solid rgba(0,0,0,0.07); }
 html[data-theme="light"] .tile--men   { border-top-color: rgba(92,116,148,0.34); }
 html[data-theme="light"] .tile--women { border-top-color: rgba(190,108,138,0.34); }
 html[data-theme="light"] .tile--musk  { border-top-color: rgba(166,138,92,0.34); }
-html[data-theme="light"] .tile--unisex { border-top-color: rgba(92,140,148,0.34); }
+html[data-theme="light"] .tile--unisex { border-top-color: rgba(96,140,100,0.34); }
 html[data-theme="light"] .tile__title { color: #111111; text-shadow: none; }
 html[data-theme="light"] .btn--tile { background: #111111; color: #ffffff; }
 html[data-theme="light"] .btn--tile:hover { background: rgba(0,0,0,0.80); }

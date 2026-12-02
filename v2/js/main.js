@@ -136,16 +136,16 @@
     return '' +
       '<button type="button" class="menu-page__close" id="menu-page-close" aria-label="Close">✕</button>' +
       '<nav class="menu-page__nav">' +
-        '<a class="menu-page__link" href="#hero" data-i18n="nav.home">' + t('nav.home') + '</a>' +
+        '<a class="menu-page__link" href="index.html" data-i18n="nav.home">' + t('nav.home') + '</a>' +
         '<span class="menu-page__group" data-i18n="nav.men">' + t('nav.men') + '</span>' +
-        '<a class="menu-page__link menu-page__link--sub" href="#winter" data-i18n="nav.winter">' + t('nav.winter') + '</a>' +
-        '<a class="menu-page__link menu-page__link--sub" href="#summer" data-i18n="nav.summer">' + t('nav.summer') + '</a>' +
-        '<a class="menu-page__link" href="#women" data-i18n="nav.women">' + t('nav.women') + '</a>' +
-        '<a class="menu-page__link" href="#unisex" data-i18n="nav.unisex">' + t('nav.unisex') + '</a>' +
-        '<a class="menu-page__link" href="#musk" data-i18n="nav.musk">' + t('nav.musk') + '</a>' +
+        '<a class="menu-page__link menu-page__link--sub" href="collection.html?c=winter" data-i18n="nav.winter">' + t('nav.winter') + '</a>' +
+        '<a class="menu-page__link menu-page__link--sub" href="collection.html?c=summer" data-i18n="nav.summer">' + t('nav.summer') + '</a>' +
+        '<a class="menu-page__link" href="collection.html?c=women" data-i18n="nav.women">' + t('nav.women') + '</a>' +
+        '<a class="menu-page__link" href="collection.html?c=unisex" data-i18n="nav.unisex">' + t('nav.unisex') + '</a>' +
+        '<a class="menu-page__link" href="collection.html?c=musk" data-i18n="nav.musk">' + t('nav.musk') + '</a>' +
         '<a class="menu-page__link" href="#story" data-panel="story" data-i18n="story.title">' + t('story.title') + '</a>' +
         '<a class="menu-page__link" href="#tips" data-panel="tips" data-i18n="tips.title">' + t('tips.title') + '</a>' +
-        '<a class="menu-page__link" href="#contact" data-i18n="nav.contact">' + t('nav.contact') + '</a>' +
+        '<a class="menu-page__link" href="contact.html" data-i18n="nav.contact">' + t('nav.contact') + '</a>' +
       '</nav>';
   }
   function openMenuPage() {
@@ -164,12 +164,16 @@
     if (e.target.closest('#menu-open')) { e.preventDefault(); openMenuPage(); return; }
     const link = e.target.closest('.menu-page__link');
     if (link) {
-      e.preventDefault();
-      closeMenuPage();
       const href = link.getAttribute('href');
-      const target = document.querySelector(href);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-      else if (href && href.startsWith('#')) location.href = 'index.html' + href;
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        closeMenuPage();
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        else location.href = 'index.html' + href;
+      } else {
+        closeMenuPage();
+      }
     }
   });
   /* Info panels (Our Story / Scent Tips): content lives in #info-src on index.html */

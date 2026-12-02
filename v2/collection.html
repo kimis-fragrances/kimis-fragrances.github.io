@@ -134,7 +134,7 @@
 var c=new URLSearchParams(location.search).get('c')||'winter';
 document.getElementById('cp-grid').dataset.section=c;
 var AR=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('kimis-lang')||'en')==='ar';
-var N={winter:['Men\u2019s Winter Collection','مجموعة الشتاء الرجالية','Warm, deep scents made for cold weather','عطور دافئة وثقيلة تناسب الأجواء الباردة'],summer:['Men\u2019s Summer Collection','مجموعة الصيف الرجالية','Fresh, light scents made for the heat','عطور خفيفة ومنعشة تناسب الحر'],women:['Women\u2019s Perfumes','عطور نسائية','Inspired by the world\u2019s most famous brands','عطور مستوحاة من أشهر الماركات العالمية'],unisex:['Unisex Perfumes','عطور للجنسين','Fragrances for him and her','عطور له ولها'],musk:['Musk Collection','مجموعة المسك','Pure musk oils in three signature blends','مسك نقي بثلاث خلطات مميزة']};
+var N={men:['Men\u2019s Collection','المجموعة الرجالية','Winter and summer scents for him','عطور الشتاء والصيف له'],winter:['Men\u2019s Winter Collection','مجموعة الشتاء الرجالية','Warm, deep scents made for cold weather','عطور دافئة وثقيلة تناسب الأجواء الباردة'],summer:['Men\u2019s Summer Collection','مجموعة الصيف الرجالية','Fresh, light scents made for the heat','عطور خفيفة ومنعشة تناسب الحر'],women:['Women\u2019s Perfumes','عطور نسائية','Inspired by the world\u2019s most famous brands','عطور مستوحاة من أشهر الماركات العالمية'],unisex:['Unisex Perfumes','عطور للجنسين','Fragrances for him and her','عطور له ولها'],musk:['Musk Collection','مجموعة المسك','Pure musk oils in three signature blends','مسك نقي بثلاث خلطات مميزة']};
 var n=N[c]||N.winter;
 document.getElementById('colpage-title').textContent=AR?n[1]:n[0];
 document.getElementById('cp-sub').textContent=AR?n[3]:n[2];
@@ -299,7 +299,7 @@ document.getElementById('cp-over').textContent=AR?'الكتالوج':'THE CATALO
 
   <script src="js/theme.js?v=2"></script>
   <script src="js/i18n.js?v=27"></script>
-  <script src="js/catalog.js?v=29"></script>
+  <script src="js/catalog.js?v=30"></script>
   <script src="js/cart.js?v=14b"></script>
   <script src="js/compare.js?v=3b"></script>
   <script src="js/main.js?v=15"></script>

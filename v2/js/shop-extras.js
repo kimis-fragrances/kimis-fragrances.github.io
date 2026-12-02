@@ -45,7 +45,7 @@ function run(){
  var AR=detectAR();
  document.querySelectorAll('.trust,.mood,.tb,.tb__empty').forEach(function(e){e.remove()});
  var mq=document.querySelector('.marquee'),w=document.getElementById('winter');
- if(!mq||!w)return;
+ if(!mq)return;
  var trust=document.createElement('div');trust.className='trust';
  trust.innerHTML='<div class="trust__in">'+TRUST.map(function(i){var t=AR?i.ar:i.en;return '<div class="trust__it"><span class="trust__ic">'+svg(i.svg)+'</span><div><div class="trust__t">'+t[0]+'</div>'+(t[1]?'<div class="trust__d">'+t[1]+'</div>':'')+'</div></div>'}).join('')+'</div>';
  mq.parentNode.insertBefore(trust,mq.nextSibling);
@@ -54,18 +54,18 @@ function run(){
  trust.parentNode.insertBefore(mood,trust.nextSibling);
  var tb=document.createElement('div');tb.className='tb';
  tb.innerHTML='<div class="tb__in"><label class="tb__search">'+svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')+'<input id="tbq" type="search" placeholder="'+(AR?'ابحث بالاسم أو الموديل...':'Search by name or inspired by...')+'"></label><div class="tb__chips">'+CHIPS.map(function(c){return '<button class="tb__chip'+(c[0]==state.g?' on':'')+'" data-g="'+c[0]+'">'+(AR?c[2]:c[1])+'</button>'}).join('')+'</div><select class="tb__sort" id="tbs"><option value="def"'+(state.s=='def'?' selected':'')+'>'+(AR?'ترتيب: المميز':'Sort: Featured')+'</option><option value="lo"'+(state.s=='lo'?' selected':'')+'>'+(AR?'السعر: الأقل أولاً':'Price: low to high')+'</option><option value="hi"'+(state.s=='hi'?' selected':'')+'>'+(AR?'السعر: الأعلى أولاً':'Price: high to low')+'</option><option value="az"'+(state.s=='az'?' selected':'')+'>'+(AR?'الاسم: أ إلى ي':'Name: A to Z')+'</option></select><span class="tb__count" id="tbc"></span></div>';
- w.parentNode.insertBefore(tb,w);
+ if(w){w.parentNode.insertBefore(tb,w);
  var em=document.createElement('div');em.className='tb__empty';em.id='tbe';
  em.textContent=AR?'لا توجد عطور مطابقة. جرّب اسمًا آخر أو امسح الفلاتر.':'No perfumes match. Try another name or clear the filters.';
  w.parentNode.insertBefore(em,w);
- tb.querySelector('#tbq').value=state.q;
+ tb.querySelector('#tbq').value=state.q;}
  mood.addEventListener('click',function(e){
   var t=e.target.closest('.mood__it');if(!t)return;
   location.href='mood.html?m='+t.dataset.m;
  });
- tb.addEventListener('click',function(e){var b=e.target.closest('.tb__chip');if(!b)return;state.g=b.dataset.g;tb.querySelectorAll('.tb__chip').forEach(function(x){x.classList.toggle('on',x==b)});apply()});
+ if(w){tb.addEventListener('click',function(e){var b=e.target.closest('.tb__chip');if(!b)return;state.g=b.dataset.g;tb.querySelectorAll('.tb__chip').forEach(function(x){x.classList.toggle('on',x==b)});apply()});
  tb.querySelector('#tbq').addEventListener('input',function(e){state.q=e.target.value.trim().toLowerCase();apply()});
- tb.querySelector('#tbs').addEventListener('change',function(e){state.s=e.target.value;apply()});
+ tb.querySelector('#tbs').addEventListener('change',function(e){state.s=e.target.value;apply()});}
  document.querySelectorAll('.sec-all').forEach(function(a){a.textContent=AR?(a.dataset.ar||a.textContent):(a.dataset.en||a.textContent)});
  if(P.length)apply();
 }

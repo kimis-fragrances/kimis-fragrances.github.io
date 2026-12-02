@@ -11,7 +11,7 @@
 .mood__row{max-width:1200px;margin:0 auto;padding:8px 16px 14px;display:flex;gap:12px;justify-content:center;overflow-x:auto;scrollbar-width:none}
 .mood__row::-webkit-scrollbar{display:none}
 .mood__it{flex:none;width:118px;padding:14px 8px 12px;border:1px solid #e0d8c8;border-radius:16px;background:#fbf9f4;text-align:center;cursor:pointer}
-.mood__it svg{width:26px;height:26px;stroke:#8a7447;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mood__it svg{width:32px;height:32px;stroke:#8a7447;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .mood__it b{display:block;margin-top:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#111;font-weight:600}
 .mood__it i{display:block;font-style:normal;font-size:11px;color:#888;margin-top:2px}
 .mood__it.on{background:#111;border-color:#111}

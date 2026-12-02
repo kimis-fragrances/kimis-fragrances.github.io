@@ -7,6 +7,9 @@
 
   let PRODUCTS = [];
 
+  // Mood assignments (fixed per product, user-approved). Dual moods allowed.
+  window.KIMIS_MOODMAP = window.KIMIS_MOODMAP || {fivar:['sweet'],fruza:['fresh'],prestige:['fresh'],aura:['warm'],phantom:['sweet'],tropica:['fresh'],symphoria:['fresh'],inferno:['sweet'],glaze:['sweet'],fairy:['floral'],desire:['floral'],clean:['fresh'],'musk-pomegranate':['musky'],'musk-vanilla':['musky'],'musk-powder':['musky'],'caramel-elixir':['sweet'],athar:['floral'],priscus:['fresh'],royal:['musky','floral'],berry:['sweet','floral']};
+
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -93,12 +96,19 @@
     if (section === 'winter') return products.filter(p => (p.gender === 'men' && p.season === 'winter') || also(p));
     if (section === 'summer') return products.filter(p => (p.gender === 'men' && p.season === 'summer') || also(p));
     if (section === 'unisex') return products.filter(p => p.gender === 'unisex' || also(p));
+    if (section === 'moodpage') return products.filter(p => ((window.KIMIS_MOODMAP||{})[p.id]||[]).indexOf(window.KIMIS_MOODPAGE) > -1);
     return [];
   }
 
   function renderAll() {
     document.querySelectorAll('.products-grid[data-section]').forEach(grid => {
-      grid.innerHTML = pick(PRODUCTS, grid.dataset.section).map(p => cardHTML(p, grid.dataset.section)).join('');
+      const picked = pick(PRODUCTS, grid.dataset.section);
+      if (!picked.length && grid.dataset.section === 'moodpage') {
+        const AR = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('kimis-lang') || 'en') === 'ar';
+        grid.innerHTML = '<p class="mood-empty" style="grid-column:1/-1;text-align:center;opacity:.7;padding:2rem 0">' + (AR ? 'لا توجد عطور في هذا المزاج بعد' : 'No perfumes in this mood yet') + '</p>';
+      } else {
+        grid.innerHTML = picked.map(p => cardHTML(p, grid.dataset.section)).join('');
+      }
     });
     if (window.KIMIS_observeCards) window.KIMIS_observeCards();
     // Land on the requested section when arriving via a #hash from another page

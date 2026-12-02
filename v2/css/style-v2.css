@@ -2337,6 +2337,13 @@ body.cart-open .wa-float { display: none; }
     radial-gradient(ellipse 130% 85% at 50% 0%, #24211a 0%, #12100b 55%, #070605 100%);
 }
 
+/* Unisex category tile */
+.tile--unisex .tile__bg {
+  background:
+    linear-gradient(115deg, rgba(96,118,128,0.15) 0%, rgba(0,0,0,0) 48%),
+    radial-gradient(ellipse 130% 85% at 50% 0%, #21262b 0%, #111418 55%, #060708 100%);
+}
+
 /* Out of stock */
 .stock--out { color: #e06565; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .stock--out .stock__dot { background: #e06565; box-shadow: 0 0 6px rgba(224,101,101,.6); }

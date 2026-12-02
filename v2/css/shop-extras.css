@@ -62,3 +62,6 @@ html[data-theme="dark"] .tb__chip.on{background:#fff;color:#111;border-color:#ff
 html[data-theme="dark"] .tb__sort{background:#191919;border-color:#333;color:#e8e8e8}
 html[data-theme="dark"] .tb__count{color:#b9b9b9}
 html[data-theme="dark"] .tb__empty{color:#b9b9b9}
+.sec-all{font-size:13px;color:#8a7447;text-decoration:none;letter-spacing:.05em}
+.sec-all:hover{text-decoration:underline}
+html[data-theme="dark"] .sec-all{color:#cfcfcf}

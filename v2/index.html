@@ -293,7 +293,8 @@ el.addEventListener('click',skip);el.addEventListener('touchstart',skip,{passive
 .kpay__name{font-size:17px;font-weight:600}
 .kpay__note{font-size:14px;opacity:.8;margin-top:4px}
 .kpay__num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;letter-spacing:.06em;margin-top:4px;direction:ltr;text-align:start}
-.kpay__holder{font-size:15px;opacity:.75;margin-top:3px;text-align:start;unicode-bidi:plaintext}
+.kpay__holder{font-size:15px;opacity:.75;margin-top:3px;direction:ltr;text-align:left}
+html[lang="ar"] .kpay__holder{direction:rtl;text-align:right}
 .kpay__copy{background:var(--text-white,#111);color:var(--bg-primary,#fff);border:0;border-radius:10px;padding:9px 14px;font:600 12px inherit;font-family:inherit;letter-spacing:.12em;cursor:pointer;min-width:74px}
 .kpay__who{display:flex;align-items:center;gap:12px}
 .kpay__logo{display:block;flex:none;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}

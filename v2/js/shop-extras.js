@@ -17,13 +17,11 @@ var MOODS=[
 var CHIPS=[['all','All','الكل'],['men','Men','رجالي'],['women','Women','نسائي'],['unisex','Unisex','للجنسين'],['musk','Musk','مسك']];
 var P=[],state={q:'',g:'all',s:'def',mood:''};
 function price(p){return p.size_prices?Math.min.apply(null,Object.values(p.size_prices)):p.price}
+var MOODMAP=window.KIMIS_MOODMAP||{fivar:['sweet'],fruza:['fresh'],prestige:['fresh'],aura:['warm'],phantom:['sweet'],tropica:['fresh'],symphoria:['fresh'],inferno:['sweet'],glaze:['sweet'],fairy:['floral'],desire:['floral'],clean:['fresh'],'musk-pomegranate':['musky'],'musk-vanilla':['musky'],'musk-powder':['musky'],'caramel-elixir':['sweet'],athar:['floral'],priscus:['fresh'],royal:['musky','floral'],berry:['sweet','floral']};
+window.KIMIS_MOODMAP=MOODMAP;
 function moodOk(id,p){
  if(!state.mood)return true;
- var md=MOODS.filter(function(x){return x.id==state.mood})[0];
- if(!md)return true;
- if(state.mood=='musky'&&id.indexOf('musk')>-1)return true;
- var notes=' '+((p.notes_top||[]).concat(p.notes_mid||[],p.notes_base||[])).join(' ')+' ';
- return md.kw.some(function(k){return notes.indexOf(' '+k+' ')>-1});
+ return (MOODMAP[id]||[]).indexOf(state.mood)>-1;
 }
 function apply(){
  var AR=detectAR();
@@ -63,14 +61,12 @@ function run(){
  tb.querySelector('#tbq').value=state.q;
  mood.addEventListener('click',function(e){
   var t=e.target.closest('.mood__it');if(!t)return;
-  var id=t.dataset.m;
-  state.mood=(state.mood==id)?'':id;
-  mood.querySelectorAll('.mood__it').forEach(function(x){x.classList.toggle('on',x.dataset.m==state.mood)});
-  apply();
+  location.href='mood.html?m='+t.dataset.m;
  });
  tb.addEventListener('click',function(e){var b=e.target.closest('.tb__chip');if(!b)return;state.g=b.dataset.g;tb.querySelectorAll('.tb__chip').forEach(function(x){x.classList.toggle('on',x==b)});apply()});
  tb.querySelector('#tbq').addEventListener('input',function(e){state.q=e.target.value.trim().toLowerCase();apply()});
  tb.querySelector('#tbs').addEventListener('change',function(e){state.s=e.target.value;apply()});
+ document.querySelectorAll('.sec-all').forEach(function(a){a.textContent=AR?(a.dataset.ar||a.textContent):(a.dataset.en||a.textContent)});
  if(P.length)apply();
 }
 run();

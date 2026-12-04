@@ -2497,4 +2497,4 @@ html[data-theme="light"] .allfilters button[aria-pressed="true"]{background:#111
 .card__perf .perf-val { white-space: nowrap; }
 .card__perf .perf-label { white-space: nowrap; }
 .card__name { overflow-wrap: anywhere; }
-@media (max-width: 360px) { .card__name { font-size: 0.98rem; letter-spacing: 0.02em; } }
+@media (max-width: 360px) { .card__name { font-size: 0.82rem; letter-spacing: 0; } }

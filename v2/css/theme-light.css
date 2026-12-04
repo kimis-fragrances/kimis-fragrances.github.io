@@ -438,3 +438,55 @@ html[data-theme="light"] .hero__badge { border: 1px solid rgba(0,0,0,0.14); }
 html[data-theme="light"] .hero__badge-text { color: #6b6b6b; }
 html[data-theme="light"] .hero__badge-volume { color: #111111; }
 html[data-theme="light"] .detail-info .detail-add { border-color: #111111; }
+
+/* V21L — light theme: the same photographic banner sits on the light page.
+   The tile caption and button switch to the over-photo treatment so the photo reads as a band. */
+html[data-theme="light"] .tile--men .tile__bg,
+html[data-theme="light"] .tile--women .tile__bg,
+html[data-theme="light"] .tile--unisex .tile__bg,
+html[data-theme="light"] .tile--musk .tile__bg {
+  background-color:#030303; background-position:center bottom; background-size:100% auto; background-repeat:no-repeat; filter:none;
+}
+html[data-theme="light"] .tile--men .tile__bg { background-image: url("../../assets/men-banner-m.webp"); }
+html[data-theme="light"] .tile--women .tile__bg { background-image: url("../../assets/women-banner-m.webp"); }
+html[data-theme="light"] .tile--unisex .tile__bg { background-image: url("../../assets/unisex-banner-m.webp"); }
+html[data-theme="light"] .tile--musk .tile__bg { background-image: url("../../assets/musk-banner-m.webp"); }
+@media (min-width: 760px) {
+  html[data-theme="light"] .tile--men .tile__bg { background-image: url("../../assets/men-banner.webp"); background-size: cover; }
+  html[data-theme="light"] .tile--women .tile__bg { background-image: url("../../assets/women-banner.webp"); background-size: cover; }
+  html[data-theme="light"] .tile--unisex .tile__bg { background-image: url("../../assets/unisex-banner.webp"); background-size: cover; }
+  html[data-theme="light"] .tile--musk .tile__bg { background-image: url("../../assets/musk-banner.webp"); background-size: cover; }
+}
+html[data-theme="light"] .tile--men .tile__link,
+html[data-theme="light"] .tile--women .tile__link,
+html[data-theme="light"] .tile--unisex .tile__link,
+html[data-theme="light"] .tile--musk .tile__link { align-items: flex-start; }
+html[data-theme="light"] .tile--men .tile__content,
+html[data-theme="light"] .tile--women .tile__content,
+html[data-theme="light"] .tile--unisex .tile__content,
+html[data-theme="light"] .tile--musk .tile__content { padding: 26px 20px 0; }
+html[data-theme="light"] .tile--men .tile__title,
+html[data-theme="light"] .tile--women .tile__title,
+html[data-theme="light"] .tile--unisex .tile__title,
+html[data-theme="light"] .tile--musk .tile__title { margin-bottom:12px; font-size: clamp(2.4rem, 9vw, 4.4rem); color:#ffffff; text-shadow:0 4px 40px rgba(0,0,0,0.55); }
+@media (max-width: 759px) {
+  html[data-theme="light"] .tile--men .tile__link,
+  html[data-theme="light"] .tile--women .tile__link,
+  html[data-theme="light"] .tile--unisex .tile__link,
+  html[data-theme="light"] .tile--musk .tile__link { min-height: calc(100vw * 0.38 + 190px); }
+}
+html[data-theme="light"] .tile--men .tile__link::after,
+html[data-theme="light"] .tile--women .tile__link::after,
+html[data-theme="light"] .tile--unisex .tile__link::after,
+html[data-theme="light"] .tile--musk .tile__link::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 55%; z-index: 1;
+  pointer-events: none; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0));
+}
+html[data-theme="light"] .tile--men .btn--tile,
+html[data-theme="light"] .tile--women .btn--tile,
+html[data-theme="light"] .tile--unisex .btn--tile,
+html[data-theme="light"] .tile--musk .btn--tile { background:#ffffff; color:#111111; border-color:#ffffff; }
+html[data-theme="light"] .tile--men .btn--tile:hover,
+html[data-theme="light"] .tile--women .btn--tile:hover,
+html[data-theme="light"] .tile--unisex .btn--tile:hover,
+html[data-theme="light"] .tile--musk .btn--tile:hover { background:rgba(255,255,255,0.86); }

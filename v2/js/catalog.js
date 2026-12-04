@@ -66,13 +66,23 @@
         (p.gender === 'musk'
           ? '<p class="card__inspired card__story">' + esc(en ? (p.story_en || '') : (p.story_ar || '')) + '</p>' +
             (p.size_prices
-              ? '<div class="card__sizes">' +
-                '<span class="card__size">' + esc(K.t('size.3')) + ' · ' + p.size_prices['3'] + '</span>' +
-                '<span class="card__size">' + esc(K.t('size.6')) + ' · ' + p.size_prices['6'] + '</span>' +
-                '<span class="card__size">' + esc(K.t('size.12')) + ' · ' + p.size_prices['12'] + '</span>' +
+              ? '<div class="card__sizes" role="group" aria-label="' + 'Size' + '">' +
+                ['3', '6', '12'].map(function (sz, i) {
+                  return '<button type="button" class="card__size' + (i === 0 ? ' is-active' : '') + '" data-size="' + sz + '" data-price="' + p.size_prices[sz] + '" aria-pressed="' + (i === 0) + '">' + esc(K.t('size.' + sz)) + ' · ' + p.size_prices[sz] + '</button>';
+                }).join('') +
+              '</div>' +
+              '<div class="card__price-row">' +
+                '<span class="card__price">' + p.size_prices['3'] + '</span>' +
+                '<span class="card__currency">' + esc(K.t('card.currency')) + '</span>' +
+                '<span class="card__volume">' + esc(K.t('size.3')) + '</span>' +
               '</div>'
               : '') +
-            '<div class="card__stock">' + stockLine(p, K) + '</div>'
+            '<div class="card__stock">' + stockLine(p, K) + '</div>' +
+            (p.size_prices
+              ? '<div class="card__actions">' +
+                  '<button type="button" class="btn btn--ghost btn--sm" data-add="' + esc(p.id) + '|3">' + esc(K.t('card.add')) + '</button>' +
+                '</div>'
+              : '')
           : (p.id === 'royal' ? '' : '<p class="card__inspired"><span class="inspired-label">' + esc(K.t('card.inspired')) + '</span> ' + inspired + '</p>') +
             perfLine(p, K, en) +
             '<div class="card__price-row">' +
@@ -119,6 +129,25 @@
       window.addEventListener('load', scrollToHash, { once: true });
     }
   }
+
+  document.addEventListener('click', function (e) {
+    const chip = e.target.closest('.card__size[data-size]');
+    if (!chip) return;
+    const card = chip.closest('.product-card');
+    if (!card) return;
+    const K = window.KIMIS;
+    card.querySelectorAll('.card__size').forEach(function (c) {
+      const on = c === chip;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const price = card.querySelector('.card__price');
+    const vol = card.querySelector('.card__volume');
+    const add = card.querySelector('[data-add]');
+    if (price) price.textContent = chip.dataset.price;
+    if (vol) vol.textContent = K.t('size.' + chip.dataset.size);
+    if (add) add.setAttribute('data-add', add.getAttribute('data-add').split('|')[0] + '|' + chip.dataset.size);
+  });
 
   window.KIMIS_rerender = renderAll;
 

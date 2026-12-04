@@ -2488,3 +2488,13 @@ html[data-theme="light"] .allfilters button[aria-pressed="true"]{background:#111
 
 /* All Products hero banner: hidden until the approved banner files are supplied */
 .allbanner{display:none}
+
+/* v71 - size chips are real buttons; card meta line never clips */
+.card__size { background: transparent; color: inherit; font-family: var(--font-serif); cursor: pointer; opacity: 0.85; -webkit-appearance: none; appearance: none; }
+.card__size.is-active { background: #fff; color: #000; border-color: #fff; opacity: 1; }
+.product-card, .card__body { min-width: 0; }
+.card__perf { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+.card__perf .perf-val { white-space: nowrap; }
+.card__perf .perf-label { white-space: nowrap; }
+.card__name { overflow-wrap: anywhere; }
+@media (max-width: 360px) { .card__name { font-size: 0.98rem; letter-spacing: 0.02em; } }

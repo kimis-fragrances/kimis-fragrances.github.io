@@ -490,3 +490,6 @@ html[data-theme="light"] .tile--men .btn--tile:hover,
 html[data-theme="light"] .tile--women .btn--tile:hover,
 html[data-theme="light"] .tile--unisex .btn--tile:hover,
 html[data-theme="light"] .tile--musk .btn--tile:hover { background:rgba(255,255,255,0.86); }
+
+html[data-theme="light"] .card__size { color: #111111; }
+html[data-theme="light"] .card__size.is-active { background: #111111; color: #ffffff; border-color: #111111; }

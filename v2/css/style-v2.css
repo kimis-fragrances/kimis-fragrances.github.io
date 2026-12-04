@@ -2485,3 +2485,6 @@ html[data-theme="light"] .allbanner{background:#fbfbfc}
 html[data-theme="light"] .allfilters button{border-color:rgba(0,0,0,.18)}
 html[data-theme="light"] .allfilters button:hover{border-color:rgba(0,0,0,.4)}
 html[data-theme="light"] .allfilters button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+
+/* All Products hero banner: hidden until the approved banner files are supplied */
+.allbanner{display:none}

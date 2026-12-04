@@ -1847,7 +1847,7 @@ html[dir="rtl"] .slide-tag{font-family:'Amiri',sans-serif;letter-spacing:0;}
 /* v21 — original bottle cutout slide + same-collection carousel + tidy perf line */
 .detail-image--orig{background:none !important;object-fit:contain;padding:9% 14%;aspect-ratio:1/1;}
 .detail-slide .detail-image--orig{border-radius:14px;}
-.card__perf{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card__perf{white-space:normal;overflow:visible;text-overflow:clip;font-size:.7rem;line-height:1.45;display:block;}
 .more{margin-top:34px;}
 .more-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:4px 2px 10px;}
 .more-card{background:#101010;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:8px;text-decoration:none;color:#fff;text-align:center;transition:border-color .3s;}

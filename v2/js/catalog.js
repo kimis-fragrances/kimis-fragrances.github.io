@@ -90,6 +90,7 @@
 
   function pick(products, section) {
     const also = p => (p.also_in || []).indexOf(section) !== -1;
+    if (section === 'all') return products.slice();
     if (section === 'men') return products.filter(p => p.gender === 'men' || also(p) || (p.also_in || []).some(x => x === 'winter' || x === 'summer'));
     if (section === 'women') return products.filter(p => p.gender === 'women' || also(p));
     if (section === 'musk') return products.filter(p => p.gender === 'musk' || also(p));

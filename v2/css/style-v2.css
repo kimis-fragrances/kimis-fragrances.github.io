@@ -2498,3 +2498,5 @@ html[data-theme="light"] .allfilters button[aria-pressed="true"]{background:#111
 .card__perf .perf-label { white-space: nowrap; }
 .card__name { overflow-wrap: anywhere; }
 @media (max-width: 360px) { .card__name { font-size: 0.82rem; letter-spacing: 0; } }
+@media (max-width: 360px) { .navbar { gap: 8px; } }
+@media (max-width: 600px) { .contact-cards { grid-template-columns: minmax(0, 1fr); } .contact-card { min-width: 0; padding-left: 18px; padding-right: 18px; } .contact-card * { max-width: 100%; overflow-wrap: anywhere; } }

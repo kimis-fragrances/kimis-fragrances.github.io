@@ -93,7 +93,22 @@
 
     const imgCls = 'detail-image' + (p.wide_image ? ' detail-image--wide' : '');
     const imgSrc = p.wide_image || p.image;
-    const slider = '<img class="' + imgCls + '" src="../' + esc(imgSrc) + '" alt="' + esc(name) + ' — KIMI\'S" />' + badge;
+    const shots = [imgSrc].concat(p.packaging_image ? [p.packaging_image] : []);
+    let slider;
+    if (shots.length > 1) {
+      slider = '<div class="detail-slider">' +
+        '<div class="detail-slider__track" data-detail-track>' +
+          shots.map(function (s, i) {
+            return '<div class="detail-slide"><img class="' + imgCls + '" src="../' + esc(s) + '" alt="' + esc(name) + (i ? ' — packaging' : ' — KIMI\'S') + '" />' + (i === 0 ? badge : '') + '</div>';
+          }).join('') +
+        '</div>' +
+        '<div class="detail-slider__dots" data-detail-dots>' +
+          shots.map(function (s, i) { return '<button type="button" class="dot' + (i === 0 ? ' is-active' : '') + '" aria-label="' + (i + 1) + '"></button>'; }).join('') +
+        '</div>' +
+      '</div>';
+    } else {
+      slider = '<img class="' + imgCls + '" src="../' + esc(imgSrc) + '" alt="' + esc(name) + ' — KIMI\'S" />' + badge;
+    }
 
     root.innerHTML = '' +
     '<div class="detail-grid">' +
@@ -139,7 +154,7 @@
   window.KIMIS_rerender = render;
 
   const id = new URLSearchParams(location.search).get('id');
-  fetch('../data/products.json?v=19')
+  fetch('../data/products.json?v=20')
     .then(r => r.json())
     .then(data => {
       ALL_PRODUCTS = data.products || [];
@@ -147,6 +162,28 @@
       render();
     })
     .catch(() => { PRODUCT = null; render(); });
+
+  /* Packaging slider: dots drive the track, track scroll syncs the dots */
+  document.addEventListener('click', (e) => {
+    const dot = e.target.closest('.detail-slider__dots .dot');
+    if (!dot) return;
+    const wrap = dot.closest('.detail-slider');
+    const track = wrap && wrap.querySelector('[data-detail-track]');
+    if (!track) return;
+    const dots = Array.prototype.slice.call(wrap.querySelectorAll('.dot'));
+    const i = dots.indexOf(dot);
+    const rtl = getComputedStyle(track).direction === 'rtl';
+    track.scrollTo({ left: (rtl ? -1 : 1) * track.clientWidth * i, behavior: 'smooth' });
+  });
+
+  document.addEventListener('scroll', (e) => {
+    const track = e.target && e.target.closest ? e.target.closest('[data-detail-track]') : null;
+    if (!track) return;
+    const wrap = track.closest('.detail-slider');
+    const dots = Array.prototype.slice.call(wrap.querySelectorAll('.dot'));
+    const i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
+    dots.forEach((d, j) => d.classList.toggle('is-active', j === i));
+  }, true);
 
   /* Musk size → price + add-to-cart key */
   document.addEventListener('click', (e) => {

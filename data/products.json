@@ -390,6 +390,40 @@
       "story_ar": "سلّة توت بري في يوم ربيعي مشرق."
     },
     {
+      "id": "midnight-rose",
+      "name_ar": "ميدنايت روز",
+      "inspired_ar": "مس ديور بلومينغ بوكيه",
+      "inspired_en": "Miss Dior Blooming Bouquet",
+      "brand_en": "Dior",
+      "price": 550,
+      "gender": "women",
+      "season": null,
+      "image": "assets/midnight-rose.webp",
+      "packaging_image": "assets/midnight-rose-box.webp",
+      "orig_family": "فلورال فروتي",
+      "orig_year": 2014,
+      "orig_longevity": null,
+      "orig_sillage": null,
+      "notes_top": [
+        "ماندرين صقلي"
+      ],
+      "notes_mid": [
+        "فاوانيا وردية",
+        "ورد دمشقي",
+        "مشمش",
+        "خوخ"
+      ],
+      "notes_base": [
+        "مسك أبيض"
+      ],
+      "source": "https://www.fragrantica.com/perfume/Dior/Miss-Dior-Blooming-Bouquet-23280.html",
+      "volume": "50 مل",
+      "order_text": "مرحبًا كيميز، أودّ طلب عطر ميدنايت روز (550 جنيهًا - 50 مل)",
+      "stock": "in",
+      "story_en": "A romantic floral of pink peony and damask rose, lifted by juicy mandarin and soft apricot over a velvety white musk.",
+      "story_ar": "زهرة فاوانيا وورد دمشقي برومانسية، يرفعها ماندرين صقلي ومشمش ناعم فوق قاعدة مسك أبيض مخملي."
+    },
+    {
       "id": "desire",
       "name_ar": "ديزاير",
       "inspired_ar": "سي باشوني",
@@ -627,7 +661,9 @@
       "price": 500,
       "gender": "unisex",
       "season": null,
-      "also_in": ["winter"],
+      "also_in": [
+        "winter"
+      ],
       "image": "assets/12-caramel-elixir-up.webp",
       "orig_family": "فانيليا شرقي",
       "orig_year": 2014,

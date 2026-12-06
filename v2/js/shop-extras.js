@@ -17,7 +17,7 @@ var MOODS=[
 var CHIPS=[['all','All','الكل'],['men','Men','رجالي'],['women','Women','نسائي'],['unisex','Unisex','للجنسين'],['musk','Musk','مسك']];
 var P=[],state={q:'',g:'all',s:'def',mood:''};
 function price(p){return p.size_prices?Math.min.apply(null,Object.values(p.size_prices)):p.price}
-var MOODMAP=window.KIMIS_MOODMAP||{fivar:['sweet','warm'],fruza:['fresh'],prestige:['fresh'],aura:['warm'],phantom:['sweet','warm'],tropica:['fresh'],symphoria:['fresh'],inferno:['sweet'],glaze:['sweet'],fairy:['floral'],desire:['floral'],clean:['fresh'],'musk-pomegranate':['musky'],'musk-vanilla':['musky'],'musk-powder':['musky'],'caramel-elixir':['sweet'],athar:['floral','warm','woody'],priscus:['fresh'],royal:['musky','floral'],berry:['sweet','floral']};
+var MOODMAP=window.KIMIS_MOODMAP||{fivar:['sweet','warm'],fruza:['fresh'],prestige:['fresh'],aura:['warm'],phantom:['sweet','warm'],tropica:['fresh'],symphoria:['fresh'],inferno:['sweet'],glaze:['sweet'],fairy:['floral'],desire:['floral'],clean:['fresh'],'musk-pomegranate':['musky'],'musk-vanilla':['musky'],'musk-powder':['musky'],'caramel-elixir':['sweet'],athar:['floral','warm','woody'],priscus:['fresh'],royal:['musky','floral'],berry:['sweet','floral'],'midnight-rose':['floral']};
 window.KIMIS_MOODMAP=MOODMAP;
 function moodOk(id,p){
  if(!state.mood)return true;

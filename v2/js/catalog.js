@@ -8,7 +8,7 @@
   let PRODUCTS = [];
 
   // Mood assignments (fixed per product, user-approved). Dual moods allowed.
-  window.KIMIS_MOODMAP = window.KIMIS_MOODMAP || {fivar:['sweet','warm'],fruza:['fresh'],prestige:['fresh'],aura:['warm'],phantom:['sweet','warm'],tropica:['fresh'],symphoria:['fresh'],inferno:['sweet'],glaze:['sweet'],fairy:['floral'],desire:['floral'],clean:['fresh'],'musk-pomegranate':['musky'],'musk-vanilla':['musky'],'musk-powder':['musky'],'caramel-elixir':['sweet'],athar:['floral','warm','woody'],priscus:['fresh'],royal:['musky','floral'],berry:['sweet','floral']};
+  window.KIMIS_MOODMAP = window.KIMIS_MOODMAP || {fivar:['sweet','warm'],fruza:['fresh'],prestige:['fresh'],aura:['warm'],phantom:['sweet','warm'],tropica:['fresh'],symphoria:['fresh'],inferno:['sweet'],glaze:['sweet'],fairy:['floral'],desire:['floral'],clean:['fresh'],'musk-pomegranate':['musky'],'musk-vanilla':['musky'],'musk-powder':['musky'],'caramel-elixir':['sweet'],athar:['floral','warm','woody'],priscus:['fresh'],royal:['musky','floral'],berry:['sweet','floral'],'midnight-rose':['floral']};
 
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -151,7 +151,7 @@
 
   window.KIMIS_rerender = renderAll;
 
-  fetch('../data/products.json?v=19')
+  fetch('../data/products.json?v=20')
     .then(r => r.json())
     .then(data => { PRODUCTS = data.products; renderAll(); })
     .catch(err => { console.error('catalog load failed', err); });

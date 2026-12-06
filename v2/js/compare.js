@@ -159,7 +159,7 @@
   const mo = new MutationObserver(() => injectAll());
   mo.observe(document.body, { childList: true, subtree: true });
 
-  fetch('../data/products.json?v=19')
+  fetch('../data/products.json?v=20')
     .then(r => r.json())
     .then(d => { PRODUCTS = Array.isArray(d) ? d : (d.products || []); injectAll(); })
     .catch(() => {});

@@ -230,7 +230,8 @@
     aura: 'Aura', phantom: 'Phantom', tropica: 'Tropica', symphoria: 'Symphoria',
     inferno: 'Inferno', berry: 'Berry', desire: 'Desire', glaze: 'Glaze', fairy: 'Fairy', clean: 'CLEAN',
     'musk-pomegranate': 'Pomegranate Musk', 'musk-vanilla': 'Vanilla Musk', 'musk-powder': 'Powder Musk',
-    athar: 'Athar', priscus: 'Priscus', 'caramel-elixir': 'Caramel Elixir'
+    athar: 'Athar', priscus: 'Priscus', 'caramel-elixir': 'Caramel Elixir',
+    'midnight-rose': 'Midnight Rose'
   };
 
   const TR = {
@@ -265,6 +266,7 @@
     'ليمون أمالفي': 'Amalfi Lemon', 'ليمون صقلي': 'Sicilian Lemon', 'ليمون': 'Lemon',
     'ماجنوليا': 'Magnolia', 'مانجو': 'Mango', 'ماندرين': 'Mandarin', 'مريمية': 'Clary Sage',
     'مسك أبيض': 'White Musk', 'مسك الروم': 'Tuberose', 'مسك': 'Musk', 'نعناع': 'Mint',
+    'ماندرين صقلي': 'Sicilian Mandarin', 'فاوانيا وردية': 'Pink Peony', 'ورد دمشقي': 'Damask Rose', 'مشمش': 'Apricot',
     'نوتات بحرية': 'Marine Notes', 'نوتات خشبية': 'Woody Notes', 'هليوتروب': 'Heliotrope',
     'هيل': 'Cardamom', 'ورد بري': 'Wild Rose', 'ورد': 'Rose', 'ياسمين': 'Jasmine',
     'يوسفي أخضر': 'Green Mandarin', '50 مل': '50 ml', '٣ · ٦ · ١٢ مل': '3 · 6 · 12 ml', 'صورة مؤقتة': 'Temporary photo'

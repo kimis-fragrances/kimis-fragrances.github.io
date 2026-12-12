@@ -1,7 +1,7 @@
 (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-  fetch('../data/testimonials.json?v=2')
+  fetch('../data/testimonials.json?v=3')
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       const list = d && Array.isArray(d.testimonials) ? d.testimonials.filter(t => t && t.text) : [];

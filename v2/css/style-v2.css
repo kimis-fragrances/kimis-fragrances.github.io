@@ -1878,6 +1878,7 @@ html[dir="rtl"] .more-card__name{font-family:'Amiri',sans-serif;letter-spacing:0
 }
 .testi-card__quote {
   margin: 0 0 14px; font-size: 15.5px; line-height: 1.85; color: #eaeaea;
+  white-space: pre-line;   /* keep the customer's own line breaks exactly as sent */
 }
 .testi-card__by {
   font-family: 'EB Garamond', serif; font-size: 11.5px; letter-spacing: .14em;

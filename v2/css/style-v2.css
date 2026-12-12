@@ -2429,49 +2429,6 @@ body.cart-open .wa-float { display: none; }
   .hero__logo { width: 160px; height: 160px; }
 }
 
-/* V21 — photographic category banners on the dark shelf (all four categories) */
-html .tile--men .tile__bg,
-html .tile--women .tile__bg,
-html .tile--unisex .tile__bg,
-html .tile--musk .tile__bg {
-  background-color:#030303; background-position:center bottom; background-size:100% auto; background-repeat:no-repeat; filter:none;
-}
-html .tile--men .tile__bg { background-image: url("../../assets/men-banner-m.webp"); }
-html .tile--women .tile__bg { background-image: url("../../assets/women-banner-m.webp"); }
-html .tile--unisex .tile__bg { background-image: url("../../assets/unisex-banner-m.webp"); }
-html .tile--musk .tile__bg { background-image: url("../../assets/musk-banner-m.webp"); }
-@media (min-width: 760px) {
-  html .tile--men .tile__bg { background-image: url("../../assets/men-banner.webp"); background-size: cover; }
-  html .tile--women .tile__bg { background-image: url("../../assets/women-banner.webp"); background-size: cover; }
-  html .tile--unisex .tile__bg { background-image: url("../../assets/unisex-banner.webp"); background-size: cover; }
-  html .tile--musk .tile__bg { background-image: url("../../assets/musk-banner.webp"); background-size: cover; }
-}
-html .tile--men .tile__link,
-html .tile--women .tile__link,
-html .tile--unisex .tile__link,
-html .tile--musk .tile__link { align-items: flex-start; }
-html .tile--men .tile__content,
-html .tile--women .tile__content,
-html .tile--unisex .tile__content,
-html .tile--musk .tile__content { padding: 26px 20px 0; }
-html .tile--men .tile__title,
-html .tile--women .tile__title,
-html .tile--unisex .tile__title,
-html .tile--musk .tile__title { margin-bottom: 12px; font-size: clamp(2.4rem, 9vw, 4.4rem); }
-@media (max-width: 759px) {
-  html .tile--men .tile__link,
-  html .tile--women .tile__link,
-  html .tile--unisex .tile__link,
-  html .tile--musk .tile__link { min-height: calc(100vw * 0.38 + 190px); }
-}
-html .tile--men .tile__link::after,
-html .tile--women .tile__link::after,
-html .tile--unisex .tile__link::after,
-html .tile--musk .tile__link::after {
-  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 55%; z-index: 1;
-  pointer-events: none; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0));
-}
-
 /* V22 — All Products page: section banner + category filters */
 .allbanner{position:relative;margin:0 0 26px;overflow:hidden;border-radius:4px;background:#030303}
 .allbanner__img{display:block;width:100%;height:auto}
